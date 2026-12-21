@@ -1,0 +1,10 @@
+---
+name: spend_profiles_ui
+description: Gates the spend profiles UI
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644191
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279102
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645600
+milestone: '19.7'
+group: group::cost management
+type: wip
+default_enabled: false

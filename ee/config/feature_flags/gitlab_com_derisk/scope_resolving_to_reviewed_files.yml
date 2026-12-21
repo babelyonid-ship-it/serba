@@ -1,0 +1,10 @@
+---
+name: scope_resolving_to_reviewed_files
+description: Scope BLSA auto-resolve to the files the scan reviewed
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640169
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271131
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/646103
+milestone: '19.7'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

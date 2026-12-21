@@ -1,0 +1,11 @@
+---
+name: duo_agent_platform_concurrent_sessions_limit
+description: Show the instance-wide limit on concurrent GitLab Duo Agent
+  Platform sessions in the Admin area, and enforce it at session create
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646009
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279701
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647519
+milestone: '19.8'
+group: group::agent developer
+type: wip
+default_enabled: false

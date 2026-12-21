@@ -1,0 +1,15 @@
+---
+name: read_model_boundary
+description: Grants the ability to read the Model governance settings of a group, project or instance
+boundaries:
+  - instance
+  - group
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_model_boundary
+assignable_when:
+  - condition: admin
+    boundaries:
+      - instance

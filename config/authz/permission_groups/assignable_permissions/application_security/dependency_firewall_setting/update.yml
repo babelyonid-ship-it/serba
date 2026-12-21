@@ -1,0 +1,9 @@
+---
+name: update_dependency_firewall_setting
+description: Grants the ability to update the dependency firewall setting
+boundaries:
+  - group
+available_for:
+  - role
+permissions:
+  - update_dependency_firewall_setting

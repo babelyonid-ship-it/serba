@@ -1,0 +1,16 @@
+# @feature_category: knowledge_graph
+query getOrbitDiscoveryCard($fullPath: ID!, $page: OrbitDiscoveryCardPage!) {
+  group(fullPath: $fullPath) {
+    id
+    orbit {
+      discoveryCard(page: $page) @gl_introduced(version: "19.8.0") {
+        show
+        experimentContext {
+          experiment
+          key
+          variant
+        }
+      }
+    }
+  }
+}

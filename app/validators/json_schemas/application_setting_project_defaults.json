@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Application settings for project defaults",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "default_remove_source_branch_after_merge": {
+      "type": "boolean",
+      "description": "Selects the delete source branch option by default for new projects"
+    },
+    "default_initialize_with_readme": {
+      "type": "boolean",
+      "description": "Selects the initialize repository with a README option by default when users create a blank project in the UI"
+    }
+  }
+}

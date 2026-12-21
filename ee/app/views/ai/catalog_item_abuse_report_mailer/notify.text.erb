@@ -1,0 +1,59 @@
+<%= _("Hello Admin,") %>
+
+<%= _("GitLab user %{username} flagged the AI Catalog item %{item_name} for review.") % { username: @reporter.username, item_name: @ai_catalog_item.name } %>
+
+<% if catalog_item_url %>
+- <%= s_("AICatalog|Catalog item: %{name} (ID: %{id}): %{url}") % { name: @ai_catalog_item.name, id: @ai_catalog_item.id, url: catalog_item_url } %>
+<% else %>
+- <%= s_("AICatalog|Catalog item: %{name} (ID: %{id})") % { name: @ai_catalog_item.name, id: @ai_catalog_item.id } %>
+<% end %>
+- <%= _("Reported by: %{username} at %{time}") % { username: @reporter.username, time: @reported_at.strftime('%Y-%m-%d %H:%M:%S %Z') } %>
+- <%= _("Reason:") %>
+<% if @reason.present? %>
+  - <%= @reason %>
+<% end %>
+<% if @message.present? %>
+  - <%= @message %>
+<% end %>
+
+<%= _("If everything looks okay, you can ignore this message.") %>
+
+<% if mutation_name %>
+<%= _("To delete the item from the UI:") %>
+
+1. <%= _("Navigate to %{item_name} in the AI Catalog: %{url}.") % { item_name: @ai_catalog_item.name, url: catalog_item_url } %>
+2. <%= _("On the upper right, select the overflow menu, then select Delete.") %>
+3. <%= _("On the confirmation dialog, choose a deletion method.") %>
+4. <%= _("Select Delete.") %>
+
+<%= _("You can also use our GraphQL API to remove an item:") %>
+
+- <%= _("Recommended. Permanently delete an item:") %>
+
+  mutation ai_catalog_item_delete {
+    <%= mutation_name %>(input: {
+      id: "<%= @ai_catalog_item.to_global_id %>",
+      forceHardDelete: true
+    }) {
+      errors
+      success
+    }
+  }
+
+- <%= _("Remove an item from the AI Catalog. Other projects and groups that already use it can keep using it:") %>
+
+  mutation ai_catalog_item_delete {
+    <%= mutation_name %>(input: {
+      id: "<%= @ai_catalog_item.to_global_id %>"
+    }) {
+      errors
+      success
+    }
+  }
+
+<% else %>
+<%= _("This item is published from the repository of the project %{project_name} (%{url}). You can't delete it from the AI Catalog or with the GraphQL API.") % { project_name: @ai_catalog_item.project.full_name, url: item_project_url } %>
+
+<% end %>
+<%= _("This is an automated message. Please don't reply to this message.") %>
+

@@ -1,0 +1,10 @@
+---
+name: route_oauth_discovery_to_iam
+description: Route the OAuth and OpenID discovery documents to IAM Auth instead of Rails
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635764
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280056
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646432
+milestone: '19.8'
+group: group::authentication
+type: gitlab_com_derisk
+default_enabled: false

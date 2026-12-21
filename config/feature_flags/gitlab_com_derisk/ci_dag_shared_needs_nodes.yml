@@ -1,0 +1,11 @@
+---
+name: ci_dag_shared_needs_nodes
+description: Walk each needs list shared by expanded parallel jobs once when checking
+  for circular dependencies
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649532
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284586
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/650001
+milestone: '19.8'
+group: group::pipeline authoring
+type: gitlab_com_derisk
+default_enabled: false

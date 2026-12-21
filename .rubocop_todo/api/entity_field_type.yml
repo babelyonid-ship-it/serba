@@ -1,0 +1,19 @@
+---
+# Cop supports --autocorrect.
+API/EntityFieldType:
+  Exclude:
+    - 'ee/lib/api/entities/dependency.rb'
+    - 'ee/lib/api/entities/geo_node_status.rb'
+    - 'ee/lib/api/entities/geo_site_status.rb'
+    - 'ee/lib/ee/api/entities/application_setting.rb'
+    - 'ee/lib/ee/api/entities/ci/job_request/response.rb'
+    - 'ee/lib/ee/api/entities/issue.rb'
+    - 'lib/api/entities/application_setting.rb'
+    - 'lib/api/entities/ci/input.rb'
+    - 'lib/api/entities/ci/job_request/git_info.rb'
+    - 'lib/api/entities/ci/job_request/image.rb'
+    - 'lib/api/entities/ci/job_request/response.rb'
+    - 'lib/api/entities/ci/job_request/runner_info.rb'
+    - 'lib/api/entities/ci/job_request/service.rb'
+    - 'lib/api/entities/ci/pipeline.rb'
+    - 'lib/api/entities/ci/runner_details.rb'

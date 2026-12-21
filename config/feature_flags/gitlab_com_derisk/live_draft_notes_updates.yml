@@ -1,0 +1,9 @@
+---
+name: live_draft_notes_updates
+description: Update a reviewer's open merge request pages when their draft notes change elsewhere, such as through the API
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272354
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641110
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,9 @@
+---
+name: log_organization_header_without_membership
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643147
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276538
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645454
+milestone: '19.7'
+group: group::organizations
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,10 @@
+---
+name: foundational_agents_default_enabled_updated
+description: In a group, the setting that turns foundational agents on or off is changed
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/646306
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279978
+feature_category: duo_agent_platform
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Group]

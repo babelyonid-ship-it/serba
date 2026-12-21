@@ -1,0 +1,32 @@
+---
+description: User marks a to-do item as done, snoozes it, restores it, or marks all as done in the GitLab mobile app
+internal_events: true
+status: active
+action: resolve_todo_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'Action: done, snooze, restore, or all_done'
+  property:
+    description: To-do action type of the item, for example assigned, mentioned, or review_requested; pending for all_done
+  value:
+    description: Snooze length in hours for snooze; number of items affected for all_done
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the action was taken: todo_list, todo_landing, merge_request, work_item, your_work, or notification_action'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- notifications
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

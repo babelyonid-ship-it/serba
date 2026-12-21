@@ -1,0 +1,14 @@
+---
+name: read_subscription_usage
+description: Grants the ability to read subscription and trial usage, including the budget caps and the usage of each user
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_subscription_usage
+assignable_when:
+  - condition: admin
+    boundaries:
+      - instance

@@ -1,0 +1,10 @@
+---
+name: sessions_panel_merge_request_filter
+description: Show the merge request filter on the Duo panel Sessions list.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646517
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280579
+rollout_issue_url:
+milestone: '19.8'
+group: group::agent execution
+type: wip
+default_enabled: false

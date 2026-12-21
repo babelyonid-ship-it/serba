@@ -1,0 +1,10 @@
+---
+name: route_gitaly_through_gitway_for_project
+description: Routes the Gitaly traffic of a project's repository and design repository through the gitway proxy on storages with a gitway_address, the same way route_gitaly_through_gitway does for a storage, so a project can be canaried through gitway with ChatOps' --project. This covers the Rails calls that carry feature-flag actors, and the address Rails hands to Workhorse, gitlab-shell, KAS and the indexers for that project. The project's wiki and snippets stay on Gitaly, as do Rails calls with no project, such as ServerService. Set only project gates on it. Percentages go on route_gitaly_through_gitway, since a percentage here could send one clone's info/refs and upload-pack over different hops.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632171
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279186
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632192
+milestone: '19.7'
+group: group::gitaly
+type: ops
+default_enabled: false

@@ -1,0 +1,7 @@
+# @feature_category: pipeline_composition
+
+query getCatalogOrganizationTotal {
+  organizationTotal: ciCatalogResources(scope: ALL, excludeVerificationLevel: GITLAB_MAINTAINED) {
+    count
+  }
+}

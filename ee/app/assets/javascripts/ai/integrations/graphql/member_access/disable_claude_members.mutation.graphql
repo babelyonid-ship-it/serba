@@ -1,0 +1,9 @@
+# @feature_category: ai_governance
+mutation disableClaudeMembers($groupPath: ID!, $userIds: [ID!]!) {
+  claudeMembersDisable(groupPath: $groupPath, userIds: $userIds) @client {
+    users {
+      id
+    }
+    errors
+  }
+}

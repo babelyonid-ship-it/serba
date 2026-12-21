@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900106"
+  },
+  "commit": "d29c4f8e1a7b3c5d9f0e2a4b6c8d1f3e5a7b9c0d",
+  "status": "summarized",
+  "generated_at": "2026-11-30T11:05:00Z",
+  "turn_range": {
+    "first_index": 0,
+    "last_index": 5
+  },
+  "summary": {
+    "intent": {
+      "text": "Fix a typo in the README.",
+      "evidence": [
+        {
+          "field": "goal",
+          "byte_start": 0,
+          "byte_end": 26,
+          "excerpt": "Fix the typo in the README"
+        }
+      ]
+    },
+    "key_decisions": [
+      {
+        "text": "Amended the first commit instead of adding a second one, so one commit holds both fixes.",
+        "evidence": [
+          {
+            "turn_index": 3,
+            "byte_start": 53,
+            "byte_end": 92,
+            "excerpt": "I will fix it too and amend the commit."
+          }
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Fixed the typo in README.md and the same typo in its install section.",
+      "evidence": [
+        {
+          "turn_index": 0,
+          "byte_start": 7,
+          "byte_end": 32,
+          "excerpt": "fix the typo in README.md"
+        },
+        {
+          "turn_index": 3,
+          "byte_start": 15,
+          "byte_end": 51,
+          "excerpt": "the same typo in the install section"
+        }
+      ]
+    }
+  },
+  "redaction_report": {
+    "counts": {},
+    "items": []
+  },
+  "generation": {
+    "prompt_version": "1.0.0",
+    "normalizer_version": "1.0.0",
+    "redaction_version": "1.0.0",
+    "model": "claude-sonnet-4-6"
+  }
+}

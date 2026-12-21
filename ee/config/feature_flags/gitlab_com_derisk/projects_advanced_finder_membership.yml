@@ -1,0 +1,10 @@
+---
+name: projects_advanced_finder_membership
+description: Let Elasticsearch serve the membership (non_public) filter in the projects advanced finder
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/epics/17210
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280099
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/647538
+milestone: '19.8'
+group: group::global search
+type: gitlab_com_derisk
+default_enabled: false

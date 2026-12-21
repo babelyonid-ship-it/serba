@@ -1,0 +1,23 @@
+---
+description: User applies or changes a filter on the GitLab Duo Agent Platform sessions list (flow, project, status, merge request, search, or time range)
+internal_events: true
+status: active
+action: apply_filter_on_agent_sessions
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: Filter applied - flow, project, status, merge_request, search, or time_range
+  property:
+    description: Selected time range for the time_range filter - all or available; empty for other filters
+product_group: agent_execution
+product_categories:
+- duo_agent_platform
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280581
+tiers:
+- premium
+- ultimate
+classification: duo

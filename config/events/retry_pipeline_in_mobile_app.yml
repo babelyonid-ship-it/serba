@@ -1,0 +1,30 @@
+---
+description: User retries a pipeline in the GitLab mobile app
+internal_events: true
+status: active
+action: retry_pipeline_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'Jobs retried: all or failed'
+  property:
+    description: Pipeline source, for example push, merge_request_event, or schedule
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the retry was started: pipeline, todo_landing, merge_request_pipelines, or notification_action'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- continuous_integration
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

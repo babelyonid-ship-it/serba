@@ -1,0 +1,14 @@
+# @feature_category: continuous_integration
+
+subscription mrHeadPipelineUpdated($issuableId: IssuableID!) {
+  mergeRequestMergeStatusUpdated(issuableId: $issuableId) {
+    ... on MergeRequest {
+      id
+      commitCount
+      hasCi
+      headPipeline {
+        id
+      }
+    }
+  }
+}

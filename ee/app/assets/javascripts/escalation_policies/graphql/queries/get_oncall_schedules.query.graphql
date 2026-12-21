@@ -1,0 +1,12 @@
+# @feature_category: incident_management
+query getOncallSchedules($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    incidentManagementOncallSchedules {
+      nodes {
+        iid
+        name
+      }
+    }
+  }
+}

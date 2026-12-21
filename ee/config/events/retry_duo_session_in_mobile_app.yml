@@ -1,0 +1,26 @@
+---
+description: User retries a failed or stopped GitLab Duo agent session in the GitLab mobile app
+internal_events: true
+status: active
+action: retry_duo_session_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the retry was started: duo_session or todo_landing'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- duo_agent_platform
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- premium
+- ultimate
+classification: duo

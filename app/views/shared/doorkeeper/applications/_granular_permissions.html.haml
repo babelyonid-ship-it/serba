@@ -1,0 +1,12 @@
+- permissions = local_assigns.fetch(:permissions)
+
+- granular_permissions_by_category(permissions).each do |category|
+  .gl-mt-3.gl-text-subtle{ data: { testid: 'granular-scope-category' } }= category[:name]
+  %ul.gl-mb-0.gl-pl-5
+    - category[:resources].each do |resource|
+      %li= format(s_('OAuthApplication|%{resource}: %{actions}'), resource: resource[:name], actions: resource[:actions].join(', '))
+- undefined_permissions = granular_permissions_without_definition(permissions)
+- if undefined_permissions.any?
+  %ul.gl-mt-3.gl-mb-0.gl-pl-5{ data: { testid: 'granular-scope-undefined-permissions' } }
+    - undefined_permissions.each do |permission|
+      %li.gl-font-monospace= permission

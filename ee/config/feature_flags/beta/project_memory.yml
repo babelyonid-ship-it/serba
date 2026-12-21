@@ -1,0 +1,10 @@
+---
+name: project_memory
+description: Let GitLab Duo agents save and read project-level memory for a user.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/25439
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282824
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/648628
+milestone: '19.8'
+group: group::agent developer
+type: beta
+default_enabled: false

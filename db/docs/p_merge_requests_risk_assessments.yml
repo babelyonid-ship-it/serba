@@ -1,0 +1,13 @@
+---
+table_name: p_merge_requests_risk_assessments
+classes:
+- MergeRequests::RiskAssessment
+feature_categories:
+- dap_code_review
+description: Risk assessments of a merge request, produced from customer-defined MR risk assessment criteria. One row per diff and criteria, with the overall risk level, the areas, and the result of each area. Partitioned by month and dropped after 6 months.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278196
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+table_size: small

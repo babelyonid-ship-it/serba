@@ -1,0 +1,10 @@
+---
+name: bl_security_findings_note
+description: Posts the new findings of a Business Logic Security merge request scan as a note on the merge request
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640167
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277726
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644785
+milestone: '19.7'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,126 @@
+- project = local_assigns[:project]
+
+.issuable-sidebar.issuable-sidebar-in-detail-layout.milestone-sidebar
+  .gl-detail-layout-sidebar-item.milestone-progress.gl-mt-3
+    .title
+      %strong.gl-font-bold== #{milestone.percent_complete}%
+      %span
+        = s_('MilestoneSidebar|complete')
+    .value.gl-mt-3
+      = milestone_progress_bar(milestone)
+
+  .gl-detail-layout-sidebar-item.start_date
+    .title.gl-flex.gl-items-center.gl-font-bold.gl-mb-2
+      = s_('MilestoneSidebar|Start date')
+      - if @project && can?(current_user, :update_milestone, @project)
+        = render Pajamas::ButtonComponent.new(href: edit_project_milestone_path(@project, @milestone), category: :tertiary, size: :small, button_options: { class: 'gl-ml-auto -gl-mr-2' }) do
+          = s_('MilestoneSidebar|Edit')
+    .value
+      %span.value-content{ data: { testid: 'start-date-content' } }
+        - if milestone.start_date
+          = milestone.start_date.to_fs(:medium)
+        - else
+          %span.no-value= s_('MilestoneSidebar|No start date')
+
+  .gl-detail-layout-sidebar-item.due_date
+    .title.gl-flex.gl-items-center.gl-font-bold.gl-mb-2
+      = s_('MilestoneSidebar|Due date')
+      - if @project && can?(current_user, :update_milestone, @project)
+        = render Pajamas::ButtonComponent.new(href: edit_project_milestone_path(@project, @milestone), category: :tertiary, size: :small, button_options: { class: 'gl-ml-auto -gl-mr-2' }) do
+          = s_('MilestoneSidebar|Edit')
+    .value
+      %span.value-content{ data: { testid: 'due-date-content' } }
+        - if milestone.due_date
+          = milestone.due_date.to_fs(:medium)
+        - else
+          %span.no-value= s_('MilestoneSidebar|No due date')
+      - remaining_days = remaining_days_in_words(milestone.due_date, milestone.start_date)
+      - if remaining_days.present?
+        = surround '(', ')' do
+          %span.remaining-days= remaining_days
+
+  - if !project || can?(current_user, :read_issue, project)
+    .gl-detail-layout-sidebar-item.issues
+      .title.gl-flex.gl-items-baseline.gl-gap-3.gl-font-bold.gl-mb-2
+        = s_('MilestoneSidebar|Work items')
+        %span.gl-text-sm.gl-text-subtle.gl-font-normal= milestone.milestone_issues(current_user).length
+        - if show_new_issue_link?(project)
+          = render Pajamas::ButtonComponent.new(href: new_project_issue_path(project, issue: { milestone_id: milestone.id }), category: :tertiary, size: :small, icon: 'issue-new', button_options: { class: 'has-tooltip gl-ml-auto -gl-mr-2', title: s_('MilestoneSidebar|New issue'), 'aria-label': s_('MilestoneSidebar|New issue') })
+      .value.gl-flex.gl-flex-wrap.gl-gap-x-4
+        %span
+          = link_to milestones_browse_issuables_path(milestone, type: :issues) do
+            = s_('MilestoneSidebar|Open:')
+            = milestone.milestone_issues(current_user).opened.length
+        %span
+          = link_to milestones_browse_issuables_path(milestone, type: :issues, state: 'closed') do
+            = s_('MilestoneSidebar|Closed:')
+            = milestone.milestone_issues(current_user).closed.length
+
+  .gl-detail-layout-sidebar-item
+    .js-sidebar-time-tracking-root{ data: { time_estimate: @milestone.total_time_estimate,
+      time_spent: @milestone.total_time_spent,
+      human_time_estimate: @milestone.human_total_time_estimate,
+      human_time_spent: @milestone.human_total_time_spent,
+      iid: @milestone.iid,
+      limit_to_hours: Gitlab::CurrentSettings.time_tracking_limit_to_hours.to_s } }
+
+  = render_if_exists 'shared/milestones/weight', milestone: milestone
+
+  - if milestone.merge_requests_enabled?
+    .gl-detail-layout-sidebar-item.merge-requests
+      .title.gl-flex.gl-items-baseline.gl-gap-3.gl-font-bold.gl-mb-2
+        = s_('MilestoneSidebar|Merge requests')
+        %span.gl-text-sm.gl-text-subtle.gl-font-normal= milestone.merge_requests.count
+      .value.gl-flex.gl-flex-wrap.gl-gap-x-4
+        - if !project || can?(current_user, :read_merge_request, project)
+          %span
+            = link_to milestones_browse_issuables_path(milestone, type: :merge_requests) do
+              = s_('MilestoneSidebar|Open:')
+              = milestone.merge_requests.opened.count
+          %span
+            = link_to milestones_browse_issuables_path(milestone, type: :merge_requests, state: 'closed') do
+              = s_('MilestoneSidebar|Closed:')
+              = milestone.merge_requests.closed.count
+          %span
+            = link_to milestones_browse_issuables_path(milestone, type: :merge_requests, state: 'merged') do
+              = s_('MilestoneSidebar|Merged:')
+              = milestone.merge_requests.merged.count
+        - else
+          %span
+            = s_('MilestoneSidebar|Open:')
+            = milestone.merge_requests.opened.count
+          %span
+            = s_('MilestoneSidebar|Closed:')
+            = milestone.merge_requests.closed.count
+          %span
+            = s_('MilestoneSidebar|Merged:')
+            = milestone.merge_requests.merged.count
+
+  - recent_releases, total_count, more_count = recent_releases_with_counts(milestone, current_user)
+  .gl-detail-layout-sidebar-item.releases{ data: { testid: 'milestone-sidebar-releases' } }
+    .title.gl-font-bold= n_('Release', 'Releases', total_count)
+    - if total_count == 0
+      .no-value= s_('MilestoneSidebar|None')
+    - else
+      %div
+        - recent_releases.each do |release|
+          = link_to release.name, project_releases_path(release.project, anchor: release.tag)
+          - unless release == recent_releases.last
+            %span &bull;
+        - if more_count > 0
+          %span &bull;
+          - more_text = n_('%{count} more release', '%{count} more releases', more_count) % { count: more_count }
+          - if milestone.project_milestone?
+            = link_to more_text, project_releases_path(milestone.project)
+          - else
+            = more_text
+
+  - milestone_ref = milestone.try(:to_reference, full: true)
+  - if milestone_ref.present?
+    .gl-detail-layout-sidebar-item.reference
+      .gl-flex.gl-items-center.gl-justify-between.gl-mb-2
+        %span.gl-overflow-hidden.gl-text-ellipsis.gl-whitespace-nowrap
+          = s_('MilestoneSidebar|Reference:')
+          %span{ title: milestone_ref }
+            = milestone_ref
+        = clipboard_button(text: milestone_ref, title: s_('MilestoneSidebar|Copy reference'), placement: "left")

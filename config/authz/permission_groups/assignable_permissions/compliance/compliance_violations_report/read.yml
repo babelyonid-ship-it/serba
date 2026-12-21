@@ -1,0 +1,10 @@
+---
+name: read_compliance_violations_report
+description: Grants the ability to read compliance violations report
+boundaries:
+  - group
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_compliance_violations_report

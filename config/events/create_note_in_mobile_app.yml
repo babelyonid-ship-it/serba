@@ -1,0 +1,31 @@
+---
+description: User posts a comment, reply, or line comment in the GitLab mobile app
+internal_events: true
+status: active
+action: create_note_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'What was commented on: merge_request, work_item, or commit'
+  property:
+    description: 'Kind of comment: comment, reply, or line_comment'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the comment was posted from: detail, changes, todo_landing, or notification_action'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- code_review_workflow
+- team_planning
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

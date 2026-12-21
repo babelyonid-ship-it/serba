@@ -1,0 +1,10 @@
+# @feature_category: quality_management
+query testCaseConfidential($fullPath: ID!, $iid: String) {
+  namespace: project(fullPath: $fullPath) {
+    id
+    issuable: issue(iid: $iid) {
+      id
+      confidential
+    }
+  }
+}

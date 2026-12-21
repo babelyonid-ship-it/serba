@@ -1,0 +1,10 @@
+---
+name: http_router_cached_redirect_generic_packages
+description: Lets the HTTP Router serve generic package downloads from the Cloudflare cache
+feature_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/cells-infrastructure/team/-/work_items/1124
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282585
+rollout_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/cells-infrastructure/team/-/work_items/1124
+milestone: '19.8'
+group: group::package registry
+type: ops
+default_enabled: false

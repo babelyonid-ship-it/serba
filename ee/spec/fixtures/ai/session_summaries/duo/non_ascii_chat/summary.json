@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900102"
+  },
+  "commit": "00ea88b673d0b279a782c488d975086aa4c830f3",
+  "status": "summarized",
+  "generated_at": "2026-11-30T09:30:00Z",
+  "turn_range": {
+    "first_index": 0,
+    "last_index": 4
+  },
+  "summary": {
+    "intent": {
+      "text": "Rename a branch that is already pushed, « fonctionnalité-été ».",
+      "evidence": [
+        {
+          "turn_index": 0,
+          "byte_start": 0,
+          "byte_end": 44,
+          "excerpt": "Comment renommer une branche déjà poussée"
+        }
+      ]
+    },
+    "key_decisions": [
+      {
+        "text": "Rename to feature-ete, without accents, because some tools handle accents badly.",
+        "evidence": [
+          {
+            "turn_index": 1,
+            "byte_start": 215,
+            "byte_end": 259,
+            "excerpt": "Évitez les accents dans les noms de branche"
+          }
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Gave the rename commands, and said to recreate the open merge request from the new branch.",
+      "evidence": [
+        {
+          "turn_index": 1,
+          "byte_start": 84,
+          "byte_end": 131,
+          "excerpt": "git branch -m fonctionnalité-été feature-ete"
+        },
+        {
+          "turn_index": 3,
+          "byte_start": 61,
+          "byte_end": 113,
+          "excerpt": "Créez une nouvelle merge request depuis feature-ete"
+        }
+      ]
+    }
+  },
+  "redaction_report": {
+    "counts": {},
+    "items": []
+  },
+  "generation": {
+    "prompt_version": "1.0.0",
+    "normalizer_version": "1.0.0",
+    "redaction_version": "1.0.0",
+    "model": "claude-sonnet-4-6"
+  }
+}

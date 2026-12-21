@@ -1,0 +1,45 @@
+# @feature_category: security_policy_management
+query getProjectPolicies($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    approvalPolicies {
+      nodes {
+        id
+        enabled
+        name
+        description
+        yaml
+        actionApprovers {
+          allGroups {
+            id
+            webPath @gl_introduced(version: "19.7.0")
+            fullPath
+          }
+          roles
+          users {
+            id
+            webPath
+            name
+          }
+        }
+        source {
+          ... on GroupSecurityPolicySource {
+            inherited
+            namespace {
+              id
+              name
+              webUrl
+            }
+          }
+          ... on ProjectSecurityPolicySource {
+            namespace: project {
+              id
+              name
+              webUrl
+            }
+          }
+        }
+      }
+    }
+  }
+}

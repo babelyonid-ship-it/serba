@@ -1,0 +1,14 @@
+- date = l(@suspension_date, format: :long_unpadded)
+- renew_link = tag_pair(link_to('', @renew_url, target: '_blank', rel: 'noopener noreferrer'), :link_start, :link_end)
+
+%p
+  = safe_format(s_('ArtifactRegistry|Hi %{username},'), username: sanitize_name(@user.name))
+%p
+  - if @group
+    = safe_format(s_("ArtifactRegistry|The subscription for %{group_name} no longer includes Artifact Central. Starting %{date}, you can pull and view your artifacts, but you can't push or change them."), group_name: content_tag(:strong, @group.name), date: content_tag(:strong, date))
+  - else
+    = safe_format(s_("ArtifactRegistry|The subscription for your GitLab instance no longer includes Artifact Central. Starting %{date}, you can pull and view your artifacts, but you can't push or change them."), date: content_tag(:strong, date))
+%p
+  = safe_format(s_('ArtifactRegistry|%{link_start}Renew your subscription%{link_end} before %{date} to keep full access without interruption.'), renew_link, date: date)
+%p
+  = link_to s_('ArtifactRegistry|Learn what happens next'), @docs_url, target: '_blank', rel: 'noopener noreferrer'

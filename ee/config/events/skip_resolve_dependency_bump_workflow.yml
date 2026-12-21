@@ -1,0 +1,22 @@
+---
+description: Tracks a failed pipeline that started no run of the resolve dependency bump breaking changes resolution workflow because the merge request has an active run or has reached its cap. Fires once per failed pipeline, so one merge request can fire it many times.
+internal_events: true
+status: active
+action: skip_resolve_dependency_bump_workflow
+identifiers:
+  - project
+additional_properties:
+  label:
+    description: Reason the run was skipped, one of active_run or cap_reached.
+  value:
+    description: Id of the merge request the run was skipped for.
+  property:
+    description: Number of workflows the merge request has.
+product_group: composition_analysis
+product_categories:
+  - dependency_management
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279539
+tiers:
+  - ultimate
+classification: duo

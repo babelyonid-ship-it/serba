@@ -1,0 +1,8 @@
+---
+name: mobile_push_preview
+description: Add a preview of a failed pipeline or a review request to the encrypted content of mobile push notifications
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283232
+milestone: '19.8'
+type: wip
+group: group::work items
+default_enabled: false

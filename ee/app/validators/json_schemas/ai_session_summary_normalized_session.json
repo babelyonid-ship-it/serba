@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Agent-agnostic shape of one agent session, produced by an agent normalizer and read by the session summary core. Offsets are UTF-8 byte offsets, start inclusive and end exclusive. Each anchored pattern also forbids line breaks, so it accepts the same values with an ECMA-262 or a Ruby regexp resolver: Ruby's ^ and $ match at line breaks.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session",
+    "status",
+    "content_retention",
+    "turns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "session": {
+      "$ref": "#/$defs/session_key"
+    },
+    "goal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 65536
+    },
+    "plan": {
+      "description": "The plan steps that the agent added, one per line, in the order it added them, with one source span for each record that added steps. A record with no steps gives no span, and the plan is null when no record adds a step. Later edits to a step are not in the transcript. It is not a turn, because the agent does not report when it added a step.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "text",
+        "source_spans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "source_spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/byte_span"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "not_started",
+        "running",
+        "waiting_for_input",
+        "completed",
+        "failed",
+        "stopped",
+        "unknown"
+      ]
+    },
+    "source_status": {
+      "description": "The session status as the agent reported it, before mapping. Kept so that stored data can be mapped again.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 255
+    },
+    "content_retention": {
+      "description": "metadata_only sessions and private_messaging sessions keep no content to summarize.",
+      "enum": [
+        "full",
+        "metadata_only",
+        "private_messaging"
+      ]
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "turns": {
+      "description": "The messages and tool calls of the session, in the order they happened. Status changes are not turns: status and source_status hold the last one.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/turn"
+      }
+    }
+  },
+  "$defs": {
+    "session_key": {
+      "type": "object",
+      "required": [
+        "source",
+        "reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "The agent that ran the session, not the path the session came by.",
+          "enum": [
+            "duo"
+          ]
+        },
+        "reference": {
+          "description": "The session id that the agent itself gives the session.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,254}$",
+          "not": {
+            "pattern": "[\\r\\n]"
+          }
+        }
+      }
+    },
+    "byte_span": {
+      "type": "object",
+      "required": [
+        "byte_start",
+        "byte_end"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "byte_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byte_end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "turn": {
+      "type": "object",
+      "required": [
+        "index",
+        "role",
+        "kind",
+        "text",
+        "source_spans"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "user",
+            "agent",
+            "tool",
+            "system"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "message",
+            "tool_call",
+            "approval_request"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "tool": {
+          "$ref": "#/$defs/tool"
+        },
+        "source_spans": {
+          "description": "Where the turn comes from in the raw transcript. A turn can come from several records, and several turns can come from one record.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/byte_span"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "tool_call",
+              "approval_request"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tool"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "tool"
+          ]
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "arguments": {
+          "description": "An object, or a string when the agent reports the arguments as serialized or truncated text.",
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "arguments_truncated": {
+          "type": "boolean"
+        },
+        "status": {
+          "description": "declined: a user, a rule or a policy refused the call. cancelled: the call was stopped before it finished.",
+          "enum": [
+            "pending",
+            "success",
+            "failure",
+            "declined",
+            "cancelled"
+          ]
+        },
+        "source_status": {
+          "description": "The tool call status as the agent reported it, before mapping. Kept so that stored data can be mapped again.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "output": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output_truncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

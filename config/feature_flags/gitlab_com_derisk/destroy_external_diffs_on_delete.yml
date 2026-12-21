@@ -1,0 +1,9 @@
+---
+name: destroy_external_diffs_on_delete
+description: Remove the external diff files of a merge request or project when it is deleted
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279389
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645753
+milestone: '19.8'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

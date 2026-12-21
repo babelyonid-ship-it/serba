@@ -1,0 +1,29 @@
+# @feature_category: security_policy_management
+
+#import "./govern_policy.fragment.graphql"
+
+query getNamespacePolicyStorePolicies(
+  $fullPath: ID!
+  $ids: [String!]
+  $first: Int
+  $after: String
+) {
+  namespace(fullPath: $fullPath) {
+    id
+    policyStore @gl_introduced(version: "19.7.0") {
+      policies(ids: $ids, first: $first, after: $after, lifecycleState: ALL) {
+        nodes {
+          ...GovernPolicy
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+      }
+      triggers {
+        id
+        name
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# @feature_category: incident_management
+query timelineWidth {
+  timelineWidth @client
+}

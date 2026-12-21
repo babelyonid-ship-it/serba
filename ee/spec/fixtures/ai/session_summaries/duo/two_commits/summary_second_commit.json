@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900105"
+  },
+  "commit": "8c41d07a2e9f3b5c1d7e0a4f6b8c2d9e1f3a5b7c",
+  "status": "summarized",
+  "generated_at": "2026-11-30T10:05:00Z",
+  "turn_range": {
+    "first_index": 4,
+    "last_index": 7
+  },
+  "summary": {
+    "intent": {
+      "text": "Fix the failing lint job.",
+      "evidence": [
+        {
+          "turn_index": 5,
+          "byte_start": 0,
+          "byte_end": 36,
+          "excerpt": "The lint job uses the ruby:3.1 image"
+        }
+      ]
+    },
+    "key_decisions": [
+      {
+        "text": "Changed the lint job image from Ruby 3.1 to Ruby 3.3, because the project needs Ruby 3.3.",
+        "evidence": [
+          {
+            "turn_index": 5,
+            "byte_start": 42,
+            "byte_end": 93,
+            "excerpt": "the project needs Ruby 3.3. I will update the image"
+          }
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Updated the lint job image in .gitlab-ci.yml.",
+      "evidence": [
+        {
+          "turn_index": 6,
+          "byte_start": 10,
+          "byte_end": 24,
+          "excerpt": ".gitlab-ci.yml"
+        }
+      ]
+    }
+  },
+  "redaction_report": {
+    "counts": {},
+    "items": []
+  },
+  "generation": {
+    "prompt_version": "1.0.0",
+    "normalizer_version": "1.0.0",
+    "redaction_version": "1.0.0",
+    "model": "claude-sonnet-4-6"
+  }
+}

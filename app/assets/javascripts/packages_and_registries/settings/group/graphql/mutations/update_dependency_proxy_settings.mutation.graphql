@@ -1,0 +1,10 @@
+# @feature_category: virtual_registry
+mutation updateDependencyProxySettings($input: UpdateDependencyProxySettingsInput!) {
+  updateDependencyProxySettings(input: $input) {
+    dependencyProxySetting {
+      enabled
+      identity
+    }
+    errors
+  }
+}

@@ -1,0 +1,10 @@
+# @feature_category: container_registry
+query getProjectExpirationPolicyEnabled($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    containerTagsExpirationPolicy {
+      enabled
+      nextRunAt
+    }
+  }
+}

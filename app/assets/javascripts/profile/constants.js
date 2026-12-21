@@ -1,0 +1,1 @@
+export const CALENDAR_PERIOD_12_MONTHS = 12;

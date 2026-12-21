@@ -1,0 +1,6 @@
+# @feature_category: mcp_server
+mutation deleteProjectMemory($input: AiProjectMemoryDeleteInput!) {
+  aiProjectMemoryDelete(input: $input) {
+    errors
+  }
+}

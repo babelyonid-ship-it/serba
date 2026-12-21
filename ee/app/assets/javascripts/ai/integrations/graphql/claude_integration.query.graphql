@@ -1,0 +1,8 @@
+# @feature_category: ai_governance
+query getClaudeIntegration($fullPath: ID!) {
+  claudeIntegration(fullPath: $fullPath) @client {
+    id
+    enabled
+    boundary
+  }
+}

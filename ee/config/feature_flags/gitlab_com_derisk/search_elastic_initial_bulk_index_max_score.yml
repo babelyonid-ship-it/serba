@@ -1,0 +1,11 @@
+---
+name: search_elastic_initial_bulk_index_max_score
+description: Cap initial bulk indexing batches at the queue's max score so replica
+  reads only process refs covered by the job's WAL location
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645995
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279723
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646054
+milestone: '19.8'
+group: group::global search
+type: gitlab_com_derisk
+default_enabled: false

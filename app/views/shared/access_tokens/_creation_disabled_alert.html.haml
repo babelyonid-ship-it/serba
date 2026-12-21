@@ -1,0 +1,6 @@
+-# settings_message: sentence linking to the setting, or nil when the user cannot change it
+.gl-mb-6
+  = render Pajamas::AlertComponent.new(variant: :info, dismissible: false, title: title) do |c|
+    - c.with_body do
+      = settings_message
+      = s_('AccessTokens|You can still use and manage existing tokens.')

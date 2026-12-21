@@ -1,0 +1,11 @@
+---
+name: ci_mr_pipeline_stale_read_primary_fallback
+description: Re-read the merge request from the primary when the replica copy is behind
+  the pushed commit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643269
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279560
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645955
+milestone: '19.8'
+group: group::pipeline authoring
+type: gitlab_com_derisk
+default_enabled: false

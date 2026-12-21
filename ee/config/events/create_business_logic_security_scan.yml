@@ -1,0 +1,20 @@
+---
+description: A business logic security scan workflow was created
+internal_events: true
+status: active
+action: create_business_logic_security_scan
+classification: duo
+identifiers:
+- user
+- project
+- namespace
+additional_properties:
+  label:
+    description: Scan effort level the scan runs at, one of low, standard or high
+product_group: code_security
+product_categories:
+- security_testing_configuration
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279115
+tiers:
+- ultimate

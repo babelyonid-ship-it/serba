@@ -1,0 +1,11 @@
+---
+name: runner_queueing_history_siphon
+description: Read runner fleet wait times from siphon_p_ci_builds instead of the ci_finished_builds
+  aggregates.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/607847
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263875
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635099
+milestone: '19.8'
+group: group::ci platform
+type: beta
+default_enabled: false

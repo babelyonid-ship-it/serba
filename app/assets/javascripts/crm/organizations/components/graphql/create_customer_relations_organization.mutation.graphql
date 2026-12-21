@@ -1,0 +1,11 @@
+#import "./crm_organization_fields.fragment.graphql"
+
+# @feature_category: team_planning
+mutation createCustomerRelationsOrganization($input: CustomerRelationsOrganizationCreateInput!) {
+  customerRelationsOrganizationCreate(input: $input) {
+    organization {
+      ...OrganizationFragment
+    }
+    errors
+  }
+}

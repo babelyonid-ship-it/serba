@@ -1,0 +1,11 @@
+---
+name: webhook_log_job_without_payload
+description: Leave the payload out of the webhook log job when delivery logging is
+  off
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643568
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281275
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647975
+milestone: '19.8'
+group: group::import
+type: gitlab_com_derisk
+default_enabled: false

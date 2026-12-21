@@ -1,0 +1,14 @@
+#import "~/graphql_shared/fragments/author.fragment.graphql"
+
+# @feature_category: team_planning
+query noteForTooltip($id: NoteID!) {
+  note(id: $id) {
+    id
+    author {
+      ...Author
+    }
+    bodyFirstLineHtml
+    createdAt
+    internal
+  }
+}

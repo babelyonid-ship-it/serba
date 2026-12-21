@@ -1,0 +1,25 @@
+# @feature_category: duo_agent_platform
+
+mutation aiUserMemoryUpdate(
+  $namespaceId: NamespaceID
+  $organizationId: OrganizationsOrganizationID
+  $content: String
+  $version: String
+) {
+  aiUserMemoryUpdate(
+    input: {
+      namespaceId: $namespaceId
+      organizationId: $organizationId
+      content: $content
+      version: $version
+    }
+  ) {
+    userMemory {
+      content
+      version @gl_introduced(version: "19.8.0")
+      updatedAt
+    }
+    conflict @gl_introduced(version: "19.8.0")
+    errors
+  }
+}

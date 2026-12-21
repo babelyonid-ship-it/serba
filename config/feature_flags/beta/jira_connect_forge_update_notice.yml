@@ -1,0 +1,11 @@
+---
+name: jira_connect_forge_update_notice
+description: Show the Forge update notice on the Jira Connect page for self-managed
+  installations
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642909
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284374
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649867
+milestone: '19.8'
+group: group::work items
+type: beta
+default_enabled: false

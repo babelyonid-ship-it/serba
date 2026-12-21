@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Criteria of a merge request risk assessment: the criteria files that were read and the areas resolved from them. The criteria text and the file filters of an area are not stored, they stay in the criteria file at the stored commit. Positional arrays keep the stored size small.",
+  "type": "array",
+  "minItems": 2,
+  "items": false,
+  "prefixItems": [
+    {
+      "description": "Criteria files: [layer, project_id, commit_sha]",
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "items": false,
+        "prefixItems": [
+          {
+            "$ref": "#/$defs/layer"
+          },
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807
+          },
+          {
+            "type": "string",
+            "pattern": "\\A[0-9a-f]{40}([0-9a-f]{24})?\\z"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Areas: [name, layer, minimum_level, errors, files_count]",
+      "type": "array",
+      "maxItems": 300,
+      "items": {
+        "type": "array",
+        "minItems": 5,
+        "items": false,
+        "prefixItems": [
+          {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 128
+          },
+          {
+            "$ref": "#/$defs/layer"
+          },
+          {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4
+          },
+          {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "maxLength": 255
+            }
+          },
+          {
+            "description": "Changed files that the area matches, null when the area is not valid",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "layer": {
+      "description": "0 instance, 1 group, 2 project",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    }
+  }
+}

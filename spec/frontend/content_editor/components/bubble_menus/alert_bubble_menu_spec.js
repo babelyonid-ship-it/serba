@@ -1,0 +1,160 @@
+import { nextTick } from 'vue';
+import { GlCollapsibleListbox } from '@gitlab/ui';
+import { mountExtended } from 'helpers/vue_test_utils_helper';
+import BubbleMenu from '~/content_editor/components/bubble_menus/bubble_menu.vue';
+import AlertBubbleMenu from '~/content_editor/components/bubble_menus/alert_bubble_menu.vue';
+import { stubComponent } from 'helpers/stub_component';
+import eventHubFactory from '~/helpers/event_hub_factory';
+import Alert from '~/content_editor/extensions/alert';
+import AlertTitle from '~/content_editor/extensions/alert_title';
+import { ALERT_TYPES } from '~/content_editor/constants/alert_types';
+import {
+  createTestEditor,
+  emitEditorEvent,
+  createTransactionWithMeta,
+  mockChainedCommands,
+} from '../../test_utils';
+
+describe('content_editor/components/bubble_menus/alert_bubble_menu', () => {
+  let wrapper;
+  let tiptapEditor;
+  let eventHub;
+  let commands;
+
+  const buildEditor = () => {
+    tiptapEditor = createTestEditor({ extensions: [Alert, AlertTitle] });
+    eventHub = eventHubFactory();
+  };
+
+  const buildWrapper = () => {
+    wrapper = mountExtended(AlertBubbleMenu, {
+      provide: {
+        tiptapEditor,
+        eventHub,
+      },
+      stubs: {
+        BubbleMenu: stubComponent(BubbleMenu),
+      },
+    });
+  };
+
+  const findBubbleMenu = () => wrapper.findComponent(BubbleMenu);
+  const findAlertTypeListbox = () => wrapper.findComponent(GlCollapsibleListbox);
+  const findRemoveButton = () => wrapper.findComponentByTestId('remove-alert');
+
+  const showBubbleMenu = async () => {
+    findBubbleMenu().vm.$emit('show');
+    await emitEditorEvent({
+      event: 'transaction',
+      tiptapEditor,
+      params: { transaction: createTransactionWithMeta() },
+    });
+    await nextTick();
+  };
+
+  beforeEach(() => {
+    buildEditor();
+    buildWrapper();
+  });
+
+  it('renders bubble menu component', async () => {
+    await showBubbleMenu();
+    expect(findBubbleMenu().classes()).toEqual(['gl-rounded-lg', 'gl-bg-overlap', 'gl-shadow']);
+  });
+
+  it('shows alert type listbox', async () => {
+    await showBubbleMenu();
+    expect(findAlertTypeListbox().exists()).toBe(true);
+  });
+
+  it('shows alert type labels and keeps alert type values', async () => {
+    await showBubbleMenu();
+    expect(findAlertTypeListbox().props('items')).toEqual([
+      { text: 'Note', value: 'note' },
+      { text: 'Tip', value: 'tip' },
+      { text: 'Important', value: 'important' },
+      { text: 'Caution', value: 'caution' },
+      { text: 'Warning', value: 'warning' },
+    ]);
+  });
+
+  it('shows remove alert button', async () => {
+    await showBubbleMenu();
+    expect(findRemoveButton().exists()).toBe(true);
+  });
+
+  describe('alert type selection', () => {
+    describe('when selected from listbox', () => {
+      let newAlertType;
+
+      beforeEach(async () => {
+        commands = mockChainedCommands(tiptapEditor, ['focus', 'updateAttributes', 'run']);
+        await showBubbleMenu();
+        newAlertType = ALERT_TYPES.WARNING;
+        findAlertTypeListbox().vm.$emit('select', newAlertType);
+      });
+
+      it('updates alert type', () => {
+        expect(commands.updateAttributes).toHaveBeenCalledWith(Alert.name, {
+          type: newAlertType,
+        });
+      });
+    });
+  });
+
+  describe('remove alert', () => {
+    describe('when remove button is clicked', () => {
+      beforeEach(async () => {
+        commands = mockChainedCommands(tiptapEditor, ['focus', 'deleteNode', 'run']);
+        await showBubbleMenu();
+        findRemoveButton().vm.$emit('click');
+      });
+
+      it('removes alert', () => {
+        expect(commands.deleteNode).toHaveBeenCalledWith(Alert.name);
+      });
+    });
+  });
+
+  describe('bubble menu visibility', () => {
+    describe('when Alert is active', () => {
+      beforeEach(() => {
+        jest.spyOn(tiptapEditor, 'isActive').mockReturnValue(true);
+      });
+
+      it('is visible', () => {
+        expect(wrapper.vm.shouldShow({ editor: tiptapEditor })).toBe(true);
+      });
+    });
+
+    describe('when Alert is not active', () => {
+      beforeEach(() => {
+        jest.spyOn(tiptapEditor, 'isActive').mockReturnValue(false);
+      });
+
+      it('is not visible', () => {
+        expect(wrapper.vm.shouldShow({ editor: tiptapEditor })).toBe(false);
+      });
+    });
+  });
+
+  describe('updateAlertTypeToState method', () => {
+    describe('when called', () => {
+      let mockAlertType;
+
+      beforeEach(async () => {
+        mockAlertType = ALERT_TYPES.NOTE;
+        jest.spyOn(tiptapEditor, 'getAttributes').mockReturnValue({ type: mockAlertType });
+        await wrapper.vm.updateAlertTypeToState();
+      });
+
+      it('updates alertType and selectedAlertType', () => {
+        expect(wrapper.vm.alertType).toBe(mockAlertType);
+        expect(wrapper.vm.selectedAlertType).toEqual({
+          text: 'Note',
+          value: mockAlertType,
+        });
+      });
+    });
+  });
+});

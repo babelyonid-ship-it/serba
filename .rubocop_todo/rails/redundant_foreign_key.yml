@@ -1,0 +1,12 @@
+---
+# Cop supports --autocorrect.
+Rails/RedundantForeignKey:
+  Exclude:
+    - 'app/models/alert_management/metric_image.rb'
+    - 'app/models/ci/unit_test_failure.rb'
+    - 'app/models/concerns/integrations/base_data_fields.rb'
+    - 'app/models/group.rb'
+    - 'app/models/namespace.rb'
+    - 'app/models/project.rb'
+    - 'ee/app/models/geo/event_log.rb'
+    - 'ee/app/models/issuable_metric_image.rb'

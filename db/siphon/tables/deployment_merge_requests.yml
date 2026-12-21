@@ -1,0 +1,24 @@
+---
+table: deployment_merge_requests
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_deployment_merge_requests
+    consistency_checks:
+      - identifier: deployment_merge_requests
+        columns:
+          - deployment_id
+          - environment_id
+          - merge_request_id
+          - project_id
+    dedup_by:
+      - deployment_id
+      - merge_request_id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - deployment_id
+      - merge_request_id

@@ -1,0 +1,30 @@
+- can_update = can?(current_user, :update_milestone, @group || @project)
+- can_delete = can?(current_user, :delete_milestone, @group || @project)
+- can_promote = @project && can_promote_group_milestones? && milestone.project
+- close_path = update_milestone_path(milestone, { state_event: :close })
+- reopen_path = update_milestone_path(milestone, { state_event: :activate })
+
+- if can_update
+  -# Keep in sync with the Close/Reopen item breakpoint in app/assets/javascripts/milestones/components/more_actions_dropdown.vue
+  - if milestone.active?
+    = render Pajamas::ButtonComponent.new(href: close_path, method: :put, size: :small, button_options: { class: 'btn-close gl-hidden @md/panel:gl-inline-flex' }) do
+      = _('Close milestone')
+  - else
+    = render Pajamas::ButtonComponent.new(href: reopen_path, method: :put, size: :small, button_options: { class: 'gl-hidden @md/panel:gl-inline-flex' }) do
+      = _('Reopen milestone')
+
+.js-vue-milestone-actions{ data: { id: milestone.id,
+  title: milestone.title,
+  is_active: milestone.active?.to_s,
+  show_delete: can_delete.to_s,
+  is_detail_page: 'true',
+  milestone_url: Gitlab::UrlBuilder.build(milestone, only_path: true),
+  edit_url: can_update ? edit_milestone_path(milestone) : '',
+  close_url: can_update ? close_path : '',
+  reopen_url: can_update ? reopen_path : '',
+  promote_url: can_promote ? promote_project_milestone_path(milestone.project, milestone) : '',
+  group_name: can_promote && milestone.project_milestone? && milestone.project.group ? milestone.project.group.name : '',
+  issue_count: milestone.total_issues_count,
+  merge_request_count: milestone.total_merge_requests_count,
+  size: 'small'
+} }

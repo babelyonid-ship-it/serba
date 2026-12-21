@@ -1,0 +1,10 @@
+---
+name: service_desk_add_external_participants_from_cc_updated
+description: The Service Desk setting to add external participants from Cc is updated
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/645645
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279624
+milestone: '19.7'
+feature_category: service_desk
+saved_to_database: true
+streamed: true
+scope: [Project]

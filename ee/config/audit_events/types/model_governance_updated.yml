@@ -1,0 +1,10 @@
+---
+name: model_governance_updated
+description: The Model governance settings of an instance, group, or project are updated
+introduced_by_issue: https://gitlab.com/groups/gitlab-org/-/work_items/24676
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274373
+feature_category: ai_abstraction_layer
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Instance, Group, Project]

@@ -1,0 +1,12 @@
+# @feature_category: mcp_server
+mutation saveProjectMemory($input: AiProjectMemorySaveInput!) {
+  aiProjectMemorySave(input: $input) {
+    memory {
+      id
+      summary
+      content
+      createdAt
+    }
+    errors
+  }
+}

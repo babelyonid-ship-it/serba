@@ -1,0 +1,9 @@
+# @feature_category: workspaces
+query getProjectsDetails($ids: [ID!]) {
+  projects(ids: $ids) {
+    nodes {
+      id
+      nameWithNamespace
+    }
+  }
+}

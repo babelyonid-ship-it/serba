@@ -1,0 +1,7 @@
+fragment MilestoneFragment on Milestone {
+  id
+  title
+  webPath
+  dueDate
+  expired
+}

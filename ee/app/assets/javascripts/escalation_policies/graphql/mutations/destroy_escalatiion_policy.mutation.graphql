@@ -1,0 +1,11 @@
+# @feature_category: incident_management
+#import "../fragments/escalation_policy.fragment.graphql"
+
+mutation DestroyEscalationPolicy($input: EscalationPolicyDestroyInput!) {
+  escalationPolicyDestroy(input: $input) {
+    escalationPolicy {
+      ...EscalationPolicy
+    }
+    errors
+  }
+}

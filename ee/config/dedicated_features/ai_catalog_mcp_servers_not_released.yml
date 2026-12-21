@@ -1,0 +1,5 @@
+---
+name: ai_catalog_mcp_servers_not_released
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279783
+milestone: '19.7'
+group: group::workflow catalog

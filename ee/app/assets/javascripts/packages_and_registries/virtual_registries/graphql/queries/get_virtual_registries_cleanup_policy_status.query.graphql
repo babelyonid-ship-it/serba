@@ -1,0 +1,10 @@
+# @feature_category: virtual_registry
+query getVirtualRegistriesCleanupPolicyStatus($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    virtualRegistriesCleanupPolicy {
+      enabled
+      nextRunAt
+    }
+  }
+}

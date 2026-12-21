@@ -1,0 +1,3 @@
+---
+name: read_agent_artifacts
+description: Grants the ability to read agent artifacts exposed through the agent artifacts dashboard, including audit events and session metadata, and the full content of sessions other than sessions you start from Slack and conversations with the default GitLab Duo agent or a custom agent

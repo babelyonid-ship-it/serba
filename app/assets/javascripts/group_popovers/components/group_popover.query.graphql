@@ -1,0 +1,27 @@
+# @feature_category: groups_and_projects
+query groupPopover($id: ID!, $first: Int!, $countLimit: Int!) {
+  groups(ids: [$id], first: 1) {
+    nodes {
+      id
+      fullName
+      fullPath
+      avatarUrl
+      mentionsDisabled
+      groupMembersCount(excludeInvites: true, limit: $countLimit)
+      groupMembers(relations: [DIRECT], first: $first) {
+        nodes {
+          id
+          accessLevel {
+            integerValue
+          }
+          user {
+            id
+            name
+            avatarUrl
+            webPath
+          }
+        }
+      }
+    }
+  }
+}

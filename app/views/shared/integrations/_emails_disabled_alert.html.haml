@@ -1,0 +1,8 @@
+- message = integration_emails_disabled_message(integration.project)
+- if message
+  = render Pajamas::AlertComponent.new(title: s_('Integrations|This integration cannot send emails'),
+    variant: :warning,
+    dismissible: false,
+    alert_options: { class: 'gl-mb-5', data: { testid: 'emails-disabled-alert' } }) do |c|
+    - c.with_body do
+      = message

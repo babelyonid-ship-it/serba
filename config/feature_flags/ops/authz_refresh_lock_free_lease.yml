@@ -1,0 +1,10 @@
+---
+name: authz_refresh_lock_free_lease
+description: Lease project_authorizations refresh events oldest first without the leasing lock or the per-group cap, so a large backlog drains at the speed of the refresh work. Refresh jobs keep flag values for their whole run, so changes take up to 2 minutes to apply everywhere
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637588
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284497
+rollout_issue_url:
+milestone: '19.8'
+group: group::authorization
+type: ops
+default_enabled: false

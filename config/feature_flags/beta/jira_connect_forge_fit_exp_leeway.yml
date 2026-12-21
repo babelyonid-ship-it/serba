@@ -1,0 +1,11 @@
+---
+name: jira_connect_forge_fit_exp_leeway
+description: Accept a Forge Invocation Token up to 30 seconds after it expires on
+  the Jira Connect controllers
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642907
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280929
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649424
+milestone: '19.8'
+group: group::work items
+type: beta
+default_enabled: false

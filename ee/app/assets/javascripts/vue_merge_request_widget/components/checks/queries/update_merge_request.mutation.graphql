@@ -1,0 +1,15 @@
+# @feature_category: code_review_workflow
+mutation updateMergeRequest($projectPath: ID!, $iid: String!, $overrideRequestedChanges: Boolean) {
+  mergeRequestUpdate(
+    input: {
+      projectPath: $projectPath
+      iid: $iid
+      overrideRequestedChanges: $overrideRequestedChanges
+    }
+  ) {
+    mergeRequest {
+      id
+    }
+    errors
+  }
+}

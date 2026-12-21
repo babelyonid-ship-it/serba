@@ -1,0 +1,4 @@
+# @feature_category: workspaces
+query getApplicationInfo {
+  gitpodEnabled
+}

@@ -1,0 +1,32 @@
+---
+key_path: counts.count_total_agent_platform_session_started_with_flow_variables
+description: Count of CI-run agent platform sessions started with at least one flow variable set, only counted while the ai_catalog_flow_variables feature flag is enabled
+product_group: agent_execution
+product_categories:
+  - duo_agent_platform
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279979
+time_frame:
+  - 28d
+  - 7d
+data_source: internal_events
+data_category: optional
+tiers:
+  - premium
+  - ultimate
+events:
+  - name: agent_platform_session_started
+    filter:
+      flow_variables_count: '1'
+  - name: agent_platform_session_started
+    filter:
+      flow_variables_count: '2-5'
+  - name: agent_platform_session_started
+    filter:
+      flow_variables_count: '6-10'
+  - name: agent_platform_session_started
+    filter:
+      flow_variables_count: '11_or_more'

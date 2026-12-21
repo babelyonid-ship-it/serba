@@ -1,0 +1,9 @@
+# @feature_category: container_registry
+mutation deleteContainerProtectionTagRule($input: DeleteContainerProtectionTagRuleInput!) {
+  deleteContainerProtectionTagRule(input: $input) {
+    containerProtectionTagRule {
+      id
+    }
+    errors
+  }
+}

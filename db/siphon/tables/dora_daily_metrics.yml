@@ -1,0 +1,26 @@
+---
+table: dora_daily_metrics
+database: main
+replication_targets:
+- name: clickhouse_main
+  target: siphon_dora_daily_metrics
+  consistency_checks:
+    - identifier: dora_daily_metrics
+      columns:
+        - deployment_frequency
+        - environment_id
+        - id
+        - incidents_count
+        - lead_time_for_changes_in_seconds
+        - project_id
+        - time_to_restore_service_in_seconds
+  dedup_by:
+  - id
+  dedup_by_columns_lookup_table: siphon_dora_daily_metrics_pg_pkey_ordered
+  reconcile:
+    column: traversal_path
+    expression_key_columns:
+    - project_id
+- name: gcs_parquet_consumer
+  dedup_by:
+  - id

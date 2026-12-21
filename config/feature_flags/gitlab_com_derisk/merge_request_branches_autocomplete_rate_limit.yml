@@ -1,0 +1,12 @@
+---
+name: merge_request_branches_autocomplete_rate_limit
+description: Enforces the rate limits on merge request source and target branch
+  autocomplete (per user when signed in, per IP address when anonymous); while
+  disabled, requests over the limit are only logged
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635699
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275316
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643268
+milestone: '19.7'
+group: group::code review
+type: gitlab_com_derisk
+default_enabled: false

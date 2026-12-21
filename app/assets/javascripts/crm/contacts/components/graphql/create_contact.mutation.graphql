@@ -1,0 +1,11 @@
+#import "./crm_contact_fields.fragment.graphql"
+
+# @feature_category: team_planning
+mutation createContact($input: CustomerRelationsContactCreateInput!) {
+  customerRelationsContactCreate(input: $input) {
+    contact {
+      ...ContactFragment
+    }
+    errors
+  }
+}

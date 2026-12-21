@@ -1,0 +1,11 @@
+---
+name: repository_cleanup_hand_off
+description: Stop RepositoryCleanupWorker at a safe point and hand off to a new job
+  instead of running until a deploy interrupts it
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643114
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278831
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645411
+milestone: '19.7'
+group: group::repository services
+type: gitlab_com_derisk
+default_enabled: false

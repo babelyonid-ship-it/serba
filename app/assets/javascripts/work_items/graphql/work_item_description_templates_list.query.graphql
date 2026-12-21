@@ -1,0 +1,12 @@
+#import "./work_item_description_templates_page.fragment.graphql"
+
+# @feature_category: team_planning
+query workItemDescriptionTemplatesList($fullPath: ID!) {
+  namespace(fullPath: $fullPath) {
+    id
+    workItemDescriptionTemplates {
+      __typename
+      ...WorkItemDescriptionTemplatesPage
+    }
+  }
+}

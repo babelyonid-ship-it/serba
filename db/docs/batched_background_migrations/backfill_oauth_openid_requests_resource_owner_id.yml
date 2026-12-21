@@ -1,0 +1,9 @@
+---
+migration_job_name: BackfillOauthOpenidRequestsResourceOwnerId
+description: Backfills the sharding key `oauth_openid_requests.resource_owner_id` from `oauth_access_grants`.
+feature_category: system_access
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278936
+milestone: '19.8'
+queued_migration_version: 20261208003746
+gitlab_schema: gitlab_main_org
+finalized_by: # version of the migration that finalized this BBM

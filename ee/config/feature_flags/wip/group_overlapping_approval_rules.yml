@@ -1,0 +1,11 @@
+---
+name: group_overlapping_approval_rules
+description: Count approval rules with the same approvers once in the merge request
+  approval totals
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643401
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276761
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644179
+milestone: '19.7'
+group: group::code review
+type: wip
+default_enabled: false

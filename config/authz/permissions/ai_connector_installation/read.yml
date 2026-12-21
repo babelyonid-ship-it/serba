@@ -1,0 +1,4 @@
+---
+name: read_ai_connector_installation
+description: Grants the ability to read the install record of a governed AI connector
+  application in a top-level group, and its members' access and connection status

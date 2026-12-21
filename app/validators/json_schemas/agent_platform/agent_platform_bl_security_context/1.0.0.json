@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Runtime dials for the business logic security scan flow, from project CI/CD variables. Sent only for that flow, and only while the BLSA flow is enabled for the instance or namespace.",
+  "type": "object",
+  "properties": {
+    "scan_effort": {
+      "type": "string",
+      "enum": [
+        "low",
+        "standard",
+        "high"
+      ],
+      "description": "The scan's effort tier, from the BL_SCAN_EFFORT project CI/CD variable, stripped and lowercased. Always sent: \"low\" when the variable is unset, blank or not one of these values."
+    },
+    "target_files": {
+      "type": "string",
+      "description": "Restricts the scan to specific files, as a comma-, semicolon- or whitespace-separated list of paths. Sent only when the run checks out a branch other than the default branch, so default-branch runs are always whole-repository scans. Taken from the BL_TARGET_FILES project CI/CD variable when it is set; otherwise, when the goal is a merge request IID, derived from that merge request's diff (the added and modified files, one per line). Omitted otherwise, and when the diff overflowed, lists more than 400 files, or has a path containing whitespace, a comma or a semicolon; the run is then a whole-repository scan."
+    },
+    "known_findings": {
+      "type": "string",
+      "description": "A JSON array of the project's previous business logic security findings on the default branch (detected, confirmed or dismissed), so the scan does not raise them again. Each entry has file, start_line, title, severity and state, id and cwe (null when absent) and, when it has one, signature_sha. Active findings also have code_excerpt; dismissed ones do not. Active findings are listed first. When target files are given, only findings in those files are sent. Omitted when there are none, when the feature is off for the project, when the target files leave no room under the size limit, when the project's license has no vulnerability finding signatures, or when there is no session owner or the owner cannot read vulnerabilities."
+    }
+  },
+  "required": [
+    "scan_effort"
+  ],
+  "additionalProperties": false
+}

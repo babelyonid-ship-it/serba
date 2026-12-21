@@ -1,0 +1,34 @@
+# @feature_category: artifact_registry
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getArtifactRegistrySearchedRepositoryPackages(
+  $organizationId: OrganizationsOrganizationID!
+  $name: String!
+  $first: Int
+  $last: Int
+  $before: String
+  $after: String
+  $search: String!
+) {
+  organization(id: $organizationId) {
+    id
+    artifactCentralRepository(name: $name) {
+      id
+      name
+      format
+      packages(first: $first, last: $last, before: $before, after: $after, search: $search) {
+        nodes {
+          ... on ArtifactCentralRpmPackage {
+            id
+            name
+            versionsCount
+            lastDownloadedAt
+          }
+        }
+        pageInfo {
+          ...PageInfo
+        }
+      }
+    }
+  }
+}

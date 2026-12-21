@@ -1,0 +1,147 @@
+import { GlDisclosureDropdownItem, GlTooltip } from '@gitlab/ui';
+import { mountExtended } from 'helpers/vue_test_utils_helper';
+import UserMenuProfileItem from '~/super_sidebar/components/user_menu_profile_item.vue';
+import UserStatusBubble from '~/vue_shared/components/user_status_bubble.vue';
+import { userMenuMockData, userMenuMockStatus } from '../mock_data';
+
+describe('UserMenuProfileItem component', () => {
+  let wrapper;
+
+  const findGlDisclosureDropdownItem = () => wrapper.findComponent(GlDisclosureDropdownItem);
+  const findGlTooltip = () => wrapper.findComponent(GlTooltip);
+  const findUserStatus = () => wrapper.findByTestId('user-menu-status');
+  const createWrapper = (userDataChanges = {}) => {
+    wrapper = mountExtended(UserMenuProfileItem, {
+      propsData: {
+        user: {
+          ...userMenuMockData,
+          ...userDataChanges,
+        },
+      },
+      stubs: {
+        GlDisclosureDropdownItem,
+      },
+    });
+  };
+
+  beforeEach(() => {
+    createWrapper();
+  });
+
+  it('renders menu item', () => {
+    expect(findGlDisclosureDropdownItem().exists()).toBe(true);
+  });
+
+  it('passes the item to the disclosure dropdown item', () => {
+    expect(findGlDisclosureDropdownItem().props('item')).toEqual(
+      expect.objectContaining({
+        text: userMenuMockData.name,
+        href: '/thefox',
+      }),
+    );
+  });
+
+  it("renders user's name", () => {
+    expect(findGlDisclosureDropdownItem().text()).toContain(userMenuMockData.name);
+  });
+
+  it("renders user's username", () => {
+    expect(findGlDisclosureDropdownItem().text()).toContain(userMenuMockData.username);
+  });
+
+  describe('Busy status', () => {
+    describe('when user is NOT busy', () => {
+      it('should not render "Busy"', () => {
+        expect(findGlDisclosureDropdownItem().text()).not.toContain('Busy');
+      });
+    });
+    describe('when user is busy', () => {
+      beforeEach(() => {
+        createWrapper({ status: { customized: true, busy: true } });
+      });
+
+      it('should  render "Busy"', () => {
+        expect(findGlDisclosureDropdownItem().text()).toContain('Busy');
+      });
+    });
+  });
+
+  describe('User status', () => {
+    describe('when not customized', () => {
+      it('should not render it', () => {
+        expect(findUserStatus().exists()).toBe(false);
+      });
+    });
+
+    describe('when customized', () => {
+      beforeEach(() => {
+        createWrapper({ status: { ...userMenuMockStatus, customized: true } });
+      });
+
+      it('should render it in a status bubble', () => {
+        expect(findUserStatus().exists()).toBe(true);
+        expect(wrapper.findComponent(UserStatusBubble).element).toBe(findUserStatus().element);
+      });
+
+      it('should render status emoji', () => {
+        expect(findUserStatus().find('gl-emoji').attributes('data-name')).toBe(
+          userMenuMockData.status.emoji,
+        );
+      });
+
+      it('should render status message', () => {
+        expect(findUserStatus().html()).toContain(userMenuMockData.status.message_html);
+      });
+
+      it("sets the tooltip's target to the status bubble", () => {
+        expect(findGlTooltip().props('target')?.().$el).toBe(findUserStatus().element);
+      });
+
+      describe('Tooltip', () => {
+        describe('when message has some text', () => {
+          beforeEach(() => {
+            createWrapper({
+              status: { ...userMenuMockStatus, customized: true, message_html: 'Has text' },
+            });
+          });
+
+          it('renders the tooltip', () => {
+            expect(findGlTooltip().exists()).toBe(true);
+          });
+        });
+
+        describe('when message is empty', () => {
+          it('does not render the tooltip', () => {
+            createWrapper({
+              status: { ...userMenuMockStatus, customized: true, message_html: '' },
+            });
+            expect(findGlTooltip().exists()).toBe(false);
+          });
+        });
+      });
+
+      describe('when message is empty', () => {
+        it('renders only the emoji in the status bubble', () => {
+          createWrapper({
+            status: { ...userMenuMockStatus, customized: true, message_html: '' },
+          });
+
+          expect(findUserStatus().find('gl-emoji').exists()).toBe(true);
+          expect(findUserStatus().text()).toBe('');
+        });
+      });
+    });
+  });
+
+  describe('Tracking', () => {
+    it('sets the tracking attributes', () => {
+      expect(findGlDisclosureDropdownItem().find('a').attributes()).toEqual(
+        expect.objectContaining({
+          'data-track-property': 'nav_user_menu',
+          'data-track-action': 'click_link',
+          'data-track-label': 'user_profile',
+        }),
+      );
+    });
+  });
+});

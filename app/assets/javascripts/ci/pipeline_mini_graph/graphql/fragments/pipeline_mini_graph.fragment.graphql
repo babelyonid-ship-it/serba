@@ -1,0 +1,42 @@
+# The fields that PipelineMiniGraph reads, except the upstream pipeline.
+# Subscriptions spread this fragment, because a status event does not change the upstream pipeline.
+# Select downstream only here: queries and subscriptions must use the same arguments to share one cached connection.
+
+fragment PipelineMiniGraph on Pipeline {
+  id
+  path
+  stages {
+    nodes {
+      id
+      name
+      detailedStatus {
+        id
+        icon
+        label
+        tooltip
+      }
+    }
+  }
+  downstream(first: 3) {
+    count
+    nodes {
+      id
+      iid
+      name
+      path
+      project {
+        id
+        name
+        fullPath
+      }
+      detailedStatus {
+        id
+        detailsPath
+        icon
+        label
+        name
+        tooltip
+      }
+    }
+  }
+}

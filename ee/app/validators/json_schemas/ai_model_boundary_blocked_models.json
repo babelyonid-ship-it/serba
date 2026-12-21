@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Base models blocked at one level of a model boundary, with the reason for each",
+  "type": "array",
+  "maxItems": 100,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["base_model", "reason"],
+    "properties": {
+      "base_model": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "reason": {
+        "type": "string",
+        "enum": ["cost", "no_zdr", "other"]
+      }
+    }
+  }
+}

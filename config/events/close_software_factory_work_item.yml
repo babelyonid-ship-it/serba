@@ -1,0 +1,25 @@
+---
+description: A work item with the built-with-sf label was closed, which marks the work item as leaving the Software Factory
+internal_events: true
+status: active
+action: close_software_factory_work_item
+identifiers:
+  - project
+  - namespace
+  - user
+additional_properties:
+  label:
+    description: Work item type (e.g. Issue, Task, Epic)
+  property:
+    description: User role in the namespace of the work item
+  work_item_id:
+    description: ID of the closed work item
+product_group: dap_events
+product_categories:
+  - dap_event_platform
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281557
+tiers:
+  - free
+  - premium
+  - ultimate

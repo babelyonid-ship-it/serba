@@ -1,0 +1,7 @@
+// Un-hide inputs for @gitlab/ui custom checkboxes and radios so Capybara can target them.
+// Capybara treats any opacity above 0 as visible. Near 0, the native input stays out of
+// screenshots, which then show only the @gitlab/ui control, as in production.
+.custom-control-input {
+  z-index: 500;
+  opacity: 0.001;
+}

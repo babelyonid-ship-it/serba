@@ -1,0 +1,11 @@
+# @feature_category: team_planning
+query issueHealthStatus($fullPath: ID!, $iid: String) {
+  namespace: project(fullPath: $fullPath) {
+    id
+    issuable: issue(iid: $iid) {
+      id
+      healthStatus
+      state
+    }
+  }
+}

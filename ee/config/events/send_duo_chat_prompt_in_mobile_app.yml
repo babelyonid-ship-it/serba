@@ -1,0 +1,40 @@
+---
+description: User sends a prompt to GitLab Duo in the GitLab mobile app
+internal_events: true
+status: active
+action: send_duo_chat_prompt_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'Kind of chat: agentic, classic, or flow_session'
+  property:
+    description: 'How the prompt was entered: typed, dictated, suggestion, command, or clarification'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+  execute_path:
+    description: 'How the turn runs: socket or server'
+  model:
+    description: Model used for the turn, as the id from the list of models that GitLab offers; self_hosted for a self-hosted model, never its name
+  flow_type:
+    description: Agent or flow the prompt was sent to, as the fixed id of an agent or flow that GitLab ships, for example developer; chat for the default chat; custom for any agent or flow created by a user or group, never its name
+  attachments:
+    description: Number of images attached, 0 to 5
+  web_search:
+    description: 'Whether web search is on: on or off'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- chat_engine
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- premium
+- ultimate
+classification: duo

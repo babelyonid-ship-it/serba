@@ -1,0 +1,26 @@
+---
+description: User approves a merge request in the GitLab mobile app
+internal_events: true
+status: active
+action: approve_merge_request_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the approval was given: todo_landing, mr_menu, changes, review_sheet, or notification_action'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- code_review_workflow
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

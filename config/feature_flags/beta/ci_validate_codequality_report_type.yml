@@ -1,0 +1,10 @@
+---
+name: ci_validate_codequality_report_type
+description: Validate that artifacts:reports:codequality is a string or an array of strings.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/573784
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281353
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/648015
+milestone: '19.8'
+group: group::code scanning
+type: beta
+default_enabled: true

@@ -1,0 +1,3 @@
+---
+name: read_jobs_statistics
+description: Grants the ability to read statistics of the jobs that runners execute

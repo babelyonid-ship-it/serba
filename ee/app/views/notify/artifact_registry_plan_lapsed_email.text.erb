@@ -1,0 +1,14 @@
+<% date = l(@suspension_date, format: :long_unpadded) %>
+<%= format(s_('ArtifactRegistry|Hi %{username},'), username: sanitize_name(@user.name)) %>
+
+<% if @group %>
+<%= format(s_("ArtifactRegistry|The subscription for %{group_name} no longer includes Artifact Central. Starting %{date}, you can pull and view your artifacts, but you can't push or change them."), group_name: @group.name, date: date) %>
+<% else %>
+<%= format(s_("ArtifactRegistry|The subscription for your GitLab instance no longer includes Artifact Central. Starting %{date}, you can pull and view your artifacts, but you can't push or change them."), date: date) %>
+<% end %>
+
+<%= format(s_('ArtifactRegistry|%{link_start}Renew your subscription%{link_end} before %{date} to keep full access without interruption.'), link_start: '', link_end: '', date: date) %>
+
+<%= @renew_url %>
+
+<%= s_('ArtifactRegistry|Learn what happens next') %>: <%= @docs_url %>

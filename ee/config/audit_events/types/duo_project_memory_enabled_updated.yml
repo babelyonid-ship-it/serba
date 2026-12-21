@@ -1,0 +1,10 @@
+---
+name: duo_project_memory_enabled_updated
+description: In a group, the setting that allows project memory is changed
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/649165
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283757
+feature_category: duo_agent_platform
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Group]

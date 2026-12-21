@@ -1,0 +1,13 @@
+#import "~/graphql_shared/fragments/label.fragment.graphql"
+
+# @feature_category: team_planning
+mutation createLabel($title: String!, $color: String, $projectPath: ID, $groupPath: ID) {
+  labelCreate(
+    input: { title: $title, color: $color, projectPath: $projectPath, groupPath: $groupPath }
+  ) {
+    label {
+      ...Label
+    }
+    errors
+  }
+}

@@ -1,0 +1,32 @@
+---
+description: User approves or denies a tool call of GitLab Duo in the GitLab mobile app
+internal_events: true
+status: active
+action: respond_to_tool_approval_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'Decision: approve or deny'
+  property:
+    description: Tool the approval was for, as the fixed name of a tool built into GitLab Duo, for example run_command or create_file; custom for a tool from an MCP server or any other tool that is not built in, never its name
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+  with_reason:
+    description: For deny, whether a reason was given, as the string true or false
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- chat_engine
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- premium
+- ultimate
+classification: duo

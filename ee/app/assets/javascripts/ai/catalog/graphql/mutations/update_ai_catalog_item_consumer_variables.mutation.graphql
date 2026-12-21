@@ -1,0 +1,19 @@
+# @feature_category: ai_catalog_curation
+mutation updateAiCatalogItemConsumerVariables(
+  $id: AiCatalogItemConsumerID!
+  $variables: [AiCatalogItemConsumerVariableInput!]!
+) {
+  aiCatalogItemConsumerUpdate(input: { id: $id, variables: $variables }) {
+    errors
+    itemConsumer {
+      id
+      variables {
+        id
+        key
+        masked
+        value
+        updatedAt
+      }
+    }
+  }
+}

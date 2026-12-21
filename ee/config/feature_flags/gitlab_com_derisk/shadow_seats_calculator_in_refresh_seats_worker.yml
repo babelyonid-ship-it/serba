@@ -1,0 +1,10 @@
+---
+name: shadow_seats_calculator_in_refresh_seats_worker
+description: Compares SeatsCalculator seat counts with production billed users in RefreshSeatsWorker and logs the result
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636904
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277154
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645346
+milestone: '19.7'
+group: group::seat management
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,13 @@
+---
+table_name: ai_catalog_external_mcp_server_tools
+classes:
+- Ai::Catalog::ExternalMcpServerTool
+feature_categories:
+- ai_governance
+description: Tools that an external MCP server registered in the AI Catalog serves to a top-level group, saved so the group can set rules on them
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275654
+milestone: '19.8'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  namespace_id: namespaces
+table_size: small

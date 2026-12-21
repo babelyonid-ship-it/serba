@@ -1,0 +1,17 @@
+---
+table_name: dependency_firewall_monitored_packages
+classes:
+- Security::DependencyFirewallMonitoredPackage
+feature_categories:
+- dependency_firewall
+description: Ledger of package versions the dependency firewall admitted in Monitor
+  mode, one row per project, category and package URL.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277497
+milestone: '19.7'
+gitlab_schema: gitlab_sec
+sharding_key:
+  project_id: projects
+table_size: small
+notes: namespace_id is the top-level group the project was in when the package was last seen, so a
+  group's rows can be counted without a cross-database join to projects. After a transfer it changes
+  on the next sighting.

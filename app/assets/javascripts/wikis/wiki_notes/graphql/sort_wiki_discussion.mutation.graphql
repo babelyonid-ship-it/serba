@@ -1,0 +1,4 @@
+# @feature_category: wiki
+mutation SortWikiDiscussion($sortOrder: WikiDiscussionSortOrder) {
+  sortWikiDiscussion(by: $sortOrder) @client
+}

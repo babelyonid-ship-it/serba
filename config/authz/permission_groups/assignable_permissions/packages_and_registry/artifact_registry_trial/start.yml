@@ -1,0 +1,9 @@
+---
+name: start_artifact_registry_trial
+description: Grants the ability to start the Artifact Central trial of an organization on GitLab.com, or of the whole instance on GitLab Self-Managed and GitLab Dedicated
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - start_artifact_central_trial

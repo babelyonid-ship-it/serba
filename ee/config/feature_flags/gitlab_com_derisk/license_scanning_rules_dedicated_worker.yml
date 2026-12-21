@@ -1,0 +1,11 @@
+---
+name: license_scanning_rules_dedicated_worker
+description: Evaluates license_scanning approval policy rules in a dedicated worker
+  instead of Ci::SyncReportsToReportApprovalRulesWorker
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640558
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282264
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648101
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

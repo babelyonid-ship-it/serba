@@ -1,0 +1,10 @@
+---
+name: cloud_connector_organization_uuid_lookup
+description: Look up the linked Organization to add the gitlab_organization_uuid claim to Cloud Connector tokens on GitLab.com.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646839
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282421
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648278
+milestone: '19.8'
+group: group::ai core infra
+type: gitlab_com_derisk
+default_enabled: false

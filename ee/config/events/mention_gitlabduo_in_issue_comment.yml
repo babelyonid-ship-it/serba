@@ -1,0 +1,22 @@
+---
+description: When a user mentions @GitLabDuo in an issue or task comment
+internal_events: true
+action: mention_gitlabduo_in_issue_comment
+classification: duo
+identifiers:
+- project
+- namespace
+- user
+product_group: duo_chat
+product_categories:
+- duo_chat
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282815
+tiers:
+- premium
+- ultimate
+additional_properties:
+  label:
+    description: The work item type of the item the comment is on (issue or task)
+  property:
+    description: The visibility of the comment thread (public, internal or confidential)

@@ -1,0 +1,12 @@
+# @feature_category: container_registry
+mutation updateContainerProtectionTagRule($input: UpdateContainerProtectionTagRuleInput!) {
+  updateContainerProtectionTagRule(input: $input) {
+    containerProtectionTagRule {
+      id
+      tagNamePattern
+      minimumAccessLevelForPush
+      minimumAccessLevelForDelete
+    }
+    errors
+  }
+}

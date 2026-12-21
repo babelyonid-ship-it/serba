@@ -1,0 +1,13 @@
+<%= format(s_('ArtifactRegistry|Hi %{username},'), username: sanitize_name(@user.name)) %>
+
+<% if @group %>
+<%= format(s_("ArtifactRegistry|The subscription for %{group_name} no longer includes Artifact Central. You can pull artifacts, but can't push new ones."), group_name: @group.name) %>
+<% else %>
+<%= s_("ArtifactRegistry|The subscription for your GitLab instance no longer includes Artifact Central. You can pull artifacts, but can't push new ones.") %>
+<% end %>
+
+<%= format(s_('ArtifactRegistry|Artifact Central is read-only until you %{link_start}renew your subscription%{link_end}.'), link_start: '', link_end: '') %>
+
+<%= @renew_url %>
+
+<%= s_('ArtifactRegistry|Learn what happens next') %>: <%= @docs_url %>

@@ -1,0 +1,5 @@
+---
+RSpec/AvoidConditionalStatements:
+  Exclude:
+    - 'spec/features/groups/navbar_spec.rb'
+    - 'spec/features/projects/deploy_keys_spec.rb'

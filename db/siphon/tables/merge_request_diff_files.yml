@@ -1,0 +1,27 @@
+---
+table: merge_request_diff_files
+original_table_name: merge_request_diff_files_99208b8fac
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_merge_request_diff_files
+    consistency_checks:
+      - identifier: merge_request_diff_files
+        columns:
+          - merge_request_diff_id
+          - new_path
+          - old_path
+          - project_id
+          - relative_order
+    dedup_by_columns_lookup_table: siphon_merge_request_diff_files_pg_pkey_ordered
+    dedup_by:
+      - merge_request_diff_id
+      - relative_order
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - merge_request_diff_id
+      - relative_order

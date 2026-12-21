@@ -1,0 +1,12 @@
+---
+name: todos_pending_count_bounded
+description: Caps the cached pending to-do count at 10,000, returning 10,001 above
+  it
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/509515
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277868
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645196
+milestone: '19.7'
+group: group::engagement
+type: gitlab_com_derisk
+default_enabled: false
+log_state_changes: true

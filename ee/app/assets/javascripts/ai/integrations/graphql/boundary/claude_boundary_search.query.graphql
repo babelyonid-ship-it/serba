@@ -1,0 +1,22 @@
+# @feature_category: ai_governance
+query getClaudeBoundarySearch($fullPath: ID!, $search: String) {
+  group(fullPath: $fullPath) {
+    id
+    descendantGroups(search: $search, first: 20) {
+      nodes {
+        id
+        name
+        fullPath
+        projectsCount
+        descendantGroupsCount
+      }
+    }
+    projects(includeSubgroups: true, search: $search, first: 20) {
+      nodes {
+        id
+        name
+        fullPath
+      }
+    }
+  }
+}

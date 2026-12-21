@@ -1,0 +1,11 @@
+---
+name: flow_trigger_dispatched
+description: A flow trigger dispatched a GitLab Duo Agent Platform flow run against a resolved branch and
+  commit. Recorded only for runs that execute in a CI/CD pipeline
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/634157
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282851
+feature_category: dap_triggers
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Project]

@@ -1,0 +1,11 @@
+---
+name: forward_dap_mcp_images_in_workhorse
+description: Lets Workhorse forward an image returned by an MCP tool to Duo Workflow
+  Service as an image response
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641855
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280404
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647040
+milestone: '19.8'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

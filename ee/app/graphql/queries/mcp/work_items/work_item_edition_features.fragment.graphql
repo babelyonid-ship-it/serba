@@ -1,0 +1,23 @@
+# @feature_category: mcp_server
+fragment WorkItemEditionFeatures on WorkItemFeatures {
+  healthStatus {
+    healthStatus
+  }
+  status {
+    status {
+      id
+      name
+    }
+  }
+  agentPlan {
+    readinessScore
+    content
+    generationStatus
+    readinessScoreFeedback
+    openQuestionsCount
+    softwareFactory {
+      inFactory
+      stages
+    }
+  }
+}

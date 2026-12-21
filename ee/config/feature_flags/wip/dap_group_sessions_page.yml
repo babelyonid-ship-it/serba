@@ -1,0 +1,10 @@
+---
+name: dap_group_sessions_page
+description: Show all users' sessions on the top-level group Sessions page, and let users who can use GitLab Duo workflows in a group read other users' remote sessions in that group and its subgroups.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637224
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278910
+rollout_issue_url:
+milestone: '19.7'
+group: group::agent execution
+type: wip
+default_enabled: false

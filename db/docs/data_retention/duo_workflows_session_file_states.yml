@@ -1,0 +1,11 @@
+---
+# Rows are removed with their session file (ON DELETE CASCADE from duo_workflows_session_files),
+# which has its own 30-day retention policy.
+exclude:
+  reason: transient_data
+retention_window: 30
+enforcement_strategy: none
+enforcing: false
+pause_mechanism:
+  type: none
+work_item: https://gitlab.com/gitlab-org/gitlab/-/work_items/639618

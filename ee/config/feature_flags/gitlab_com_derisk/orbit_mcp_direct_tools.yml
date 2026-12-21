@@ -1,0 +1,10 @@
+---
+name: orbit_mcp_direct_tools
+description: Offer direct Orbit tools (such as get_orbit_context) on the Orbit MCP server.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/orbit/-/epics/24
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280436
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647147
+milestone: '19.8'
+group: group::context-systems
+type: gitlab_com_derisk
+default_enabled: false

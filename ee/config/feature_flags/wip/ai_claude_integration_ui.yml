@@ -1,0 +1,11 @@
+---
+name: ai_claude_integration_ui
+description: Show the Claude integration card and its setup pages on the AI Integrations
+  page of a top-level group
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642770
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280045
+rollout_issue_url:
+milestone: '19.8'
+group: group::ai governance
+type: wip
+default_enabled: false

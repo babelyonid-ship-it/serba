@@ -1,0 +1,11 @@
+---
+name: dependency_firewall_plg_entry
+description: Shows the Dependency Firewall page and menu item in a top-level group
+  before the firewall is turned on
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645000
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279796
+rollout_issue_url:
+milestone: '19.8'
+group: group::dependency firewall
+type: wip
+default_enabled: false

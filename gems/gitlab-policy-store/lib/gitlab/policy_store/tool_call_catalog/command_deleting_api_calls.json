@@ -1,0 +1,248 @@
+{
+  "id": "command_deleting_api_calls",
+  "name": "Commands that delete",
+  "description": "Blocks commands that delete something through an API: HTTP DELETE requests from tools such as curl and glab api, glab delete subcommands such as glab ci delete, and GraphQL mutations such as pipelineDestroy. Deleting local files, for example with rm, is not blocked.",
+  "value": {
+    "target": "command",
+    "blocked_patterns": [
+      "(-[A-Za-z]*X[\\s=]*|--request[\\s=]+|--method[\\s=]+)['\"]?(?i:delete)\\b",
+      "(?i)(x-http-method-override|(^|[^a-z0-9_]|-[a-z]*[df])_method)[\"']?\\s*[:=]\\s*[\"']?delete\\b",
+      "(?i)\\bglab([ \\t]|\\\\\\n)+(([a-z][a-z-]*|--?[a-z][a-z-]*(=|([ \\t]|\\\\\\n)+)(\"[^\"]*\"|'[^']*'|[^-\\s\"';&|)][^\\s;&|)]*)|-[a-z][^\\s\"'=;&|)]+)([ \\t]|\\\\\\n)+)+(delete|del|remove|rm)([\\s;&|)]|$)",
+      "(?s)\\bmutation\\b.*\\b[a-z][A-Za-z0-9]*(Destroy|Delete|Remove)[A-Za-z0-9]*\\s*\\(",
+      "(?s)\\bmutation\\b.*\\b(destroy|delete|remove)[A-Z][A-Za-z0-9]*\\s*\\("
+    ]
+  },
+  "action": "block",
+  "message": "Commands that delete, destroy, or remove something through an API are blocked.",
+  "enabled": true,
+  "vectors": [
+    {
+      "command": "glab api projects/42/pipelines/1001 -X DELETE",
+      "matches": true
+    },
+    {
+      "command": "glab api -X DELETE projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api -XDELETE projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api -X=DELETE projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api --method DELETE projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api --method=delete projects/42/pipelines/1001 -i",
+      "matches": true
+    },
+    {
+      "command": "GITLAB_HOST=gitlab.com glab api projects/42/pipelines/1001 -X DELETE 2>&1 | head -5",
+      "matches": true
+    },
+    {
+      "command": "curl -s -X 'DELETE' -H \"PRIVATE-TOKEN: $TOKEN\" https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "curl --request DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "wget --method=DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "wget --method=Delete https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "curl -X POST -d _method=DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "curl -X POST -d_method=DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "curl -X POST -F_method=DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api -X POST -H 'X-HTTP-Method-Override: DELETE' projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab ci delete 1001",
+      "matches": true
+    },
+    {
+      "command": "glab ci delete --status=failed --older-than 24h",
+      "matches": true
+    },
+    {
+      "command": "glab mr delete 12",
+      "matches": true
+    },
+    {
+      "command": "glab mr del 12",
+      "matches": true
+    },
+    {
+      "command": "glab variable delete DEPLOY_TOKEN",
+      "matches": true
+    },
+    {
+      "command": "glab -R group/project mr delete 12",
+      "matches": true
+    },
+    {
+      "command": "glab -Rgroup/project mr delete 12",
+      "matches": true
+    },
+    {
+      "command": "glab -R \"group/project\" issue del 7",
+      "matches": true
+    },
+    {
+      "command": "glab ci --repo=group/project delete 1001",
+      "matches": true
+    },
+    {
+      "command": "glab -R group/project \\\n  mr delete 12",
+      "matches": true
+    },
+    {
+      "command": "glab ci list --status failed; glab ci delete 1001",
+      "matches": true
+    },
+    {
+      "command": "glab api graphql -f query='mutation { pipelineDestroy(input: {id: \"gid://gitlab/Ci::Pipeline/1001\"}) { errors } }'",
+      "matches": true
+    },
+    {
+      "command": "glab api graphql -f query='mutation { destroyNote(input: {id: \"gid://gitlab/Note/7\"}) { errors } }'",
+      "matches": true
+    },
+    {
+      "command": "curl -sX DELETE https://gitlab.com/api/v4/projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api -iX DELETE projects/42/pipelines/1001",
+      "matches": true
+    },
+    {
+      "command": "glab api graphql -f query='mutation { todoDeleteMany(input: {ids: [\"gid://gitlab/Todo/1\"]}) { errors } }'",
+      "matches": true
+    },
+    {
+      "command": "glab api graphql -f query='mutation { ciJobTokenScopeRemoveProject(input: {projectPath: \"group/project\", targetProjectPath: \"group/other\"}) { errors } }'",
+      "matches": true
+    },
+    {
+      "command": "glab ci list",
+      "matches": false
+    },
+    {
+      "command": "glab ci status",
+      "matches": false
+    },
+    {
+      "command": "glab api projects/42/pipelines/1001",
+      "matches": false
+    },
+    {
+      "command": "glab api projects/42/pipelines?per_page=5",
+      "matches": false
+    },
+    {
+      "command": "curl -s https://gitlab.com/api/v4/projects/42/pipelines",
+      "matches": false
+    },
+    {
+      "command": "curl -x delete.proxy.example.com:8080 https://gitlab.com/api/v4/projects/42",
+      "matches": false
+    },
+    {
+      "command": "curl -X POST -d _method=PUT -d name=bug https://gitlab.com/api/v4/projects/42/labels",
+      "matches": false
+    },
+    {
+      "command": "grep -rn \"X-HTTP-Method-Override\" lib/",
+      "matches": false
+    },
+    {
+      "command": "grep -rn \"request_method=delete\" log/",
+      "matches": false
+    },
+    {
+      "command": "glab mr view 12",
+      "matches": false
+    },
+    {
+      "command": "glab mr note 12 -m \"remove the debug output before merging\"",
+      "matches": false
+    },
+    {
+      "command": "glab api graphql -f query='query { project(fullPath: \"group/project\") { pipelines { count } } }'",
+      "matches": false
+    },
+    {
+      "command": "grep -rn DELETE app/",
+      "matches": false
+    },
+    {
+      "command": "rm -rf build",
+      "matches": false
+    },
+    {
+      "command": "git status && git log -1",
+      "matches": false
+    },
+    {
+      "command": "grep -rn \"beforeDestroy(\" app/assets/javascripts",
+      "matches": false
+    },
+    {
+      "command": "grep -rn \"removeEventListener(\" .",
+      "matches": false
+    },
+    {
+      "command": "node -e \"localStorage.removeItem('x')\"",
+      "matches": false
+    },
+    {
+      "command": "glab mr checkout remove-legacy-flags",
+      "matches": false
+    },
+    {
+      "command": "glab mr checkout del-branch",
+      "matches": false
+    },
+    {
+      "command": "glab issue list --search delete",
+      "matches": false
+    },
+    {
+      "command": "glab mr create -t \"delete the old cache\" -d 'remove it' --draft",
+      "matches": false
+    },
+    {
+      "command": "glab ci status --branch main; rm -rf build",
+      "matches": false
+    },
+    {
+      "command": "glab mr list\nrm -rf node_modules",
+      "matches": false
+    },
+    {
+      "command": "glab ci view remove-x",
+      "matches": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# @feature_category: incident_management
+query getSlaDueAt($iid: String!, $fullPath: ID!) {
+  project(fullPath: $fullPath) {
+    id
+    issue(iid: $iid) {
+      id
+      slaDueAt
+    }
+  }
+}

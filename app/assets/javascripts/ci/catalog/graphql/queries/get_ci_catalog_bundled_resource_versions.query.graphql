@@ -1,0 +1,14 @@
+# @feature_category: pipeline_composition
+
+query getCiCatalogBundledResourceVersions($serverFqdn: String!, $fullPath: ID!, $search: String) {
+  ciCatalogBundledResource(serverFqdn: $serverFqdn, fullPath: $fullPath) {
+    id
+    versions(search: $search, first: 10) {
+      nodes {
+        id
+        name
+        releasedAt
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# @feature_category: continuous_integration
+#import "~/graphql_shared/fragments/ci_icon.fragment.graphql"
+#import "~/ci/pipeline_mini_graph/graphql/fragments/pipeline_mini_graph.fragment.graphql"
+
+# The row refetches only for a new head pipeline, so this event sends every field
+# that changes while the pipeline runs. It is separate from mrPipelineUpdated, so the
+# REST row does not receive these fields.
+subscription mrWidgetPipelineStatusUpdated($pipelineId: CiPipelineID!) {
+  ciPipelineStatusUpdated(pipelineId: $pipelineId) {
+    ...PipelineMiniGraph
+    active
+    status
+    finishedAt
+    coverage
+    detailedStatus {
+      name
+      favicon
+      group
+      label
+      tooltip
+      ...CiIcon
+    }
+    # The REST row reads these stage fields from the store, through setPipelineStatusData.
+    # Remove them with the mr_widget_pipeline_graphql flag: https://gitlab.com/gitlab-org/gitlab/-/work_items/647485
+    stages {
+      nodes {
+        id
+        status
+        detailedStatus {
+          name
+          favicon
+          group
+          ...CiIcon
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: ai_tool_call_policy_snapshot
+description: Serve the AI tool-call policy snapshot of a project, which glab matches tool calls against locally
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634678
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278407
+rollout_issue_url:
+milestone: '19.7'
+group: group::ai governance
+type: wip
+default_enabled: false

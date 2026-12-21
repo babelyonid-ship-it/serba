@@ -1,0 +1,9 @@
+---
+name: read_feature_flag_user_list
+description: Grants the ability to read feature flag user lists, the named lists of user IDs that a feature flag can be turned on for
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_feature_flag_user_list

@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+module Types
+  module PermissionTypes
+    module WorkItems
+      class SavedView < BasePermissionType
+        graphql_name 'SavedViewPermissions'
+        feature_category :planning_views
+        description 'Check permissions for the current user on a saved view'
+
+        authorize_granular_token parent_authorizes: :read_work_item_saved_view
+
+        abilities :read_saved_view, :update_saved_view, :delete_saved_view, :update_saved_view_visibility
+      end
+    end
+  end
+end

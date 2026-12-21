@@ -1,0 +1,33 @@
+fragment AgentArtifactsAiGovernanceSessions on AiGovernanceSessionConnection {
+  nodes {
+    id
+    sessionId
+    source
+    flowType
+    agentType
+    webPath
+    downloadPath
+    sessionStartedAt
+    auditEventsCount
+    triggerEventType @gl_introduced(version: "19.7.0")
+    project {
+      id
+      name
+      webPath
+      fullPath
+    }
+    triggeredBy {
+      id
+      name
+      username
+      avatarUrl
+      webPath
+    }
+  }
+  pageInfo {
+    hasNextPage
+    hasPreviousPage
+    startCursor
+    endCursor
+  }
+}

@@ -1,0 +1,11 @@
+---
+name: log_graphql_namespace_attribution
+description: Logs the namespaces a GraphQL request names and the cost of resolving
+  their plans, without changing the response.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647158
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282500
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648533
+milestone: '19.8'
+group: group::api platform
+type: gitlab_com_derisk
+default_enabled: false

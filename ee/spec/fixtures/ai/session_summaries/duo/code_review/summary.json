@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900101"
+  },
+  "commit": "c9e39d93c1d238cc5985e275be90a45756120260",
+  "status": "summarized",
+  "generated_at": "2026-11-30T09:30:00Z",
+  "turn_range": {
+    "first_index": 0,
+    "last_index": 5
+  },
+  "summary": {
+    "intent": {
+      "text": "Review merge request !42, which adds a retry to webhook delivery.",
+      "evidence": [
+        {
+          "field": "goal",
+          "byte_start": 0,
+          "byte_end": 24,
+          "excerpt": "Review merge request !42"
+        },
+        {
+          "field": "goal",
+          "byte_start": 47,
+          "byte_end": 76,
+          "excerpt": "Add retry to webhook delivery"
+        },
+        {
+          "field": "plan",
+          "byte_start": 28,
+          "byte_end": 63,
+          "excerpt": "Check the retry logic and its tests"
+        }
+      ]
+    },
+    "key_decisions": [
+      {
+        "text": "Asked for exponential backoff, because the retry loop retries at once.",
+        "evidence": [
+          {
+            "turn_index": 2,
+            "byte_start": 0,
+            "byte_end": 29,
+            "excerpt": "The retry loop has no backoff"
+          },
+          {
+            "turn_index": 4,
+            "byte_start": 29,
+            "byte_end": 64,
+            "excerpt": "exponential backoff between retries"
+          }
+        ]
+      },
+      {
+        "text": "Asked for a spec for the timeout path.",
+        "evidence": [
+          {
+            "turn_index": 2,
+            "byte_start": 125,
+            "byte_end": 152,
+            "excerpt": "it does not cover a timeout"
+          },
+          {
+            "turn_index": 4,
+            "byte_start": 69,
+            "byte_end": 96,
+            "excerpt": "a spec for the timeout path"
+          }
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Completed the review and posted one comment with two requested changes.",
+      "evidence": [
+        {
+          "turn_index": 4,
+          "byte_start": 0,
+          "byte_end": 16,
+          "excerpt": "Review complete."
+        }
+      ]
+    }
+  },
+  "redaction_report": {
+    "counts": {},
+    "items": []
+  },
+  "generation": {
+    "prompt_version": "1.0.0",
+    "normalizer_version": "1.0.0",
+    "redaction_version": "1.0.0",
+    "model": "claude-sonnet-4-6"
+  }
+}

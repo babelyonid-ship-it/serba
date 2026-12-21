@@ -1,0 +1,10 @@
+---
+name: web_hook_log_non_object_request_data
+description: Log web hook requests whose payload is not a JSON object
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645361
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276653
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645366
+milestone: '19.8'
+group: group::import
+type: gitlab_com_derisk
+default_enabled: false

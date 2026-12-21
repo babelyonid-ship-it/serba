@@ -1,0 +1,19 @@
+---
+description: User removed a security attribute from a project
+internal_events: true
+status: active
+action: detach_security_attribute_from_project
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: Template type of the security attribute, or custom for one a user created
+product_group: security_controls
+product_categories:
+- security_asset_inventories
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276210
+tiers:
+- ultimate

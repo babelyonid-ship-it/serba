@@ -1,0 +1,37 @@
+- project = local_assigns[:project]
+- alert = local_assigns[:alert]
+- show_project_name = local_assigns.fetch(:show_project_name, false)
+- description = capture { render 'shared/milestones/description', milestone: milestone }
+- burndown = capture { render_if_exists 'shared/milestones/burndown', milestone: milestone, project: project }
+- tabs = capture { render 'shared/milestones/tabs', milestone: milestone, show_project_name: show_project_name }
+- main = description.presence || burndown.presence
+- widgets = burndown.presence if description.present?
+
+- content_for :static_panel_actions do
+  = render 'shared/milestones/actions', milestone: milestone
+
+= render ::Layouts::DetailLayout.new(sidebar_toggle: true, keep_sidebar_when_stacked: true, sidebar_label: _('Milestone')) do |c|
+  - c.with_heading do
+    %span{ data: { testid: 'milestone-title-content' } }= markdown_field(milestone, :title)
+  - c.with_description do
+    .gl-flex.gl-flex-wrap.gl-items-center.gl-gap-2
+      = gl_badge_tag milestone_status_string(milestone), { variant: milestone_badge_variant(milestone) }, { class: 'gl-relative gl-top-px' }
+      %span.gl-inline-flex.gl-items-center.gl-gap-2
+        = sprite_icon('milestone', variant: 'subtle')
+        %span
+          %strong.gl-text-default= _('Milestone')
+          - if milestone.due_date || milestone.start_date
+            = milestone_date_range(milestone)
+  - if alert.present?
+    - c.with_alerts do
+      = alert
+  - c.with_sidebar do
+    = render 'shared/milestones/sidebar', milestone: milestone, project: project
+  - if widgets
+    - c.with_widgets do
+      = widgets
+  - if main
+    - c.with_activity do
+      = tabs
+
+  = main || tabs

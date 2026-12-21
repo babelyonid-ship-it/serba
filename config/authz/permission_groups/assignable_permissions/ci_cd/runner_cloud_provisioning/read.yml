@@ -1,0 +1,15 @@
+---
+name: read_runner_cloud_provisioning
+description: Grants the ability to read the information to provision runners on Google Cloud and GKE
+boundaries:
+  - group
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_runner_cloud_provisioning_info
+  - read_runner_gke_provisioning_info
+  - provision_cloud_runner
+  - provision_gke_runner
+assignable_when:
+  - condition: saas

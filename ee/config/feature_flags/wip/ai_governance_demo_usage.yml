@@ -1,0 +1,9 @@
+---
+name: ai_governance_demo_usage
+description: In the frontend, show simulated GitLab Credits for GitLab Duo sessions and simulated tokens for external agent sessions that report no usage, on the AI Governance Audit events tab, the dashboard card and side panel, and session details, for demos. Needs ai_governance_session_usage. Never enable for a customer.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/629047
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282547
+milestone: '19.8'
+group: group::ai governance
+type: wip
+default_enabled: false

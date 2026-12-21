@@ -1,0 +1,9 @@
+# @feature_category: incident_management
+mutation DestroyTimelineEvent($input: TimelineEventDestroyInput!) {
+  timelineEventDestroy(input: $input) {
+    timelineEvent {
+      id
+    }
+    errors
+  }
+}

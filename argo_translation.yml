@@ -1,0 +1,132 @@
+source_language: en-us
+target_languages: [fr-fr, ja-jp, ko-kr]
+argo_request_key: GITTECH
+translation_mr_labels: [gitlab-translation-service]
+translation_mr_branch_name: docs-i18n/
+pipelines:
+  request_template_key: GITTECHC
+components:
+  - name: Technical Documentation
+    create_request: false
+    paths:
+      - source: 'doc/**/*.md'
+        target: 'doc-locale/{{language}}/'
+    ignored_paths:
+      - 'doc/.*/**'
+      - 'doc/architecture/**'
+      - 'doc/drawers/**'
+      - 'doc/development/**'
+      - 'doc/legal/**'
+      - 'doc/user/markdown.md'
+      - 'doc/AGENTS.md'
+      - 'doc/CLAUDE.md'
+      - 'doc/SKILLS.md'
+     # Redirects: See Redirects component for more info - updated 20261210
+      - 'doc/administration/dedicated/geo_migration.md'
+      - 'doc/administration/settings/rate_limit_on_issues_creation.md'
+      - 'doc/administration/settings/rate_limit_on_notes_creation.md'
+      - 'doc/ci/secrets/secrets_manager/non_cicd_access.md'
+      - 'doc/ci/secrets/secrets_manager/secrets_manager_billing.md'
+      - 'doc/ci/testing/code_quality_codeclimate_scanning.md'
+      - 'doc/user/application_security/dependency_firewall/gitlab_cli.md'
+      - 'doc/user/application_security/dependency_firewall/package_managers.md'
+      - 'doc/user/application_security/sast/advanced_sast_swift_objc.md'
+      - 'doc/user/application_security/vulnerabilities/vulnerability_context_analysis.md'
+      - 'doc/user/duo_agent_platform/agents/foundational_agents/ci_expert_agent.md'
+      - 'doc/user/duo_agent_platform/agents/foundational_agents/data_analyst.md'
+      - 'doc/user/duo_agent_platform/agents/foundational_agents/permissions_assistant.md'
+      - 'doc/user/duo_agent_platform/agents/foundational_agents/security_analyst_agent.md'
+      - 'doc/user/duo_agent_platform/agents/tool-governance.md'
+      - 'doc/user/duo_agent_platform/ai-audit-events.md'
+      - 'doc/user/duo_agent_platform/code_suggestions/_index.md'
+      - 'doc/user/duo_agent_platform/flows/execution.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/agentic-breaking-change-resolution.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/code_review.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/convert_to_gitlab_ci.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/developer.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/fix_pipeline.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/secret_false_positive_detection.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/security_review.md'
+      - 'doc/user/duo_agent_platform/flows/foundational_flows/software_development.md'
+      - 'doc/user/duo_agent_platform/triggers/_index.md'
+      - 'doc/user/group/epics/linked_epics.md'
+      - 'doc/user/project/issues/related_issues.md'
+
+  # Special files that need a specific template to process
+  - name: Technical Documentation markdown.md
+    create_request: false
+    paths:
+      - source: 'doc/user/markdown.md'
+        target: 'doc-locale/{{language}}/user/markdown.md'
+  
+  # Special files that need a specific template to process
+  - name: Technical Documentation OpenAPI
+    create_request: false
+    paths:
+      - source: 'doc/api/openapi/openapi_v3.yaml'
+        target: 'doc-locale/{{language}}/api/openapi/openapi_v3.yaml'
+  
+  # Redirects list generated 2026-12-10
+  # This list contains all Redirects files. It is auto generated through the monthly maintenance tasks.
+  # See https://gitlab.com/gitlab-com/localization/docs-site-localization/-/blob/main/.gitlab/issue_templates/monthly-docs-tasks-eng.md
+  - name: Redirects
+    create_request: false
+    paths:
+      - source: 'doc/administration/dedicated/geo_migration.md'
+        target: 'doc-locale/{{language}}/administration/dedicated/geo_migration.md'
+      - source: 'doc/administration/settings/rate_limit_on_issues_creation.md'
+        target: 'doc-locale/{{language}}/administration/settings/rate_limit_on_issues_creation.md'
+      - source: 'doc/administration/settings/rate_limit_on_notes_creation.md'
+        target: 'doc-locale/{{language}}/administration/settings/rate_limit_on_notes_creation.md'
+      - source: 'doc/ci/secrets/secrets_manager/non_cicd_access.md'
+        target: 'doc-locale/{{language}}/ci/secrets/secrets_manager/non_cicd_access.md'
+      - source: 'doc/ci/secrets/secrets_manager/secrets_manager_billing.md'
+        target: 'doc-locale/{{language}}/ci/secrets/secrets_manager/secrets_manager_billing.md'
+      - source: 'doc/ci/testing/code_quality_codeclimate_scanning.md'
+        target: 'doc-locale/{{language}}/ci/testing/code_quality_codeclimate_scanning.md'
+      - source: 'doc/user/application_security/dependency_firewall/gitlab_cli.md'
+        target: 'doc-locale/{{language}}/user/application_security/dependency_firewall/gitlab_cli.md'
+      - source: 'doc/user/application_security/dependency_firewall/package_managers.md'
+        target: 'doc-locale/{{language}}/user/application_security/dependency_firewall/package_managers.md'
+      - source: 'doc/user/application_security/sast/advanced_sast_swift_objc.md'
+        target: 'doc-locale/{{language}}/user/application_security/sast/advanced_sast_swift_objc.md'
+      - source: 'doc/user/application_security/vulnerabilities/vulnerability_context_analysis.md'
+        target: 'doc-locale/{{language}}/user/application_security/vulnerabilities/vulnerability_context_analysis.md'
+      - source: 'doc/user/duo_agent_platform/agents/foundational_agents/ci_expert_agent.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/agents/foundational_agents/ci_expert_agent.md'
+      - source: 'doc/user/duo_agent_platform/agents/foundational_agents/data_analyst.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/agents/foundational_agents/data_analyst.md'
+      - source: 'doc/user/duo_agent_platform/agents/foundational_agents/permissions_assistant.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/agents/foundational_agents/permissions_assistant.md'
+      - source: 'doc/user/duo_agent_platform/agents/foundational_agents/security_analyst_agent.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/agents/foundational_agents/security_analyst_agent.md'
+      - source: 'doc/user/duo_agent_platform/agents/tool-governance.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/agents/tool-governance.md'
+      - source: 'doc/user/duo_agent_platform/ai-audit-events.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/ai-audit-events.md'
+      - source: 'doc/user/duo_agent_platform/code_suggestions/_index.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/code_suggestions/_index.md'
+      - source: 'doc/user/duo_agent_platform/flows/execution.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/execution.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/agentic-breaking-change-resolution.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/agentic-breaking-change-resolution.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/code_review.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/code_review.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/convert_to_gitlab_ci.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/convert_to_gitlab_ci.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/developer.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/developer.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/fix_pipeline.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/fix_pipeline.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/secret_false_positive_detection.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/secret_false_positive_detection.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/security_review.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/security_review.md'
+      - source: 'doc/user/duo_agent_platform/flows/foundational_flows/software_development.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/flows/foundational_flows/software_development.md'
+      - source: 'doc/user/duo_agent_platform/triggers/_index.md'
+        target: 'doc-locale/{{language}}/user/duo_agent_platform/triggers/_index.md'
+      - source: 'doc/user/group/epics/linked_epics.md'
+        target: 'doc-locale/{{language}}/user/group/epics/linked_epics.md'
+      - source: 'doc/user/project/issues/related_issues.md'
+        target: 'doc-locale/{{language}}/user/project/issues/related_issues.md'

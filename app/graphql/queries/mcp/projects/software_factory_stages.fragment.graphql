@@ -1,0 +1,5 @@
+# @feature_category: mcp_server
+# CE has no Software Factory. EE overrides this file.
+fragment SoftwareFactoryStages on Project {
+  id
+}

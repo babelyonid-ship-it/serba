@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GitLab <gitlab@gitlab.com>
+Date: Tue, 15 Dec 2026 00:00:00 +0000
+Subject: [PATCH] Relax timing assertions in heartbeat and metrics tests
+
+The heartbeat test expected the Redis round trip to be at most 2,000
+microseconds, and the metrics test expected jobs that sleep for 1ms to
+average at most 2ms. Both hold on a quiet machine, but shared CI runners
+measured round trips of 2,713 to 10,203 microseconds and an average of
+2.5ms, failing the vendored Sidekiq test job at random.
+
+The heartbeat test now checks that a positive round trip below
+RTT_WARNING_LEVEL, the level at which Sidekiq warns about Redis latency,
+was stored. The metrics test allows up to 8ms.
+---
+ test/launcher_test.rb | 5 ++++-
+ test/metrics_test.rb  | 4 ++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/test/launcher_test.rb b/test/launcher_test.rb
+--- a/test/launcher_test.rb
++++ b/test/launcher_test.rb
+@@ -47,7 +47,10 @@
+
+       assert_equal "1", workers
+       refute_nil rtt
+-      assert_in_delta 1000, rtt.to_i, 1000
++      # The round trip to Redis depends on the machine: a busy CI runner takes several
++      # milliseconds, so only check that a reading below the warning level was stored.
++      assert_operator rtt.to_i, :>, 0
++      assert_operator rtt.to_i, :<, Sidekiq::Launcher::RTT_WARNING_LEVEL
+
+       expires = @config.redis { |c| c.pttl(@id) }
+       assert_in_delta 120000, expires, 500
+diff --git a/test/metrics_test.rb b/test/metrics_test.rb
+--- a/test/metrics_test.rb
++++ b/test/metrics_test.rb
+@@ -163,8 +163,8 @@ def create_known_metrics(time = fixed_time)
+       assert_equal 2, job_result.series.dig("p", "22:03")
+       assert_equal 3, job_result.totals["p"]
+       # Execution time is not consistent, so these assertions are not exact
+-      assert job_result.total_avg("ms").between?(0.5, 2), job_result.total_avg("ms")
+-      assert job_result.series_avg("s")["22:03"].between?(0.0005, 0.002), job_result.series_avg("s")
++      assert job_result.total_avg("ms").between?(0.5, 8), job_result.total_avg("ms")
++      assert job_result.series_avg("s")["22:03"].between?(0.0005, 0.008), job_result.series_avg("s")
+     end
+
+     it "fetches job-specific data" do

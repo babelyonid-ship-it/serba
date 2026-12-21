@@ -1,0 +1,39 @@
+# @feature_category: dap_code_review
+query getMergeRequestRiskAssessment($projectPath: ID!, $iid: String!) {
+  project(fullPath: $projectPath) {
+    id
+    duoWorkflowStatusCheck {
+      createDuoWorkflowForCiAllowed
+      remoteFlowsEnabled
+    }
+    mergeRequest(iid: $iid) {
+      id
+      sourceBranch
+      webPath
+      riskAssessment {
+        id
+        status
+        riskLevel @gl_introduced(version: "19.7.0")
+        changedFilesCount @gl_introduced(version: "19.7.0")
+        assessedFilesCount @gl_introduced(version: "19.7.0")
+        headSha @gl_introduced(version: "19.7.0")
+        stale
+        completedAt @gl_introduced(version: "19.7.0")
+        areaResults @gl_introduced(version: "19.7.0") {
+          name
+          layer
+          status
+          riskLevel
+          assessedRiskLevel
+          filesCount
+          reason
+        }
+        criteriaFiles @gl_introduced(version: "19.7.0") {
+          layer
+          commitSha
+          webPath
+        }
+      }
+    }
+  }
+}

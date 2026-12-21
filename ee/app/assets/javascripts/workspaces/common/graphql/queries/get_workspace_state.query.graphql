@@ -1,0 +1,8 @@
+# @feature_category: workspaces
+query getWorkspaceState($id: RemoteDevelopmentWorkspaceID!) {
+  workspace(id: $id) {
+    id
+    name
+    actualState
+  }
+}

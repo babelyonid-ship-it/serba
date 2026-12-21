@@ -1,0 +1,11 @@
+---
+name: custom_flows_tools_key
+description: Let custom flows select tools with the tools key, including GitLab MCP
+  tools
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640672
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279581
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646835
+milestone: '19.7'
+group: group::agent developer
+type: gitlab_com_derisk
+default_enabled: false

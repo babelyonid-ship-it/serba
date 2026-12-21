@@ -1,0 +1,10 @@
+---
+name: api_invalid_token_for_unknown_token
+description: Answer an unknown personal access token or OAuth token with invalid_token
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/637638
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271073
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640707
+milestone: '19.7'
+group: group::authentication
+type: gitlab_com_derisk
+default_enabled: false

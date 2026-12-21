@@ -1,0 +1,7 @@
+# @feature_category: organization
+mutation organizationAccessBulkGrantRoles($input: ArtifactCentralRoleBulkGrantInput!) {
+  artifactCentralRoleBulkGrant(input: $input) {
+    grantedRoleCount
+    errors
+  }
+}

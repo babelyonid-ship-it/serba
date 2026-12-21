@@ -1,0 +1,9 @@
+# @feature_category: team_planning
+
+subscription workItemBuildMergeRequestReviewersUpdated($issuableId: IssuableID!) {
+  mergeRequestReviewersUpdated(issuableId: $issuableId) {
+    ... on MergeRequest {
+      id
+    }
+  }
+}

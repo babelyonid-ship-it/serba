@@ -1,0 +1,10 @@
+---
+name: delete_ai_catalog_software_factory
+description: A Software Factory is removed from the AI Catalog because its configuration file was removed.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/643497
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281421
+feature_category: dap_triggers
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Project]

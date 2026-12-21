@@ -1,0 +1,9 @@
+# @feature_category: duo_agent_platform
+query getSessionsMergeRequest($projectPath: ID!, $iid: String!) {
+  project(fullPath: $projectPath) {
+    id
+    mergeRequest(iid: $iid) {
+      id
+    }
+  }
+}

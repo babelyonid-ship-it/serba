@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs the Yarn release that .yarnrc.yml's yarnPath points to, so no Yarn needs to be installed.
+# mise.toml puts this directory on PATH; other consumers can call this script directly.
+# It always runs that release, so YARN_IGNORE_PATH has no effect through it.
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+release="$(sed -n 's/^yarnPath:[[:space:]]*["'\'']\{0,1\}\([^"'\'' ]*\).*/\1/p' "$root/.yarnrc.yml")"
+
+if [ -z "$release" ]; then
+  echo "yarnPath is not set in $root/.yarnrc.yml" >&2
+  exit 1
+fi
+
+exec node "$root/$release" "$@"

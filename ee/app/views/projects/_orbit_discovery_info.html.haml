@@ -1,0 +1,4 @@
+- project = local_assigns.fetch(:project)
+- if orbit_discovery_card_possible?(project)
+  - root = project.root_ancestor
+  #js-orbit-discovery-info{ data: { group_path: root.full_path, settings_path: group_settings_orbit_path(root) } }

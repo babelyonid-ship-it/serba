@@ -1,0 +1,28 @@
+---
+# Cop supports --autocorrect.
+Capybara/RSpec/NegationMatcher:
+  Exclude:
+    - 'ee/spec/views/groups/settings/reporting/show.html.haml_spec.rb'
+    - 'ee/spec/views/projects/edit.html.haml_spec.rb'
+    - 'ee/spec/views/user_settings/personal_access_tokens/granular_new.html.haml_spec.rb'
+    - 'qa/qa/specs/features/browser_ui/10_software_supply_chain_security/login/log_in_with_2fa_spec.rb'
+    - 'qa/qa/specs/features/browser_ui/1_manage/integrations/jira/jira_basic_integration_spec.rb'
+    - 'qa/qa/specs/features/browser_ui/1_manage/integrations/jira/jira_issue_import_spec.rb'
+    - 'qa/qa/specs/features/browser_ui/4_verify/ci_variable/prefill_variables_spec.rb'
+    - 'qa/qa/specs/features/browser_ui/4_verify/pipeline/include_multiple_files_from_a_project_spec.rb'
+    - 'qa/qa/specs/features/ee/browser_ui/10_software_supply_chain_security/group/group_saml_non_enforced_sso_spec.rb'
+    - 'qa/qa/specs/features/ee/browser_ui/11_fulfillment/saas_user_limit_experience_spec.rb'
+    - 'qa/qa/specs/features/ee/browser_ui/18_security_risk_management/vulnerability_details_create_jira_issue_spec.rb'
+    - 'qa/qa/specs/features/ee/browser_ui/2_plan/issue_boards/configure_issue_board_by_label_spec.rb'
+    - 'spec/features/atom/merge_requests_spec.rb'
+    - 'spec/features/explore/groups_list_spec.rb'
+    - 'spec/features/groups/empty_states_spec.rb'
+    - 'spec/features/projects/deploy_keys_spec.rb'
+    - 'spec/features/projects/features_visibility_spec.rb'
+    - 'spec/features/projects/pipelines/pipelines_spec.rb'
+    - 'spec/features/users/logout_spec.rb'
+    - 'spec/features/users/show_spec.rb'
+    - 'spec/support/shared_examples/features/atom/issuable_shared_examples.rb'
+    - 'spec/views/admin/dashboard/index.html.haml_spec.rb'
+    - 'spec/views/admin/users/_head.html.haml_spec.rb'
+    - 'spec/views/profiles/preferences/show.html.haml_spec.rb'

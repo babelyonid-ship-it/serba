@@ -1,0 +1,11 @@
+# @feature_category: continuous_integration
+query getComparisonPipeline($projectPath: ID!, $id: CiPipelineID!) {
+  project(fullPath: $projectPath) {
+    id
+    pipeline(id: $id) {
+      id
+      iid
+      path
+    }
+  }
+}

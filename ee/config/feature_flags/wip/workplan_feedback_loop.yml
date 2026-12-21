@@ -1,0 +1,11 @@
+---
+name: workplan_feedback_loop
+description: Runs the latest 2.x version of the Generate Workplan flow, which adds
+  the workplan feedback loop, for a user.
+feature_issue_url: https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/3609
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278589
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645264
+milestone: '19.7'
+group: group::dap events
+type: wip
+default_enabled: false

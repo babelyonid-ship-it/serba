@@ -1,0 +1,10 @@
+---
+name: slack_duo_web_search
+description: Let GitLab Duo in Slack search the web when the group or instance allows web search
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644256
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279162
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645655
+milestone: '19.7'
+group: group::ai catalog
+type: beta
+default_enabled: true

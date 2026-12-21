@@ -1,0 +1,7 @@
+---
+# Cop supports --autocorrect.
+Lint/UselessAccessModifier:
+  Exclude:
+    - 'app/finders/concerns/finder_with_cross_project_access.rb'
+    - 'ee/elastic/migrate/20241017094601_add_embedding_to_work_items_opensearch.rb'
+    - 'ee/elastic/migrate/20250522073150_reindex_work_items_for_knn_engine.rb'

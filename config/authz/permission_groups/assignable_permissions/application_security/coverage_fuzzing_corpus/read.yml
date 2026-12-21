@@ -1,0 +1,9 @@
+---
+name: read_coverage_fuzzing_corpus
+description: Grants the ability to read coverage fuzzing corpuses
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_coverage_fuzzing_corpus

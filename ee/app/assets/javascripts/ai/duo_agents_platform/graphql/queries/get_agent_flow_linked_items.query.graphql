@@ -1,0 +1,123 @@
+# @feature_category: duo_agent_platform
+
+query getAgentFlowLinkedItems($workflowId: AiDuoWorkflowsWorkflowID!) {
+  duoWorkflowWorkflows(workflowId: $workflowId) {
+    edges {
+      node {
+        id
+        workItemLinks(first: 25) {
+          nodes {
+            linkType
+            workItem {
+              id
+              reference
+              title
+              webPath
+              state
+              author {
+                id
+                name
+                avatarUrl
+                webPath
+              }
+              workItemType {
+                id
+                iconName
+              }
+            }
+          }
+        }
+        mergeRequestLinks(first: 25) {
+          nodes {
+            linkType
+            mergeRequest {
+              id
+              reference
+              title
+              webPath
+              state
+              author {
+                id
+                name
+                avatarUrl
+                webPath
+              }
+            }
+          }
+        }
+        pipelineLinks(first: 25) {
+          nodes {
+            linkType
+            pipeline {
+              id
+              name
+              path
+              detailedStatus {
+                id
+                icon
+                text
+              }
+              user {
+                id
+                name
+                avatarUrl
+                webPath
+              }
+            }
+          }
+        }
+        workflowLinks(first: 25) {
+          nodes {
+            linkType
+            linkedWorkflow {
+              id
+              title
+              workflowDefinition
+              webPath
+              status
+              humanStatus
+              user {
+                id
+                name
+                avatarUrl
+                webPath
+              }
+            }
+          }
+        }
+        noteLinks(first: 25) {
+          nodes {
+            linkType
+            note {
+              id
+              url
+              author {
+                id
+                name
+                avatarUrl
+                webPath
+              }
+              discussion {
+                id
+                noteable {
+                  ... on Issue {
+                    id
+                    reference
+                  }
+                  ... on MergeRequest {
+                    id
+                    reference
+                  }
+                  ... on Epic {
+                    id
+                    reference
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

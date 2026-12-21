@@ -1,0 +1,28 @@
+---
+# Cop supports --autocorrect.
+Layout/ExtraSpacing:
+  Exclude:
+    - 'ee/spec/support/shared_contexts/secrets_check_shared_contexts.rb'
+    - 'ee/spec/support/shared_examples/models/ai/foundational_agents_statuses_shared_examples.rb'
+    - 'ee/spec/support/shared_examples/models/concerns/externally_streamable_shared_examples.rb'
+    - 'ee/spec/support/shared_examples/models/concerns/protected_ref_access_shared_examples.rb'
+    - 'ee/spec/workers/gitlab_subscriptions/add_on_purchases/ldap_add_on_seat_sync_worker_spec.rb'
+    - 'lib/api/ci/triggers.rb'
+    - 'lib/gitlab/ci/ansi2json/v2/ansi_evaluator.rb'
+    - 'lib/search/project_settings.rb'
+    - 'spec/controllers/sessions_controller_spec.rb'
+    - 'spec/dot_gitlab_ci/ci_configuration_validation/merge_request_pipeline_spec.rb'
+    - 'spec/finders/releases_finder_spec.rb'
+    - 'spec/lib/gitlab/alert_management/payload/prometheus_spec.rb'
+    - 'spec/lib/gitlab/auth_spec.rb'
+    - 'spec/lib/gitlab/ci/trace/backoff_spec.rb'
+    - 'spec/lib/gitlab/gpg/packet_guard_spec.rb'
+    - 'spec/lib/gitlab/graphql/known_operations_spec.rb'
+    - 'spec/lib/gitlab/metrics_spec.rb'
+    - 'spec/lib/gitlab/rack_attack/request_spec.rb'
+    - 'spec/lib/gitlab/sql/pattern_spec.rb'
+    - 'spec/lib/gitlab/unicode_spec.rb'
+    - 'spec/lib/gitlab/url_sanitizer_spec.rb'
+    - 'spec/lib/gitlab/usage/metric_definition_spec.rb'
+    - 'spec/lib/gitlab/usage/metrics/instrumentations/group_runner_token_expiration_enabled_metric_spec.rb'
+    - 'spec/lib/gitlab/usage/metrics/instrumentations/project_runner_token_expiration_enabled_metric_spec.rb'

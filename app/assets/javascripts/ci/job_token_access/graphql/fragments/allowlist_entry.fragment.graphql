@@ -1,0 +1,20 @@
+fragment AllowlistEntry on CiJobTokenScopeAllowlistEntry {
+  defaultPermissions
+  jobTokenPolicies
+  target {
+    ... on CiJobTokenAccessibleGroup {
+      id
+      name
+      fullPath
+      avatarUrl
+      webPath @gl_introduced(version: "19.8.0")
+    }
+    ... on CiJobTokenAccessibleProject {
+      id
+      name
+      fullPath
+      avatarUrl
+      webPath @gl_introduced(version: "19.8.0")
+    }
+  }
+}

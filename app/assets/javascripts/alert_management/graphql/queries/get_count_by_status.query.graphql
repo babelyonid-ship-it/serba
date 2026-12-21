@@ -1,0 +1,13 @@
+# @feature_category: incident_management
+query getAlertsCount($searchTerm: String, $projectPath: ID!, $assigneeUsername: String = "") {
+  project(fullPath: $projectPath) {
+    id
+    alertManagementAlertStatusCounts(search: $searchTerm, assigneeUsername: $assigneeUsername) {
+      all
+      open
+      acknowledged
+      resolved
+      triggered
+    }
+  }
+}

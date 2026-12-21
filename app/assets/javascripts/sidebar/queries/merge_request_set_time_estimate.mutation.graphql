@@ -1,0 +1,11 @@
+# @feature_category: team_planning
+mutation mergeRequestSetTimeEstimate($input: MergeRequestUpdateInput!) {
+  issuableSetTimeEstimate: mergeRequestUpdate(input: $input) {
+    errors
+    issuable: mergeRequest {
+      id
+      humanTimeEstimate
+      timeEstimate
+    }
+  }
+}

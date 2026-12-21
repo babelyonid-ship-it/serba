@@ -1,0 +1,11 @@
+---
+name: ai_governance_audit_events_filters
+description: Filters on the AI Governance Audit log that use the sessions GraphQL arguments,
+  and the dashboard side panel lists filtered to the item clicked
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/637206
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644848
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261757
+milestone: '19.6'
+group: group::ai governance
+type: beta
+default_enabled: true

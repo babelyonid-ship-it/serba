@@ -1,0 +1,10 @@
+---
+name: todos_retention_policy
+description: Deletes done to-dos older than the retention period. Disable on replication lag or database alerts to pause deletion.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/542444
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273610
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642119
+milestone: '19.7'
+type: ops
+group: group::engagement
+default_enabled: false

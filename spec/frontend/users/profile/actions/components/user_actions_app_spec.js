@@ -1,0 +1,112 @@
+import { GlDisclosureDropdown } from '@gitlab/ui';
+import { mountExtended } from 'helpers/vue_test_utils_helper';
+import UserActionsApp from '~/users/profile/actions/components/user_actions_app.vue';
+import AbuseCategorySelector from '~/abuse_reports/components/abuse_category_selector.vue';
+
+describe('User Actions App', () => {
+  let wrapper;
+
+  const USER_ID = 'test-id';
+  const DEFAULT_SUBSCRIPTION_PATH = '';
+
+  const createWrapper = (propsData = {}) => {
+    wrapper = mountExtended(UserActionsApp, {
+      propsData: {
+        userId: USER_ID,
+        rssSubscriptionPath: DEFAULT_SUBSCRIPTION_PATH,
+        ...propsData,
+      },
+    });
+  };
+
+  const findDropdown = () => wrapper.findComponent(GlDisclosureDropdown);
+  const findActions = () => wrapper.findAllByTestId('disclosure-dropdown-item');
+  const findAction = (position = 0) => findActions().at(position);
+  const findSubscriptionLink = () => wrapper.findByTestId('user-profile-rss-subscription-link');
+
+  it('shows dropdown', () => {
+    createWrapper();
+    expect(findDropdown().exists()).toBe(true);
+  });
+
+  it('renders a small dropdown toggle with a horizontal ellipsis', () => {
+    createWrapper();
+    expect(findDropdown().props()).toMatchObject({ icon: 'ellipsis_h', size: 'small' });
+  });
+
+  describe('shows user action items', () => {
+    it('should show items without RSS subscriptions', () => {
+      createWrapper();
+      expect(findActions()).toHaveLength(1);
+    });
+
+    it('should show items with RSS subscriptions', () => {
+      createWrapper({
+        rssSubscriptionPath: '/test/path',
+      });
+      expect(findActions()).toHaveLength(2);
+    });
+
+    it('should show items with report abuse', () => {
+      createWrapper({
+        rssSubscriptionPath: '/test/path',
+        reportedUserId: 1,
+        reportedFromUrl: '/report/path',
+      });
+      expect(findActions()).toHaveLength(3);
+    });
+  });
+
+  it('shows copy user id action', () => {
+    createWrapper();
+    expect(findAction().text()).toBe(`Copy user ID: ${USER_ID}`);
+    expect(findAction().find('button').attributes('data-clipboard-text')).toBe(USER_ID);
+  });
+
+  describe('when subscription url was presented', () => {
+    let testSubscriptionPath;
+    let rssLink;
+
+    beforeEach(() => {
+      testSubscriptionPath = '/test/path';
+
+      createWrapper({
+        rssSubscriptionPath: testSubscriptionPath,
+      });
+
+      rssLink = findSubscriptionLink();
+    });
+
+    it('shows subscription link', () => {
+      expect(rssLink.exists()).toBe(true);
+      expect(rssLink.attributes('href')).toBe(testSubscriptionPath);
+      expect(rssLink.text()).toBe('Subscribe');
+    });
+  });
+
+  describe('when reported user id was presented', () => {
+    let reportUrl;
+    let reportUserId;
+    let abuseCategorySelector;
+
+    beforeEach(() => {
+      reportUrl = '/path/to/report';
+      reportUserId = 1;
+      createWrapper({
+        rssSubscriptionPath: '/test/path',
+        reportedUserId: reportUserId,
+        reportedFromUrl: reportUrl,
+      });
+      abuseCategorySelector = wrapper.findComponent(AbuseCategorySelector);
+    });
+
+    it('shows report abuse action', () => {
+      expect(abuseCategorySelector.exists()).toBe(true);
+      expect(abuseCategorySelector.props()).toEqual({
+        reportedUserId: reportUserId,
+        reportedFromUrl: reportUrl,
+        showDrawer: false,
+      });
+    });
+  });
+});

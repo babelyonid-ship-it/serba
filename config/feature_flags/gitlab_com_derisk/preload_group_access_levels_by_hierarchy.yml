@@ -1,0 +1,10 @@
+---
+name: preload_group_access_levels_by_hierarchy
+description: Filter the user max access level preload to the groups' hierarchies
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643128
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277524
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645359
+milestone: '19.7'
+group: group::subscription lifecycle
+type: gitlab_com_derisk
+default_enabled: false

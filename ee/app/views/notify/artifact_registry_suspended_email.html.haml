@@ -1,0 +1,13 @@
+- renew_link = tag_pair(link_to('', @renew_url, target: '_blank', rel: 'noopener noreferrer'), :link_start, :link_end)
+
+%p
+  = safe_format(s_('ArtifactRegistry|Hi %{username},'), username: sanitize_name(@user.name))
+%p
+  - if @group
+    = safe_format(s_("ArtifactRegistry|The subscription for %{group_name} no longer includes Artifact Central. You can pull artifacts, but can't push new ones."), group_name: content_tag(:strong, @group.name))
+  - else
+    = s_("ArtifactRegistry|The subscription for your GitLab instance no longer includes Artifact Central. You can pull artifacts, but can't push new ones.")
+%p
+  = safe_format(s_('ArtifactRegistry|Artifact Central is read-only until you %{link_start}renew your subscription%{link_end}.'), renew_link)
+%p
+  = link_to s_('ArtifactRegistry|Learn what happens next'), @docs_url, target: '_blank', rel: 'noopener noreferrer'

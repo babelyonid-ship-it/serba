@@ -1,0 +1,14 @@
+---
+table_name: packages_swift_metadata
+classes:
+- Packages::Swift::Metadatum
+feature_categories:
+- package_registry
+description: Swift package identifier metadata, used to look packages up without scanning
+  packages_packages
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269485
+milestone: '19.8'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+table_size: small

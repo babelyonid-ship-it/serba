@@ -1,0 +1,11 @@
+---
+name: ai_context_block
+description: Show the AI context block on work item pages and the group AI context
+  settings
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/601517
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280705
+rollout_issue_url:
+milestone: '19.7'
+group: group::portfolio planning
+type: wip
+default_enabled: false

@@ -1,0 +1,13 @@
+- @force_fluid_layout = true
+- add_to_breadcrumbs _('Milestones'), project_milestones_path(@project)
+- breadcrumb_title @milestone.title
+- page_title       @milestone.title, _('Milestones')
+- page_description @milestone.description_html
+- add_page_specific_style 'page_bundles/milestone'
+- add_issuable_stylesheet
+
+- add_page_startup_api_call milestone_tab_path(@milestone, 'issues', show_project_name: false)
+
+- alert = render 'shared/milestones/milestone_complete_alert', milestone: @milestone
+
+= render 'shared/milestones/detail_layout', milestone: @milestone, project: @project, alert: alert

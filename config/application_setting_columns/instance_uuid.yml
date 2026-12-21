@@ -1,0 +1,12 @@
+---
+api_type:
+attr: instance_uuid
+clusterwide: true
+column: instance_uuid
+db_type: jsonb
+default:
+description:
+encrypted: true
+gitlab_com_different_than_default: true
+jihu: false
+not_null: false

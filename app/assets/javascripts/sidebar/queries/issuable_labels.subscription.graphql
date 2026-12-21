@@ -1,0 +1,23 @@
+#import "~/graphql_shared/fragments/label.fragment.graphql"
+# @feature_category: team_planning
+
+subscription issuableLabelsUpdated($issuableId: IssuableID!) {
+  issuableLabelsUpdated(issuableId: $issuableId) {
+    ... on Issue {
+      id
+      labels {
+        nodes {
+          ...Label
+        }
+      }
+    }
+    ... on MergeRequest {
+      id
+      labels {
+        nodes {
+          ...Label
+        }
+      }
+    }
+  }
+}

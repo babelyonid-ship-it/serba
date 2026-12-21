@@ -1,0 +1,6 @@
+# @feature_category: source_code_management
+query ToolbarItems {
+  items @client {
+    nodes
+  }
+}

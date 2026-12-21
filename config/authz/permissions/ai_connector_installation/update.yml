@@ -1,0 +1,5 @@
+---
+name: update_ai_connector_installation
+description: Grants the ability to turn on or off a governed AI connector application
+  in a top-level group, set its boundary, and disable or enable members' access to
+  it

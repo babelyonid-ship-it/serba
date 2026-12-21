@@ -1,0 +1,10 @@
+---
+name: cells_claims_identities
+description: Gates cells claims and the claims verification worker for the Identity model (provider and extern_uid). Enable it after cells_claims_organization_id_in_begin_update, so that each claim carries its organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639121
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279336
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646066
+milestone: '19.8'
+group: group::authentication
+type: beta
+default_enabled: false

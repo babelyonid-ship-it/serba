@@ -1,0 +1,5 @@
+---
+# Cop supports --autocorrect.
+Rails/FindEach:
+  Exclude:
+    - 'lib/banzai/reference_parser/base_parser.rb'

@@ -1,0 +1,10 @@
+---
+name: ai_catalog_item_consumer_variable_updated
+description: A variable of an AI Catalog flow enabled in a project is changed.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/602887
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278671
+feature_category: runner_execution
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope: [Project]

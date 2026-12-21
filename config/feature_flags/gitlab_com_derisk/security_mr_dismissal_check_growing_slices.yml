@@ -1,0 +1,11 @@
+---
+name: security_mr_dismissal_check_growing_slices
+description: Checks merge request security findings for dismissals in slices that
+  grow from 25 to 500 findings, instead of fixed slices of 25.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636386
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271048
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643344
+milestone: '19.7'
+group: group::vulnerability management
+type: gitlab_com_derisk
+default_enabled: false

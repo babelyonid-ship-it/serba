@@ -1,0 +1,11 @@
+---
+name: duo_chat_usage_command
+description: Offers the /usage command in GitLab Duo Agentic Chat, which shows a card
+  with the user's GitLab Credits usage
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647123
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282242
+rollout_issue_url:
+milestone: '19.8'
+group: group::duo chat
+type: wip
+default_enabled: false

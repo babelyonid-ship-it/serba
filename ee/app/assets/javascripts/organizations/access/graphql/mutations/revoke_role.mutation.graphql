@@ -1,0 +1,6 @@
+# @feature_category: organization
+mutation organizationAccessRevokeRole($assigneeId: UserID!, $resourceId: String!) {
+  artifactCentralRoleRevoke(input: { assigneeId: $assigneeId, resourceId: $resourceId }) {
+    errors
+  }
+}

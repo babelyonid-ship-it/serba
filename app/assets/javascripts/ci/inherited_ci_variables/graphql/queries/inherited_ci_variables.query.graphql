@@ -1,0 +1,30 @@
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getInheritedCiVariables(
+  $after: String
+  $first: Int
+  $fullPath: ID!
+  $sort: CiGroupVariablesSort = KEY_ASC
+) {
+  project(fullPath: $fullPath) {
+    id
+    inheritedCiVariables(after: $after, first: $first, sort: $sort) {
+      pageInfo {
+        ...PageInfo
+      }
+      nodes {
+        id
+        key
+        description
+        variableType
+        environmentScope
+        groupCiCdSettingsPath
+        groupName
+        masked
+        hidden
+        protected
+        raw
+      }
+    }
+  }
+}

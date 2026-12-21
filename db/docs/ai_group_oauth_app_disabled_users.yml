@@ -1,0 +1,14 @@
+---
+table_name: ai_group_oauth_app_disabled_users
+classes:
+- Ai::GroupOauthAppDisabledUser
+feature_categories:
+- ai_governance
+description: Members of a top-level group that a group owner has disabled. A row disables
+  the member for every OAuth application the top-level group allows.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273874
+milestone: '19.8'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  group_id: namespaces
+table_size: small

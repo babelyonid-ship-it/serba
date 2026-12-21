@@ -1,0 +1,28 @@
+---
+description: User taps a push notification of the GitLab mobile app
+internal_events: true
+status: active
+action: open_push_notification_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: To-do action of the notification, for example assigned, mentioned, review_requested, review_submitted, build_failed, or unmergeable; badge_only for a notification without a to-do item
+  property:
+    description: 'Screen the tap led to: todo_landing, merge_request, work_item, pipeline, target_url, or todo_list'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+product_group: mobile
+product_categories:
+- mobile
+- notifications
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

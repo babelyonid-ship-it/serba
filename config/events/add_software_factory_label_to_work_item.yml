@@ -1,0 +1,25 @@
+---
+description: The built-with-sf label was added to a work item, which marks the work item as entering the Software Factory
+internal_events: true
+status: active
+action: add_software_factory_label_to_work_item
+identifiers:
+  - project
+  - namespace
+  - user
+additional_properties:
+  label:
+    description: Work item type (e.g. Issue, Task, Epic)
+  property:
+    description: User role in the namespace of the work item
+  work_item_id:
+    description: ID of the work item the label was added to
+product_group: dap_events
+product_categories:
+  - dap_event_platform
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281557
+tiers:
+  - free
+  - premium
+  - ultimate

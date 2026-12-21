@@ -1,0 +1,29 @@
+---
+description: User changes a filter, the sort order, or the search box of a list in the GitLab mobile app
+internal_events: true
+status: active
+action: filter_list_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'List changed: merge_requests, work_items, projects, sessions, or activity'
+  property:
+    description: 'Control changed: scope, state, draft, project, flow, status, sort, direction, or search'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+  choice:
+    description: Value chosen, from a fixed list, for example open, merged, or created_date; custom for a flow created by a user or group; empty for project and search, so no project name or search text is sent
+product_group: mobile
+product_categories:
+- mobile
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

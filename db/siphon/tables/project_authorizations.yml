@@ -1,0 +1,26 @@
+---
+table: project_authorizations
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_project_authorizations
+    consistency_checks:
+      - identifier: project_authorizations
+        columns:
+          - access_level
+          - project_id
+          - user_id
+    dedup_by_columns_lookup_table: siphon_project_authorizations_pg_pkey_ordered
+    dedup_by:
+      - user_id
+      - project_id
+      - access_level
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - user_id
+      - project_id
+      - access_level

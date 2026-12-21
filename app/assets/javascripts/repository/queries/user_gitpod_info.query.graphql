@@ -1,0 +1,10 @@
+# @feature_category: workspaces
+query getUserGitpodInfo {
+  currentUser {
+    __typename
+    id
+    gitpodEnabled
+    preferencesGitpodPath
+    profileEnableGitpodPath
+  }
+}

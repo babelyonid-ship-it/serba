@@ -1,0 +1,4 @@
+---
+name: read_security_dashboard
+description: Grants the ability to read the vulnerability counts, history, and grades, and the security inventory counters,
+  of a project, a group, or the security dashboard of the user

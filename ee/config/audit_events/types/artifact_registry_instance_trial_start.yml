@@ -1,0 +1,11 @@
+---
+name: artifact_registry_instance_trial_start
+description: Triggered when the instance-wide Artifact Registry trial is started on a GitLab Self-Managed or GitLab Dedicated instance
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/641098
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272745
+feature_category: artifact_registry
+milestone: '19.7'
+saved_to_database: true
+streamed: true
+scope:
+- Instance

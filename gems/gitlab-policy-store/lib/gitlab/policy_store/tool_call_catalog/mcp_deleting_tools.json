@@ -1,0 +1,222 @@
+{
+  "id": "mcp_deleting_tools",
+  "name": "MCP tools that delete",
+  "description": "Blocks MCP tools whose name says they delete, destroy, or remove something, such as delete_pipeline. Matches the tool name only, so tools such as accept_merge_request are not blocked.",
+  "value": {
+    "target": "mcp",
+    "tool_patterns": [
+      "^((?i:delete|destroy|remove)([_.-]|$)|(delete|destroy|remove|Delete|Destroy|Remove)[A-Z])",
+      "[_.-]((?i:delete|destroy|remove)([_.-]|$)|(delete|destroy|remove|Delete|Destroy|Remove)[A-Z])",
+      "[A-Za-z0-9](Delete|Destroy|Remove)([A-Z_.-]|$)"
+    ]
+  },
+  "action": "block",
+  "message": "Calls to MCP tools that delete, destroy, or remove something are blocked.",
+  "enabled": true,
+  "vectors": [
+    {
+      "server": "gitlab",
+      "tool": "delete_pipeline",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "github",
+      "tool": "delete_branch",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "filesystem",
+      "tool": "deleteFile",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "aws",
+      "tool": "DeleteBucket",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "slack",
+      "tool": "remove_member",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "terraform",
+      "tool": "destroy-environment",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "jira",
+      "tool": "issue.delete",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "kubernetes",
+      "tool": "pod_remove",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "tasks",
+      "tool": "delete",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "admin",
+      "tool": "DELETE_PROJECT",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "jira",
+      "tool": "jira_delete_issue",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "issues",
+      "tool": "bulk_delete_issues",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "tools",
+      "tool": "tools_delete_x",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "graphql",
+      "tool": "issueDelete",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "items",
+      "tool": "bulkDeleteItems",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "teams",
+      "tool": "MemberRemove",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "items",
+      "tool": "BULK_DELETE_ITEMS",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "github",
+      "tool": "can_delete_branch",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "filesystem",
+      "tool": "fs_deleteFile",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "aws",
+      "tool": "aws_DeleteBucket",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "jira",
+      "tool": "issues.deleteComment",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "api",
+      "tool": "APIDeleteKey",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "aws",
+      "tool": "IAMRemoveRole",
+      "input": "{}",
+      "matches": true
+    },
+    {
+      "server": "gitlab",
+      "tool": "get_pipeline",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "gitlab",
+      "tool": "save_pipeline",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "trash",
+      "tool": "list_deleted_items",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "trash",
+      "tool": "deleted_items",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "audit",
+      "tool": "deletion_status",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "files",
+      "tool": "removeable_check",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "search",
+      "tool": "undelete",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "trash",
+      "tool": "DELETED_ITEMS",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "admin",
+      "tool": "REMOVED_USERS",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "items",
+      "tool": "isDeleted",
+      "input": "{}",
+      "matches": false
+    },
+    {
+      "server": "trash",
+      "tool": "LIST_DELETED_ITEMS",
+      "input": "{}",
+      "matches": false
+    }
+  ]
+}

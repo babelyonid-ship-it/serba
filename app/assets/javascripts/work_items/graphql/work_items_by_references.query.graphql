@@ -1,0 +1,23 @@
+# @feature_category: team_planning
+query getWorkItemsByReferences($contextNamespacePath: ID!, $refs: [String!]!) {
+  workItemsByReference(contextNamespacePath: $contextNamespacePath, refs: $refs) {
+    nodes {
+      id
+      iid
+      title
+      titleHtml
+      state
+      confidential
+      webPath
+      namespace {
+        id
+        fullPath
+      }
+      workItemType {
+        id
+        name
+        iconName
+      }
+    }
+  }
+}

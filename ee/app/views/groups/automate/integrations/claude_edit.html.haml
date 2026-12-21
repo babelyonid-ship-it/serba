@@ -1,0 +1,9 @@
+- integrations_text = s_('AiGovernance|Integrations')
+- claude_text = s_('AiGovernance|Claude')
+- page_text = s_('AiGovernance|Edit configuration')
+- add_to_breadcrumbs integrations_text, group_automate_integrations_path(@group)
+- add_to_breadcrumbs claude_text, group_automate_integrations_claude_path(@group)
+- breadcrumb_title page_text
+- page_title page_text, claude_text, integrations_text
+
+= render ::Layouts::PageHeadingComponent.new(page_text)

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900104"
+  },
+  "commit": "715508d20e760054807a8ddcf429382f3d879e56",
+  "status": "withheld",
+  "withheld_reason": "metadata_only",
+  "generated_at": "2026-11-30T09:14:10Z"
+}

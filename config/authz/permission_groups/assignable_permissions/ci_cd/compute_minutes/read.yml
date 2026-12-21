@@ -1,0 +1,10 @@
+---
+name: read_compute_minutes
+description: Grants the ability to read the compute minutes usage of a top-level group or a personal namespace, and of their projects
+boundaries:
+  - group
+  - user
+available_for:
+  - granular_access_token
+permissions:
+  - read_compute_minutes

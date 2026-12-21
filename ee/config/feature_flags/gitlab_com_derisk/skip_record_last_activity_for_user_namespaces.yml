@@ -1,0 +1,11 @@
+---
+name: skip_record_last_activity_for_user_namespaces
+description: Skip enqueuing RecordLastActivityWorker for activity in user namespaces,
+  which the worker ignores.
+feature_issue_url: https://gitlab.com/gitlab-com/gl-infra/tenant-scale/tenant-services/team/-/work_items/562
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279523
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645941
+milestone: '19.7'
+group: group::async
+type: gitlab_com_derisk
+default_enabled: false

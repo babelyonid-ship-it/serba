@@ -1,0 +1,17 @@
+# @feature_category: workspaces
+mutation createClusterAgentMapping(
+  $input: NamespaceCreateRemoteDevelopmentClusterAgentMappingInput!
+) {
+  namespaceCreateRemoteDevelopmentClusterAgentMapping(input: $input) {
+    errors
+    clientMutationId
+    namespaceClusterAgentMapping {
+      id
+      namespaceId
+      clusterAgentId
+      creatorId
+      createdAt
+      updatedAt
+    }
+  }
+}

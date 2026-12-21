@@ -1,0 +1,10 @@
+---
+name: organization_user_removed
+description: A user is removed from an organization
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/629292
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281454
+feature_category: "organization"
+milestone: "19.7"
+saved_to_database: true
+streamed: true
+scope: [Instance]

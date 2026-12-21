@@ -1,0 +1,10 @@
+---
+name: sanitize_exif_with_gitlab_exif_strip
+description: Strip image metadata in Rails with gitlab-exif-strip instead of exiftool
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/344252
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281259
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647264
+milestone: '19.7'
+group: group::change record
+type: ops
+default_enabled: false

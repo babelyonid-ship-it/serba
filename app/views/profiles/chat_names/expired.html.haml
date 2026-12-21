@@ -1,0 +1,9 @@
+- content_for(:title, s_('Integrations|Link expired'))
+- expiry_minutes = Gitlab::ChatNameToken::EXPIRY_TIME.in_minutes.to_i
+.error-container
+  %h1
+    = s_('Integrations|This link has expired')
+  %p
+    = format(ns_('Integrations|For your security, account connection links expire after %{expiry_minutes} minute.', 'Integrations|For your security, account connection links expire after %{expiry_minutes} minutes.', expiry_minutes), expiry_minutes: expiry_minutes)
+    = s_('Integrations|Return to your chat app and request a new link to connect your account.')
+  = render 'errors/footer'

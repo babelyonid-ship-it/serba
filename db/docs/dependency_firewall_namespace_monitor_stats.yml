@@ -1,0 +1,14 @@
+---
+table_name: dependency_firewall_namespace_monitor_stats
+classes:
+- Security::DependencyFirewallNamespaceMonitorStat
+feature_categories:
+- dependency_firewall
+description: Monitor mode figures of a top-level group's dependency firewall, one
+  row per group, with event totals, distinct package versions and ledger rows.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277497
+milestone: '19.7'
+gitlab_schema: gitlab_sec
+sharding_key:
+  namespace_id: namespaces
+table_size: small

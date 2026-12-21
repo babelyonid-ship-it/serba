@@ -1,0 +1,10 @@
+---
+name: dependency_firewall_cache_check_injection
+description: Injects the Dependency Firewall CI cache check into each job's before_script during pipeline creation, independently of the job proxy
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/23743
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278583
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647353
+milestone: '19.8'
+group: group::dependency firewall
+type: wip
+default_enabled: false

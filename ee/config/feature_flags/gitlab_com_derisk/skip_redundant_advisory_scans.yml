@@ -1,0 +1,10 @@
+---
+name: skip_redundant_advisory_scans
+description: Skip an advisory scan when a finished scan already read the advisory's last change.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645633
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279390
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646049
+milestone: '19.7'
+group: group::composition analysis
+type: gitlab_com_derisk
+default_enabled: false

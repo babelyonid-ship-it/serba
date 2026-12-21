@@ -1,0 +1,7 @@
+include:
+  - local: gems/gem.gitlab-ci.yml
+    inputs:
+      gem_name: "gitlab-database-upgrade_estimate"
+      # The RubyGems name is not reserved yet:
+      # https://gitlab.com/gitlab-org/ruby/gitlab-rubygems-stubs/-/merge_requests/17
+      skip_gem_validation: true

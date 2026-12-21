@@ -1,0 +1,7 @@
+# @feature_category: importers
+mutation keepAllAsPlaceholder($namespaceId: NamespaceID!) {
+  importSourceUserKeepAllAsPlaceholder(input: { namespaceId: $namespaceId }) {
+    errors
+    updatedImportSourceUserCount
+  }
+}

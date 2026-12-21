@@ -1,0 +1,11 @@
+---
+name: ci_pipeline_shared_seed_timeout
+description: Shares one seed timeout between the policy pipelines and the project
+  pipeline in one pipeline creation.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635122
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274891
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643017
+milestone: '19.7'
+group: group::pipeline authoring
+type: beta
+default_enabled: false

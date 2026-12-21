@@ -1,0 +1,9 @@
+- integrations_text = s_('AiGovernance|Integrations')
+- page_text = s_('AiGovernance|Set up Claude')
+- add_to_breadcrumbs integrations_text, group_automate_integrations_path(@group)
+- breadcrumb_title page_text
+- page_title page_text, integrations_text
+
+#js-ai-claude-setup{ data: { group_full_path: @group.full_path,
+  return_path: @return_path,
+  claude_path: @claude_path } }

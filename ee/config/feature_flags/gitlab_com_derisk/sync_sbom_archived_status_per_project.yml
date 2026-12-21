@@ -1,0 +1,11 @@
+---
+name: sync_sbom_archived_status_per_project
+description: Sync SBOM occurrence archived status per project in separate jobs when
+  a group is archived or unarchived
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635557
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279093
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647539
+milestone: '19.8'
+group: group::vulnerability management
+type: gitlab_com_derisk
+default_enabled: false

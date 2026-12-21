@@ -1,0 +1,10 @@
+---
+name: todo_resolve_composite_identity_actor
+description: Resolve the to-dos of the composite identity actor instead of the scoped user when a flow writes
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646128
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279870
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/646322
+milestone: '19.7'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

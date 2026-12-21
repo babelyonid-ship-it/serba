@@ -1,0 +1,9 @@
+---
+name: model_boundary
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24676
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274373
+rollout_issue_url:
+milestone: '19.8'
+group: group::ai model services
+type: wip
+default_enabled: false

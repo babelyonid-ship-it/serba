@@ -1,0 +1,11 @@
+---
+name: mcp_clear_cache_on_membership_events
+description: Clear MCP namespace access cache on direct membership and project authorization
+  events
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643666
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278209
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645131
+milestone: '19.8'
+group: group::agent execution
+type: gitlab_com_derisk
+default_enabled: false

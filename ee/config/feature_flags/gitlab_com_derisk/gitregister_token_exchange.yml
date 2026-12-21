@@ -1,0 +1,10 @@
+---
+name: gitregister_token_exchange
+description: Let POST /token_exchange mint gitlab-gitregister tokens for a user, alongside the project-actor gitregister_token_exchange_project
+feature_issue_url: https://gitlab.com/gitlab-org/gitregister/-/work_items/29
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272258
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641003
+milestone: '19.7'
+group: group::git
+type: gitlab_com_derisk
+default_enabled: false

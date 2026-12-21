@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Rewrites the value class baseline from a fixture_coverage.txt written by run-dev-fixtures-ee.
+# A local database holds different rows, so a baseline built from one reports classes CI never has.
+set -euo pipefail
+
+report="${1:-}"
+
+# No default: the report value_class_metrics leaves in the repository root comes from whatever rows
+# the local database holds, and committing a baseline built from it is the mistake this guards.
+if [ -z "${report}" ]; then
+  echo "Usage: ${0} <fixture_coverage.txt>" >&2
+  echo "Pass the artifact from a run-dev-fixtures-ee job on master, not a local report." >&2
+  exit 1
+fi
+
+if [ ! -s "${report}" ]; then
+  echo "No report at ${report}." >&2
+  echo "Pass the fixture_coverage.txt artifact from a run-dev-fixtures-ee job on master." >&2
+  exit 1
+fi
+
+# Resolved before the cd below, so a relative report path still points at the same file.
+report="$(cd "$(dirname "${report}")" && pwd)/$(basename "${report}")"
+cd "$(dirname "${0}")/.."
+
+baseline="tooling/quality/value_class_baseline.txt"
+staged="$(mktemp "${baseline}.XXXXXX")"
+trap 'rm -f "${staged}"' EXIT
+
+# Seeded columns only, and byte sorted so a later diff shows a changed column rather than a
+# changed order.
+awk '$3 == "seeded"' "${report}" | LC_ALL=C sort -u > "${staged}"
+
+# awk exits 0 when it matches nothing, so writing straight to the baseline would empty it whenever
+# the report holds no seeded rows, and the check reads an empty baseline as nothing to compare.
+if [ ! -s "${staged}" ]; then
+  echo "No seeded columns in ${report}." >&2
+  echo "Expected lines shaped: <table>.<column> <type> seeded <covered> <missing>" >&2
+  exit 1
+fi
+
+chmod 644 "${staged}"
+mv "${staged}" "${baseline}"
+
+echo "Wrote $(wc -l < "${baseline}" | tr -d ' ') columns to ${baseline}"

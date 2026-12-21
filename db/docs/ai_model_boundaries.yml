@@ -1,0 +1,14 @@
+---
+table_name: ai_model_boundaries
+classes:
+- Ai::ModelBoundary
+feature_categories:
+- ai_abstraction_layer
+description: Stores the model boundary of a group or project
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274372
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+table_size: small
+sharding_key:
+  namespace_id: namespaces
+  project_id: projects

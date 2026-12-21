@@ -1,0 +1,18 @@
+- hook = local_assigns.fetch(:hook)
+- default_change_date = l(Date.new(2026, 12, 17), format: :long)
+- bold_tags = tag_pair(tag.span(class: 'gl-font-bold'), :bold_start, :bold_end)
+- if WebHooks::Hook::DEFAULT_LOG_SUCCESSFUL_DELIVERIES
+  - title = safe_format(s_('Webhooks|GitLab will no longer maintain logs of successful webhook deliveries by default from %{date}'), date: default_change_date)
+  - body = safe_format(s_('Webhooks|To keep logging successful deliveries for a webhook, edit the webhook, make sure %{bold_start}Log successful deliveries%{bold_end} is selected, and save changes.'), bold_tags)
+- else
+  - title = s_('Webhooks|Successful webhook deliveries are not logged by default')
+  - body = safe_format(s_('Webhooks|To log successful deliveries for a webhook, edit the webhook, select %{bold_start}Log successful deliveries%{bold_end}, and save changes.'), bold_tags)
+
+= render Users::DismissibleAlertComponent.new(title: title,
+  variant: :info,
+  alert_options: { class: 'gl-mb-5' },
+  dismiss_options: { user: current_user, feature_id: Users::CalloutsHelper::WEB_HOOK_DELIVERY_LOGGING_CALLOUT }) do |c|
+  - c.with_body do
+    = body
+    = succeed '.' do
+      = link_to _('Learn more'), delivery_logging_help_path(hook), target: '_blank', rel: 'noopener noreferrer'

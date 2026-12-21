@@ -1,0 +1,10 @@
+---
+name: related_pipeline_security_reports_count
+description: Count the security scans of related pipelines in the merge request Reports tab.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/642193
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647554
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281295
+milestone: '19.7'
+group: group::vulnerability management
+type: gitlab_com_derisk
+default_enabled: false

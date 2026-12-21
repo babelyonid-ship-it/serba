@@ -1,0 +1,35 @@
+---
+description: Duo Agentic Chat shows the Connection lost alert after the stream exhausts its automatic retries
+internal_events: true
+status: active
+action: connection_lost_duo_agentic_chat
+classification: duo
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  value:
+    description: How many times the alert has shown in this session (1 for the first, 2 for the second, etc.)
+  label:
+    description: Close category of the stream (for example going_away), or the close code when no category is available
+  after_reconnect:
+    description: Whether the alert came back after the user pressed Reconnect, as a string ("true" or "false")
+  agent:
+    description: ID of the agent the session was using, sent only when known
+  session_id:
+    description: Unique identifier of the session where the event occurred
+  flow_type:
+    description: Agent or flow where the event occurred
+  trigger_source:
+    description: editor_extension, cli, web_chat, or web_ui
+  model:
+    description: Model used during the session
+product_group: duo_chat
+product_categories:
+- chat_engine
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282205
+tiers:
+- premium
+- ultimate

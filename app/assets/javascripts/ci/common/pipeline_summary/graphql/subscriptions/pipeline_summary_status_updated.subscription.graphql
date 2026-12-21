@@ -1,0 +1,15 @@
+# @feature_category: pipeline_composition
+#import "~/graphql_shared/fragments/ci_icon.fragment.graphql"
+#import "~/ci/pipeline_mini_graph/graphql/fragments/pipeline_mini_graph.fragment.graphql"
+
+subscription pipelineSummaryStatusUpdated($pipelineId: CiPipelineID!) {
+  ciPipelineStatusUpdated(pipelineId: $pipelineId) {
+    id
+    detailedStatus {
+      label
+      ...CiIcon
+    }
+    finishedAt
+    ...PipelineMiniGraph
+  }
+}

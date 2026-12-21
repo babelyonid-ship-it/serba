@@ -1,0 +1,11 @@
+---
+name: policy_store_on_policy_platform
+description: Serve the Policy Store from the policy-platform service instead of the
+  policy store gem
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24320
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277717
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645247
+milestone: '19.7'
+group: group::policy management
+type: wip
+default_enabled: false

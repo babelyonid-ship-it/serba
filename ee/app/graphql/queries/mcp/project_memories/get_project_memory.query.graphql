@@ -1,0 +1,14 @@
+# @feature_category: mcp_server
+query getProjectMemory($projectPath: ID!, $ids: [String!]!) {
+  project(fullPath: $projectPath) {
+    id
+    aiMemories(ids: $ids) {
+      nodes {
+        id
+        summary
+        content
+        createdAt
+      }
+    }
+  }
+}

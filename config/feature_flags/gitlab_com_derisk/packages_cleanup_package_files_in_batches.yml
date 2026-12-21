@@ -1,0 +1,10 @@
+---
+name: packages_cleanup_package_files_in_batches
+description: Destroy package files pending destruction in batches instead of one file per job
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/634531
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269559
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639347
+milestone: '19.8'
+group: group::package registry
+type: gitlab_com_derisk
+default_enabled: false

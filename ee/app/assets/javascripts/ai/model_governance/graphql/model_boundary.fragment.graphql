@@ -1,0 +1,32 @@
+fragment ModelBoundaryFields on AiModelBoundary {
+  excludedDeveloperCountries {
+    country
+  }
+  blockedFamilies {
+    family
+  }
+  blockedProviders {
+    provider
+  }
+  blockedModels {
+    baseModel
+    reason
+  }
+  models {
+    nodes {
+      baseModel
+      name
+      family
+      developer
+      developerCountry
+      providers
+      cost
+      status
+      rule
+      setBy
+    }
+  }
+  summary {
+    allowed
+  }
+}

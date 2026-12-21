@@ -1,0 +1,7 @@
+# @feature_category: artifact_registry
+
+mutation revokeArtifactRegistryRepositoryRole($input: ArtifactCentralRoleRevokeInput!) {
+  revokeRole: artifactCentralRoleRevoke(input: $input) {
+    errors
+  }
+}

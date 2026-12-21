@@ -1,0 +1,42 @@
+# @feature_category: pipeline_composition
+
+query getCatalogSourceCounts(
+  $searchTerm: String
+  $verificationLevel: CiCatalogResourceVerificationLevel
+  $organizationVerificationLevel: CiCatalogResourceVerificationLevel
+  $topics: [String!]
+  $groupIds: [GroupID!]
+) {
+  organization: ciCatalogResources(
+    scope: ALL
+    search: $searchTerm
+    verificationLevel: $organizationVerificationLevel
+    excludeVerificationLevel: GITLAB_MAINTAINED
+    topics: $topics
+    groupIds: $groupIds
+  ) {
+    count
+  }
+  gitlabMaintained: ciCatalogBundledResources(search: $searchTerm) {
+    count
+  }
+  namespaces: ciCatalogResources(
+    scope: NAMESPACES
+    search: $searchTerm
+    verificationLevel: $verificationLevel
+    topics: $topics
+    groupIds: $groupIds
+  ) {
+    count
+  }
+  analytics: ciCatalogResources(
+    scope: NAMESPACES
+    minAccessLevel: MAINTAINER
+    search: $searchTerm
+    verificationLevel: $verificationLevel
+    topics: $topics
+    groupIds: $groupIds
+  ) {
+    count
+  }
+}

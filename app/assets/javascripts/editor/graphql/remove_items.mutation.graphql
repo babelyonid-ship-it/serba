@@ -1,0 +1,4 @@
+# @feature_category: source_code_management
+mutation removeToolbarItems($ids: [ID!]) {
+  removeToolbarItems(ids: $ids) @client
+}

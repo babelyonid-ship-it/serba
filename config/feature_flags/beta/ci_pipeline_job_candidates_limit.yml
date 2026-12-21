@@ -1,0 +1,10 @@
+---
+name: ci_pipeline_job_candidates_limit
+description: Fails pipeline creation when the configuration defines more jobs than the job candidates limit.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635351
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273615
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642757
+milestone: '19.7'
+group: group::pipeline authoring
+type: beta
+default_enabled: false

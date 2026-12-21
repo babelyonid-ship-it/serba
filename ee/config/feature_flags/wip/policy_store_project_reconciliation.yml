@@ -1,0 +1,11 @@
+---
+name: policy_store_project_reconciliation
+description: Evaluate a created or transferred project right away against its Policy
+  Store policies
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/630154
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265868
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646460
+milestone: '19.7'
+group: group::policy engine
+type: wip
+default_enabled: false

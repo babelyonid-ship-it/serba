@@ -1,0 +1,10 @@
+---
+name: ci_pipeline_job_candidates_limit_override
+description: Skips the pipeline creation job candidates limit for root namespaces that define more jobs than the limit.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/635351
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273615
+rollout_issue_url:
+milestone: '19.7'
+group: group::pipeline authoring
+type: ops
+default_enabled: false

@@ -1,0 +1,7 @@
+- page_heading_text = s_('ModelBoundary|Model governance')
+- page_title page_heading_text
+- breadcrumb_title page_heading_text
+- add_to_breadcrumbs _('GitLab Duo'), group_settings_gitlab_duo_path(@group)
+- add_page_specific_style 'page_bundles/settings'
+
+#js-model-governance{ data: { full_path: @group.full_path } }

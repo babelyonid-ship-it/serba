@@ -1,0 +1,10 @@
+fragment CommitAgentSessions on Commit {
+  id
+  agentSessions @gl_introduced(version: "19.7.0") {
+    count
+    nodes {
+      id
+      webPath
+    }
+  }
+}

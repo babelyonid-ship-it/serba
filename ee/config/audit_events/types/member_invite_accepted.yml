@@ -1,0 +1,10 @@
+---
+name: member_invite_accepted
+description: An email invitation is accepted and the invited user becomes a member
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/377612
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278019
+feature_category: permissions
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Group, Project]

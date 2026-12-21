@@ -1,0 +1,15 @@
+# @feature_category: source_code_management
+query getProjectInfo($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    userPermissions {
+      pushCode
+      downloadCode
+      createMergeRequestIn
+      forkProject
+    }
+    repository {
+      rootRef
+    }
+  }
+}

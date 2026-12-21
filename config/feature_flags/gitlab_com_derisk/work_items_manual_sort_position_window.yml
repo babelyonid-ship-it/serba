@@ -1,0 +1,10 @@
+---
+name: work_items_manual_sort_position_window
+description: Walks the positions index in windows to page Manual sort work item lists
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/23222
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281503
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647980
+milestone: '19.8'
+group: group::planning views
+type: gitlab_com_derisk
+default_enabled: false

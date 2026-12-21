@@ -1,0 +1,12 @@
+# @feature_category: artifact_registry
+
+query getArtifactRegistrySuspension($organizationId: OrganizationsOrganizationID!) {
+  organization(id: $organizationId) {
+    id
+    artifactCentral {
+      id @gl_introduced(version: "19.5.0")
+      status
+      suspensionDate @gl_introduced(version: "19.7.0")
+    }
+  }
+}

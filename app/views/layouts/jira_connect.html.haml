@@ -1,0 +1,14 @@
+%html{ lang: I18n.locale }
+  %head
+    -# A proxy can replace the Referrer-Policy header, and the page URL holds a JWT.
+    %meta{ name: 'referrer', content: 'no-referrer' }
+    %meta{ content: "text/html; charset=utf-8", "http-equiv" => "Content-Type" }
+    %title
+      GitLab
+    = yield :page_specific_styles
+
+    = javascript_include_tag atlassian_js_url
+    = Gon::Base.render_data(nonce: content_security_policy_nonce)
+    = yield :head
+  %body
+    = yield

@@ -1,0 +1,10 @@
+---
+name: duo_long_history_cache_ttl
+description: The AI Gateway uses a 1 hour TTL for the prompt cache history breakpoint in Duo Chat and tool approval flows, instead of the default 5 minutes
+feature_issue_url: https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/4144
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284551
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/650043
+milestone: '19.8'
+group: group::agent foundations
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,11 @@
+# @feature_category: artifact_registry
+
+mutation deleteArtifactRegistryDebianSigningKey(
+  $input: ArtifactCentralDebianSigningKeyDeleteInput!
+) {
+  deleteSigningKey: artifactCentralDebianSigningKeyDelete(input: $input)
+    @gl_introduced(version: "19.7.0") {
+    deleted
+    errors
+  }
+}

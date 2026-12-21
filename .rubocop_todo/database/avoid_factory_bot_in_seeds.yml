@@ -1,0 +1,20 @@
+---
+Database/AvoidFactoryBotInSeeds:
+  Details: grace period
+  Exclude:
+    - 'ee/db/fixtures/development/21_dast_profiles.rb'
+    - 'ee/db/fixtures/development/30_customizable_cycle_analytics.rb'
+    - 'ee/db/fixtures/development/42_ai_catalog_item_consumer_variables.rb'
+    - 'ee/db/fixtures/development/42_ai_flow_schedules.rb'
+    - 'ee/db/fixtures/development/90_productivity_analytics.rb'
+    - 'ee/db/fixtures/development/95_gitlab_duo.rb'
+    - 'ee/db/fixtures/development/97_compliance_report_data.rb'
+    - 'ee/db/fixtures/development/98_compliance_export_stress_test.rb'
+    - 'ee/db/fixtures/development/98_pipeline_metrics.rb'
+    - 'ee/db/fixtures/development/99_duo_code_review_findings.rb'
+    - 'ee/db/fixtures/development/99_duo_workflows_session_capsules.rb'
+    - 'ee/db/fixtures/development/99_duo_workflows_session_files.rb'
+    - 'ee/db/fixtures/development/99_duo_workflows_workflow_activity_events.rb'
+    - 'ee/db/fixtures/development/99_duo_workflows_workflow_workflows.rb'
+    - 'ee/db/fixtures/development/99_merge_request_agent_attributions.rb'
+    - 'ee/db/seeds/shared/dora_metrics.rb'

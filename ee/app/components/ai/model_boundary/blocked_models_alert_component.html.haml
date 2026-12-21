@@ -1,0 +1,5 @@
+= render Pajamas::AlertComponent.new(variant: :warning, dismissible: false,
+  alert_options: { data: { testid: 'model-boundary-blocked-models-alert' } }) do |c|
+  - c.with_body do
+    %p.gl-mb-0
+      = blocked_message

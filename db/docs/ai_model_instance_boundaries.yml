@@ -1,0 +1,13 @@
+---
+table_name: ai_model_instance_boundaries
+classes:
+- Ai::ModelInstanceBoundary
+feature_categories:
+- ai_abstraction_layer
+description: Stores the model boundary of an instance, one row per organization
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274372
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+table_size: small
+sharding_key:
+  organization_id: organizations

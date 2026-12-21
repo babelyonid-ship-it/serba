@@ -1,0 +1,33 @@
+---
+description: User approves or denies a member access request in the GitLab mobile app
+internal_events: true
+status: active
+action: respond_to_access_request_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: 'Decision: approve or deny'
+  property:
+    description: 'What access was requested to: project or group'
+  value:
+    description: Access level granted, for approve only
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Where the decision was made: todo_landing or notification_action'
+  outcome:
+    description: 'Whether the request to GitLab succeeded: success or failure'
+product_group: mobile
+product_categories:
+- mobile
+- notifications
+- groups_and_projects
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

@@ -1,0 +1,11 @@
+# @feature_category: ai_abstraction_layer
+#import "./model_boundary.fragment.graphql"
+
+mutation updateModelBoundary($input: AiModelBoundaryUpdateInput!) {
+  aiModelBoundaryUpdate(input: $input) {
+    boundary {
+      ...ModelBoundaryFields
+    }
+    errors
+  }
+}

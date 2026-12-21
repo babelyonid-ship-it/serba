@@ -1,0 +1,39 @@
+# @feature_category: pipeline_composition
+
+query getCiCatalogBundledResourceDetails($serverFqdn: String!, $fullPath: ID!, $version: String) {
+  ciCatalogBundledResource(serverFqdn: $serverFqdn, fullPath: $fullPath) {
+    id
+    name
+    description
+    fullPath
+    latestVersionName
+    versions(name: $version, first: 1) {
+      nodes {
+        id
+        name
+        releasedAt
+        readmeHtml
+        components(first: 100) {
+          nodes {
+            id
+            name
+            includePath
+            description @gl_introduced(version: "19.8.0")
+            inputs {
+              name
+              default
+              options
+              description
+              required
+              type
+              regex
+              rules {
+                options
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

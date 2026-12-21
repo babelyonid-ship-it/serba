@@ -1,0 +1,11 @@
+---
+name: read_dependency
+description: Grants the ability to read dependencies, their components and component versions, and the dependency
+  aggregations of a group
+boundaries:
+  - project
+  - group
+available_for:
+  - granular_access_token
+permissions:
+  - read_dependency

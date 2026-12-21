@@ -1,0 +1,11 @@
+---
+name: emit_event_store_counter_metrics
+description: Emits the EventStore published, dispatches, handled and dead events counter metrics,
+  used to benchmark EventStore.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641271
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272733
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641846
+milestone: '19.8'
+group: group::events platform
+type: ops
+default_enabled: false

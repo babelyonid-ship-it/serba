@@ -1,0 +1,10 @@
+---
+migration_job_name: BackfillSecurityProjectTrackedContextId
+description: Backfill security_project_tracked_context_id on vulnerability_occurrences and vulnerability_reads
+  with the project's default tracked context, creating the default tracked context when the project has none
+feature_category: vulnerability_management
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/210728
+milestone: '19.8'
+queued_migration_version: 20261209134902
+gitlab_schema: gitlab_sec
+finalized_by:

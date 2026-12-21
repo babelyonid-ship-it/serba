@@ -1,0 +1,17 @@
+# @feature_category: mcp_server
+query listProjectMemories($projectPath: ID!, $first: Int, $after: String) {
+  project(fullPath: $projectPath) {
+    id
+    aiMemories(first: $first, after: $after) {
+      nodes {
+        id
+        summary
+        createdAt
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}

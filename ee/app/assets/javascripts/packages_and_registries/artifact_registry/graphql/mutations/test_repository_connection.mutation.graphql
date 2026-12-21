@@ -1,0 +1,13 @@
+# @feature_category: artifact_registry
+
+mutation testArtifactRegistryRepositoryConnection(
+  $input: ArtifactCentralRepositoryTestConnectionInput!
+) {
+  testConnection: artifactCentralRepositoryTestConnection(input: $input) {
+    passed
+    httpStatus
+    lastHealthStatus
+    lastHealthCheckedAt
+    errors
+  }
+}

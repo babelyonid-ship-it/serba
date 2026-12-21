@@ -1,0 +1,13 @@
+---
+name: read_dependency_firewall
+description: Grants the ability to read whether the dependency firewall is turned on for a top-level group
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+assignable_when:
+  - condition: saas
+    boundaries:
+      - group
+permissions:
+  - read_dependency_firewall

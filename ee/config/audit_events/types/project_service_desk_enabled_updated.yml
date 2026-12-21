@@ -1,0 +1,10 @@
+---
+name: project_service_desk_enabled_updated
+description: The setting that controls Service Desk for a project is updated
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/645644
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279615
+milestone: '19.7'
+feature_category: service_desk
+saved_to_database: true
+streamed: true
+scope: [Project]

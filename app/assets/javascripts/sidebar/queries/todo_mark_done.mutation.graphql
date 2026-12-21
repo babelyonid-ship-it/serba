@@ -1,0 +1,9 @@
+# @feature_category: notifications
+mutation issuableTodoMarkDone($input: TodoMarkDoneInput!) {
+  todoMutation: todoMarkDone(input: $input) {
+    todo {
+      id
+    }
+    errors
+  }
+}

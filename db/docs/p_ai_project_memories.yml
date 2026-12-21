@@ -1,0 +1,13 @@
+---
+table_name: p_ai_project_memories
+classes:
+- Ai::ProjectMemory
+feature_categories:
+- duo_agent_platform
+description: Short-term project memory that Duo Agent Platform agents write during sessions, one row per entry with a summary and content. Partitioned by day and dropped after 30 days.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280720
+milestone: '19.8'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+table_size: small

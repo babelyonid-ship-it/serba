@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AddEditRotationModal renders rotation modal layout 1`] = `
+<div>
+  <div
+    data-testid="slot-default"
+  >
+    <add-edit-rotation-form-stub
+      form="[object Object]"
+      participants=""
+      schedule="[object Object]"
+      validationstate="[object Object]"
+    />
+  </div>
+</div>
+`;

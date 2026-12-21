@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe 'Issues shortcut', :js, feature_category: :team_planning do
+  context 'with New Issue shortcut' do
+    context 'when issues are enabled' do
+      let(:project) { create(:project) }
+
+      before do
+        sign_in(project.first_owner)
+
+        visit project_path(project)
+      end
+
+      it 'takes user to the new issue page' do
+        send_keys('i')
+
+        expect(page).to have_css('h1', text: 'New issue')
+        expect(page).to have_current_path(new_project_work_item_path(project))
+      end
+    end
+
+    context 'when issues are not enabled' do
+      let(:project) { create(:project, :issues_disabled) }
+
+      before do
+        sign_in(project.first_owner)
+
+        visit project_path(project)
+      end
+
+      it 'does not take user to the new issue page' do
+        send_keys('i')
+
+        expect(page).to have_css("body[data-page='projects:show']")
+        expect(page).to have_no_css('h1', text: 'New issue')
+      end
+    end
+  end
+end

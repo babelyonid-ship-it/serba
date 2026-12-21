@@ -1,0 +1,10 @@
+---
+name: compliance_standards_refresh_ancestor_gate
+description: Skips a standards adherence refresh when an ancestor group refreshed in the last 24 hours
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636585
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268902
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/638938
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

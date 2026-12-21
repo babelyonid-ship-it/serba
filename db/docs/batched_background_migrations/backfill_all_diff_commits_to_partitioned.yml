@@ -1,0 +1,10 @@
+---
+migration_job_name: BackfillAllDiffCommitsToPartitioned
+description: Copies every merge_request_diff_commits row still missing from the partitioned table on self-managed,
+  using a placeholder commit user when the author or committer is NULL
+feature_category: code_review_workflow
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276388
+milestone: '19.7'
+queued_migration_version: 20261130132027
+gitlab_schema: gitlab_main_org
+finalized_by: # version of the migration that finalized this BBM

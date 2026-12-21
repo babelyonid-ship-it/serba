@@ -1,0 +1,15 @@
+---
+title: View container registry protection rules
+name: read_container_registry_protection_rule
+description: Allows read-only access to container registry repository and tag protection rules, including immutable tag rules.
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/work_items/640730
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278079
+feature_category: container_registry
+milestone: '19.8'
+group_ability: false
+project_ability: true
+enabled_for_project_access_levels: [25, 40, 50]
+requirements: []
+project_permissions:
+  - read_container_registry_protection_tag_rule
+  - read_container_repository_protection_rule

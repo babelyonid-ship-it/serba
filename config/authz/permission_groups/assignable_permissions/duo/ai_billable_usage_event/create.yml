@@ -1,0 +1,11 @@
+---
+name: create_ai_billable_usage_event
+description: Grants the ability to send GitLab Duo billable usage events from a self-hosted AI gateway to an offline-licensed instance
+available_for:
+  - granular_access_token
+permissions:
+  - create_ai_billable_usage_event
+boundaries:
+  - instance
+assignable_when:
+  - condition: self_managed

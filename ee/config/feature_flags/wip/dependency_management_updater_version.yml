@@ -1,0 +1,10 @@
+---
+name: dependency_management_updater_version
+description: Reads updater-version from .gitlab/dependency_management.yml so a project can pin or roll back the updater image its auto-remediation jobs run.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642784
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281822
+rollout_issue_url:
+milestone: '19.8'
+group: group::code security
+type: wip
+default_enabled: false

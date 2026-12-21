@@ -1,0 +1,169 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe 'Labels Hierarchy', :js, feature_category: :team_planning do
+  include FilteredSearchHelpers
+  include ListboxHelpers
+
+  let!(:user) { create(:user) }
+  let!(:grandparent) { create(:group) }
+  let!(:parent) { create(:group, parent: grandparent) }
+  let!(:child) { create(:group, parent: parent) }
+  let!(:project_1) { create(:project, namespace: parent) }
+
+  let!(:grandparent_group_label) { create(:group_label, group: grandparent, title: 'Label_1') }
+  let!(:parent_group_label) { create(:group_label, group: parent, title: 'Label_2') }
+  let!(:child_group_label) { create(:group_label, group: child, title: 'Label_3') }
+  let!(:project_label_1) { create(:label, project: project_1, title: 'Label_4') }
+
+  before do
+    grandparent.add_owner(user)
+
+    sign_in(user)
+  end
+
+  shared_examples 'assigning labels from sidebar' do
+    before do
+      scroll_to(find_by_testid('work-item-labels'))
+    end
+
+    it 'can assign all ancestors labels' do
+      [grandparent_group_label, parent_group_label, project_label_1].each do |label|
+        within_testid('work-item-labels') do
+          click_button 'Edit'
+          select_listbox_item(label.title)
+          send_keys(:escape)
+
+          expect(page).to have_link(label.title)
+        end
+      end
+    end
+
+    it 'does not find child group labels on dropdown' do
+      within_testid('work-item-labels') do
+        click_button 'Edit'
+
+        expect_no_listbox_item(child_group_label.title)
+      end
+    end
+  end
+
+  shared_examples 'filtering by ancestor labels for projects' do
+    it 'filters by ancestor labels' do
+      [grandparent_group_label, parent_group_label, project_label_1].each do |label|
+        within_testid('filtered-search-input') do
+          click_filtered_search_bar
+          click_on 'Label'
+          click_on 'is ='
+          click_on label.title
+          send_keys :enter
+        end
+
+        expect(page).to have_work_item_count(1)
+        expect(page).to have_css('.issue-title', text: labeled_issue.title)
+      end
+    end
+
+    it 'does not filter by descendant group labels' do
+      select_tokens 'Label', '='
+
+      expect(page).to have_no_link child_group_label.title
+    end
+  end
+
+  shared_examples 'filtering by ancestor labels for groups' do
+    let(:project_2) { create(:project, namespace: parent) }
+    let!(:project_label_2) { create(:label, project: project_2, title: 'Label_4') }
+
+    let(:project_3) { create(:project, namespace: child) }
+    let!(:group_label_3) { create(:group_label, group: child, title: 'Label_5') }
+    let!(:project_label_3) { create(:label, project: project_3, title: 'Label_6') }
+
+    let!(:labeled_issue_2) do
+      create(:labeled_issue, project: project_2, labels: [grandparent_group_label, parent_group_label, project_label_2])
+    end
+
+    let!(:labeled_issue_3) do
+      create(:labeled_issue, project: project_3, labels: [grandparent_group_label, parent_group_label, group_label_3])
+    end
+
+    let!(:issue_2) { create(:issue, project: project_2) }
+
+    it 'filters by ancestors and current group labels' do
+      [grandparent_group_label, parent_group_label].each do |label|
+        within_testid('filtered-search-input') do
+          click_filtered_search_bar
+          click_on 'Label'
+          click_on 'is ='
+          click_on label.title
+          send_keys :enter
+        end
+
+        expect(page).to have_work_item_count(3)
+        expect(page).to have_css('.issue-title', text: labeled_issue.title)
+        expect(page).to have_css('.issue-title', text: labeled_issue_2.title)
+        expect(page).to have_css('.issue-title', text: labeled_issue_3.title)
+      end
+    end
+
+    it 'filters by descendant group labels' do
+      select_tokens 'Label', '=', group_label_3.title, submit: true
+
+      expect(page).to have_work_item_count(1)
+      expect(page).to have_css('.issue-title', text: labeled_issue_3.title)
+    end
+
+    it 'does not filter by descendant group project labels' do
+      select_tokens 'Label', '='
+
+      expect(page).to have_no_link project_label_3.title
+    end
+  end
+
+  context 'with issuable sidebar' do
+    let!(:issue) { create(:issue, project: project_1) }
+
+    context 'on issue sidebar' do
+      before do
+        project_1.add_developer(user)
+
+        visit project_issue_path(project_1, issue)
+      end
+
+      it_behaves_like 'assigning labels from sidebar'
+    end
+  end
+
+  context 'with issuable filtering' do
+    let!(:labeled_issue) do
+      create(:labeled_issue, project: project_1, labels: [grandparent_group_label, parent_group_label, project_label_1])
+    end
+
+    let!(:issue) { create(:issue, project: project_1) }
+
+    context 'on project issuable list' do
+      before do
+        project_1.add_developer(user)
+
+        visit project_work_items_path(project_1)
+      end
+
+      it_behaves_like 'filtering by ancestor labels for projects'
+
+      it 'does not filter by descendant group labels' do
+        select_tokens 'Label', '='
+
+        expect(page).to have_no_link child_group_label.title
+      end
+    end
+
+    context 'on group issuable list' do
+      before do
+        visit group_work_items_path(parent)
+      end
+
+      it_behaves_like 'filtering by ancestor labels for groups'
+    end
+  end
+end

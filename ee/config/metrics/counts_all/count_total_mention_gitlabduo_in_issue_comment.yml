@@ -1,0 +1,22 @@
+---
+key_path: counts.count_total_mention_gitlabduo_in_issue_comment
+description: Count of total mentions of @GitLabDuo in issue and task comments
+product_group: duo_chat
+product_categories:
+- duo_chat
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282815
+time_frame:
+- 28d
+- 7d
+- all
+data_source: internal_events
+data_category: optional
+tiers:
+- premium
+- ultimate
+events:
+- name: mention_gitlabduo_in_issue_comment

@@ -1,0 +1,28 @@
+# @feature_category: mcp_server
+query listWikiPageVersions(
+  $slug: String!
+  $projectId: ProjectID
+  $namespaceId: NamespaceID
+  $first: Int
+  $after: String
+) {
+  wikiPage(slug: $slug, projectId: $projectId, namespaceId: $namespaceId) {
+    id
+    versions(first: $first, after: $after) {
+      nodes {
+        sha
+        authoredDate
+        authorName
+        message
+        author {
+          id
+          username
+        }
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+}

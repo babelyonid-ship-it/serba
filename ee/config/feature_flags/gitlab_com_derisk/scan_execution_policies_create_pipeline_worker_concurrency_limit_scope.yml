@@ -1,0 +1,11 @@
+---
+name: scan_execution_policies_create_pipeline_worker_concurrency_limit_scope
+description: Scope the concurrency limit of Security::ScanExecutionPolicies::CreatePipelineWorker
+  per top-level group
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633462
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279628
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645985
+milestone: '19.8'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

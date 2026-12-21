@@ -1,0 +1,41 @@
+# @feature_category: ai_governance
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getClaudeMembers(
+  $fullPath: ID!
+  $search: String
+  $access: String
+  $connection: String
+  $sort: String
+  $first: Int
+  $last: Int
+  $after: String
+  $before: String
+) {
+  claudeMembers(
+    fullPath: $fullPath
+    search: $search
+    access: $access
+    connection: $connection
+    sort: $sort
+    first: $first
+    last: $last
+    after: $after
+    before: $before
+  ) @client {
+    nodes {
+      access
+      connection
+      user {
+        id
+        name
+        username
+        avatarUrl
+        webPath
+      }
+    }
+    pageInfo {
+      ...PageInfo
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: organization_scoped_route_paths
+description: Store the o/<organization>/ prefix in the route path of new top-level groups in a non-default organization
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632163
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265158
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/636152
+milestone: '19.8'
+group: group::organizations
+type: gitlab_com_derisk
+default_enabled: false

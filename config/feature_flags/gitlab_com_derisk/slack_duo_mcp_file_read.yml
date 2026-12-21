@@ -1,0 +1,11 @@
+---
+name: slack_duo_mcp_file_read
+description: Requests the Slack MCP user files:read scope and gives GitLab Duo in
+  Slack the file metadata it needs to read images.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641855
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280404
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646558
+milestone: '19.8'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

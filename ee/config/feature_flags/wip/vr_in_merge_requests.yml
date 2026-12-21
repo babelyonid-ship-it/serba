@@ -1,0 +1,11 @@
+---
+name: vr_in_merge_requests
+description: Start agentic SAST vulnerability resolution from merge requests and target
+  the merge request source branch
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644859
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277847
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644895
+milestone: '19.8'
+group: group::agentic security flows
+type: wip
+default_enabled: false

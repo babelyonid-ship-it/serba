@@ -1,0 +1,31 @@
+---
+table: issues
+database: main
+ignored_columns:
+  - title_html
+  - description_html
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_issues
+    consistency_checks:
+      - identifier: issues
+        columns:
+          - author_id
+          - id
+          - iid
+          - namespace_id
+          - project_id
+          - state_id
+          - title
+          - updated_at
+          - work_item_type_id
+    dedup_by_table: work_items
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - namespace_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id

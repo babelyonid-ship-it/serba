@@ -1,0 +1,5 @@
+# @feature_category: duo_agent_platform
+
+query getSessionAlert($workflowId: ID!) {
+  sessionAlert(workflowId: $workflowId) @client
+}

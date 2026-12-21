@@ -1,0 +1,29 @@
+@import 'page_bundles/mixins_and_variables_and_functions';
+
+// Only what utility classes can't express. Every rule sits under the app's root, as an MFE's
+// styles sit under its own prefix.
+.gitlab-intelligence {
+  // The modern look for every GitLab Intelligence page, set by remapping Pajamas tokens so the
+  // components inside need no classes of their own. Overlays attach to `body`, outside this scope,
+  // so they keep the Pajamas defaults. Each override and the decision behind it:
+  // https://gitlab.com/gitlab-org/gitlab/-/work_items/645869
+  &.gitlab-intelligence-modern {
+    // stylelint-disable-next-line gitlab/no-gl-class -- the dark token values apply under .gl-dark
+    .gl-dark & {
+      // Default borders are bright enough in dark mode that dividers, chips and gridlines rule
+      // the page. The subtle step matches the Atlas design.
+      --gl-border-color-default: var(--gl-border-color-subtle);
+
+      // Outline default buttons, filled with the page background as in light mode, so content
+      // under them stays hidden at rest. Hover, focus and active keep the translucent Pajamas fills.
+      // Pajamas keeps them grey in dark mode, so this stays scoped here:
+      // https://gitlab.com/gitlab-org/gitlab-services/design.gitlab.com/-/merge_requests/6878#note_4490197128
+      --gl-button-default-primary-background-color-default: var(--gl-color-neutral-950);
+      --gl-button-default-primary-border-color-default: var(--gl-color-neutral-700);
+      --gl-button-default-primary-border-color-hover: var(--gl-color-neutral-600);
+      // Pajamas aliases focus to hover on the root, so the alias doesn't see this override.
+      --gl-button-default-primary-border-color-focus: var(--gl-color-neutral-600);
+      --gl-button-default-primary-border-color-active: var(--gl-color-neutral-600);
+    }
+  }
+}

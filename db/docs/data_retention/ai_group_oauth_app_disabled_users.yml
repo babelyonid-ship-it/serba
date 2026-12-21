@@ -1,0 +1,11 @@
+---
+exclude:
+  reason: indefinite_retention
+# Kept while access stays disabled: deleting the row enables access again, and the
+# group and user foreign keys cascade its deletion.
+retention_window: -1
+enforcement_strategy: none
+enforcing: false
+pause_mechanism:
+  type: none
+work_item: https://gitlab.com/gitlab-org/gitlab/-/work_items/635722

@@ -1,0 +1,42 @@
+# @feature_category: artifact_registry
+
+query getArtifactRegistryMatchingVersionsCount(
+  $organizationId: OrganizationsOrganizationID!
+  $name: String!
+  $artifactId: ID!
+  $createdAfter: Time
+  $createdBefore: Time
+  $search: String
+) {
+  organization(id: $organizationId) {
+    id
+    artifactCentralRepository(name: $name) {
+      id @gl_introduced(version: "19.5.0")
+      name
+      package(id: $artifactId) {
+        ... on ArtifactCentralMavenPackageDetails {
+          id
+          matchingVersionsCount(
+            createdAfter: $createdAfter
+            createdBefore: $createdBefore
+            search: $search
+          ) @gl_introduced(version: "19.7.0") {
+            count
+            hasMore
+          }
+        }
+        ... on ArtifactCentralNpmPackageDetails {
+          id
+          matchingVersionsCount(
+            createdAfter: $createdAfter
+            createdBefore: $createdBefore
+            search: $search
+          ) @gl_introduced(version: "19.7.0") {
+            count
+            hasMore
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# @feature_category: dap_code_review
+mutation summarizeReview($resourceId: AiModelID!, $clientSubscriptionId: String) {
+  aiAction(
+    input: {
+      summarizeReview: { resourceId: $resourceId }
+      clientSubscriptionId: $clientSubscriptionId
+    }
+  ) {
+    errors
+  }
+}

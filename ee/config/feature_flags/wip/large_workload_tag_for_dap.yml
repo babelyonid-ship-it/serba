@@ -1,0 +1,10 @@
+---
+name: large_workload_tag_for_dap
+description: Routes Duo Agent Platform workloads to runners tagged gitlab--duo--large instead of gitlab--duo or gitlab--duo--suspendable, for projects whose sessions need bigger, non-suspendable runners such as Caproni.
+feature_issue_url: https://gitlab.com/gitlab-org/caproni/-/work_items/271
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279134
+rollout_issue_url: https://gitlab.com/gitlab-org/caproni/-/work_items/271
+milestone: '19.7'
+group: group::agent execution
+type: wip
+default_enabled: false

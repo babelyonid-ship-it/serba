@@ -1,0 +1,11 @@
+# @feature_category: artifact_registry
+
+mutation testArtifactRegistryUpstreamConnection(
+  $input: ArtifactCentralUpstreamTestConnectionInput!
+) {
+  testConnection: artifactCentralUpstreamTestConnection(input: $input) {
+    passed
+    httpStatus
+    errors
+  }
+}

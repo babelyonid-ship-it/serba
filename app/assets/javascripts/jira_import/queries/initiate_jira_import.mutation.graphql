@@ -1,0 +1,11 @@
+#import "./jira_import.fragment.graphql"
+
+# @feature_category: importers
+mutation initiateJiraImport($input: JiraImportStartInput!) {
+  jiraImportStart(input: $input) {
+    jiraImport {
+      ...JiraImport
+    }
+    errors
+  }
+}

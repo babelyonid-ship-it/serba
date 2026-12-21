@@ -1,0 +1,10 @@
+---
+name: log_graphql_subscription_dropped_events
+description: Log one line for each GraphQL subscription event that a rate limit drops
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/630854
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279518
+rollout_issue_url:
+milestone: '19.7'
+group: group::pipeline execution
+type: ops
+default_enabled: false

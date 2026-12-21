@@ -1,0 +1,23 @@
+# @feature_category: pipeline_composition
+#import "~/graphql_shared/fragments/ci_icon.fragment.graphql"
+#import "~/ci/pipeline_mini_graph/graphql/fragments/pipeline_mini_graph_with_upstream.fragment.graphql"
+
+query getPipelineSummary($fullPath: ID!, $iid: ID!, $includeCommitInfo: Boolean!) {
+  project(fullPath: $fullPath) {
+    id
+    pipeline(iid: $iid) {
+      id
+      commit @include(if: $includeCommitInfo) {
+        id
+        shortId
+        webPath
+      }
+      detailedStatus {
+        label
+        ...CiIcon
+      }
+      finishedAt
+      ...PipelineMiniGraphWithUpstream
+    }
+  }
+}

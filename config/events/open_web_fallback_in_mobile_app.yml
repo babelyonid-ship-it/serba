@@ -1,0 +1,27 @@
+---
+description: User is handed off to the GitLab web UI because the GitLab mobile app cannot show the content
+internal_events: true
+status: active
+action: open_web_fallback_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: Reason for the hand-off as a fixed id, for example mr_ref_unsupported, conflicts_unsupported, incident, bridge_job, file_too_large, quick_actions, or report_abuse
+  property:
+    description: 'Type of the target: merge_request, work_item, pipeline, job, file, project, or other'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+product_group: mobile
+product_categories:
+- mobile
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

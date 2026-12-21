@@ -1,0 +1,9 @@
+---
+name: geo_duo_workflows_session_file_replication
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639618
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277576
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639618
+milestone: '19.8'
+group: group::duo chat
+type: ops
+default_enabled: false

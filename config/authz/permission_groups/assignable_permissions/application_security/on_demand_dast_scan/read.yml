@@ -1,0 +1,10 @@
+---
+name: read_on_demand_dast_scan
+description: Grants the ability to read DAST on-demand scans and their site profiles,
+  scanner profiles, schedules, pre-scan verifications, and site validations
+boundaries:
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_on_demand_dast_scan

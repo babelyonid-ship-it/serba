@@ -1,0 +1,3 @@
+---
+name: update_feature_flag_user_list
+description: Grants the ability to change the name and user IDs of a feature flag user list, which changes the users its feature flags apply to

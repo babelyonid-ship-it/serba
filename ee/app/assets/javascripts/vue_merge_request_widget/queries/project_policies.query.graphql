@@ -1,0 +1,13 @@
+# @feature_category: security_policy_management
+query getEnabledProjectPolicies($projectPath: ID!) {
+  project(fullPath: $projectPath) {
+    id
+    approvalPolicies {
+      nodes {
+        id
+        enabled
+        name
+      }
+    }
+  }
+}

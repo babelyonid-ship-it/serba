@@ -1,0 +1,13 @@
+---
+table_name: p_merge_requests_final_risk_assessments
+classes:
+- MergeRequests::FinalRiskAssessment
+feature_categories:
+- dap_code_review
+description: The risk assessment of the diff that was merged, one row per merged merge request, copied from p_merge_requests_risk_assessments at merge and kept as the audit record. Partitioned by the month of the merge.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278196
+milestone: '19.7'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+table_size: small

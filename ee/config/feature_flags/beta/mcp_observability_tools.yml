@@ -1,0 +1,10 @@
+---
+name: mcp_observability_tools
+description: Lists and runs the read-only Observability tools in the GitLab MCP server.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640996
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278054
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645990
+milestone: '19.7'
+group: group::embody
+type: beta
+default_enabled: false

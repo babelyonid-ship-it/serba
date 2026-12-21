@@ -1,0 +1,10 @@
+- breadcrumb_title @integration.title
+- add_to_breadcrumbs _('Integration Settings'), project_settings_integrations_path(@project)
+- page_title @integration.title, _('Integrations')
+
+= render 'form', integration: @integration
+
+- if @web_hook_logs
+  %hr
+  = render 'delivery_logging', integration: @integration, hook: @integration.service_hook, project: @project
+  = render partial: 'shared/hook_logs/index', locals: { hook: @integration.service_hook, hook_logs: @web_hook_logs, project: @project }

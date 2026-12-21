@@ -1,0 +1,10 @@
+---
+name: git_egress_hard_limit
+description: Enforce the root namespace's monthly Git egress limit on upload-pack over HTTP and SSH, by sending it to gitway in the Gitaly call metadata, with the root namespace as the actor
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645369
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279300
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645436
+milestone: '19.8'
+group: group::gitaly
+type: gitlab_com_derisk
+default_enabled: false

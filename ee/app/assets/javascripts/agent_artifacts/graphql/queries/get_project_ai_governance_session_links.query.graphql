@@ -1,0 +1,76 @@
+# @feature_category: ai_agents
+query getProjectAiGovernanceSessionLinks($projectFullPath: ID!, $id: AiGovernanceSessionID!) {
+  project(fullPath: $projectFullPath) {
+    id
+    aiGovernanceSessions(id: $id) {
+      nodes {
+        id
+        mergeRequestLinks(first: 20) {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            id
+            linkType
+            mergeRequest {
+              id
+              title
+              reference
+              webPath
+            }
+          }
+        }
+        noteLinks(first: 20) {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            id
+            linkType
+            note {
+              id
+              url
+              author {
+                id
+                name
+              }
+            }
+          }
+        }
+        workItemLinks(first: 20) {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            id
+            linkType
+            workItem {
+              id
+              title
+              reference
+              webPath
+              workItemType {
+                id
+                name
+                iconName
+              }
+            }
+          }
+        }
+        pipelineLinks(first: 20) @gl_introduced(version: "19.8.0") {
+          pageInfo {
+            hasNextPage
+          }
+          nodes {
+            id
+            linkType
+            pipeline {
+              id
+              path
+            }
+          }
+        }
+      }
+    }
+  }
+}

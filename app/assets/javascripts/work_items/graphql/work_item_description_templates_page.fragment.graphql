@@ -1,0 +1,10 @@
+fragment WorkItemDescriptionTemplatesPage on WorkItemDescriptionTemplateConnection {
+  nodes {
+    name
+    projectId
+    category
+  }
+  pageInfo {
+    hasNextPage
+  }
+}

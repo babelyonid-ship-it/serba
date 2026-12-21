@@ -1,0 +1,14 @@
+fragment ProtectedEnvironment on Environment {
+  id
+  protectedEnvironments(first: 1) {
+    nodes {
+      name
+      requiredApprovalCount
+      approvalRules(first: 100) {
+        nodes {
+          requiredApprovals
+        }
+      }
+    }
+  }
+}

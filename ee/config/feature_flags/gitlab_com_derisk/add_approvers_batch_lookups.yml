@@ -1,0 +1,11 @@
+---
+name: add_approvers_batch_lookups
+description: Resolve configuration, member and approval rule lookups once per batch
+  in AddApproversToRulesWorker
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/641977
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282389
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648269
+milestone: '19.8'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

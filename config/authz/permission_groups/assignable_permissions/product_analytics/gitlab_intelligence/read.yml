@@ -1,0 +1,9 @@
+---
+name: read_gitlab_intelligence
+description: Grants the ability to read the GitLab Intelligence app and its configuration.
+boundaries:
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_gitlab_intelligence

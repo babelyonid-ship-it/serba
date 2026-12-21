@@ -1,0 +1,11 @@
+---
+exclude:
+  reason: transient_data
+# Rows go with their remediation, which PruneRemediationsWorker deletes by rule
+# rather than age, so closes have no fixed lifetime.
+retention_window: -1
+enforcement_strategy: none
+enforcing: false
+pause_mechanism:
+  type: none
+work_item: https://gitlab.com/gitlab-org/gitlab/-/work_items/635921

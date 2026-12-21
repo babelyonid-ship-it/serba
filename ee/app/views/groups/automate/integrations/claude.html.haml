@@ -1,0 +1,10 @@
+- integrations_text = s_('AiGovernance|Integrations')
+- page_text = s_('AiGovernance|Claude')
+- add_to_breadcrumbs integrations_text, group_automate_integrations_path(@group)
+- breadcrumb_title page_text
+- page_title page_text, integrations_text
+
+#js-ai-claude-integration{ data: { group_full_path: @group.full_path,
+  can_manage: can?(current_user, :update_ai_connector_installation, @group).to_s,
+  setup_path: group_automate_integrations_claude_setup_path(@group, from: 'claude'),
+  edit_path: group_automate_integrations_claude_edit_path(@group) } }

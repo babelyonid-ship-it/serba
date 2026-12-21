@@ -1,0 +1,18 @@
+---
+description: Tracks when the auto mode tool-approval classifier setting is turned on or off for a top-level group
+internal_events: true
+action: auto_mode_classifier_setting_changed
+identifiers:
+  - user
+  - namespace
+product_group: agent_developer
+product_categories:
+  - duo_agent_platform
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281682
+tiers:
+  - premium
+  - ultimate
+additional_properties:
+  value:
+    description: 1 when the setting is turned on, 0 when turned off

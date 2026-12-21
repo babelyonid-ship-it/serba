@@ -1,0 +1,21 @@
+- return unless dap_session_limit_configurable?
+
+= render ::Layouts::SettingsBlockComponent.new(s_('AdminSettings|GitLab Duo Agent Platform session limits'),
+  id: 'js-duo-agent-platform-limits-settings',
+  testid: 'duo-agent-platform-limits-settings',
+  expanded: expanded_by_default?) do |c|
+  - c.with_description do
+    = s_('AdminSettings|Limit how many GitLab Duo Agent Platform sessions can be active at the same time on this instance.')
+  - c.with_body do
+    = gitlab_ui_form_for @application_setting, url: network_admin_application_settings_path(anchor: 'js-duo-agent-platform-limits-settings'), html: { class: 'fieldset-form' } do |f|
+      = form_errors(@application_setting)
+
+      %fieldset
+        = _("Set to 0 to disable the limit.")
+
+      %fieldset
+        .form-group
+          = f.label :duo_agent_platform_concurrent_sessions_limit, s_('AdminSettings|Maximum concurrent sessions'), class: 'label-bold'
+          = f.number_field :duo_agent_platform_concurrent_sessions_limit, min: 0, class: 'form-control gl-form-input'
+
+      = f.submit _('Save changes'), pajamas_button: true

@@ -1,0 +1,16 @@
+- integration = local_assigns.fetch(:integration)
+- hook = local_assigns.fetch(:hook)
+- project = local_assigns.fetch(:project)
+
+.settings-section
+  .settings-sticky-header
+    .settings-sticky-header-inner
+      %h4.gl-my-0= s_('Webhooks|Delivery logging')
+  %p.gl-text-subtle= s_('Integrations|These settings apply only to this project and are not inherited from default settings.')
+  = gitlab_ui_form_for hook, as: :hook, url: delivery_logging_project_settings_integration_path(project, integration), method: :put do |f|
+    .form-group
+      = f.gitlab_ui_checkbox_component :log_successful_deliveries, s_('Webhooks|Log successful deliveries'),
+          help_text: s_('Webhooks|Record successful deliveries in Recent events.')
+      = f.gitlab_ui_checkbox_component :log_failed_deliveries, s_('Webhooks|Log failed deliveries'),
+          help_text: s_('Webhooks|Record failed deliveries in Recent events.')
+    = f.submit s_('Webhooks|Save delivery logging settings'), pajamas_button: true

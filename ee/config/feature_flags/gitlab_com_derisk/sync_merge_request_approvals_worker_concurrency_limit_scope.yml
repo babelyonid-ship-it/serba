@@ -1,0 +1,11 @@
+---
+name: sync_merge_request_approvals_worker_concurrency_limit_scope
+description: Scope the concurrency limit of Security::ScanResultPolicies::SyncMergeRequestApprovalsWorker
+  per top-level group
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633462
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282869
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648552
+milestone: '19.8'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

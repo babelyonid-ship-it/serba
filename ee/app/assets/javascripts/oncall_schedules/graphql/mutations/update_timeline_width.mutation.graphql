@@ -1,0 +1,4 @@
+# @feature_category: incident_management
+mutation updateTimelineWidth($timelineWidth: Int) {
+  updateTimelineWidth(timelineWidth: $timelineWidth) @client
+}

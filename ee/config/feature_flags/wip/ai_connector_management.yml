@@ -1,0 +1,11 @@
+---
+name: ai_connector_management
+description: Lets Owners of a top-level group manage the governed AI connector applications
+  installed in the group
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/24310
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280045
+rollout_issue_url:
+milestone: '19.8'
+group: group::ai governance
+type: wip
+default_enabled: false

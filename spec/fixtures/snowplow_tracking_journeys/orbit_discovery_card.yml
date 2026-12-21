@@ -1,0 +1,40 @@
+---
+experiment: orbit_discovery_card
+description: |
+  Events of the GitLab Orbit discovery card experiment on the project overview. An Owner of a
+  group that is offered the GitLab Orbit trial opens a project, and then the GitLab Orbit settings
+  of the group. Both halves enter the experiment at the same moment and are compared on what
+  follows, so removing an entry here stops that step from being measured.
+
+variants:
+  candidate:
+    events:
+      - category: orbit_discovery_card
+        action: assignment
+
+      - category: orbit_discovery_card
+        action: render
+        label: project_overview
+
+      - action: view_orbit_discovery_card
+        label: project_overview
+
+      - action: click_set_up_on_orbit_discovery_card
+        label: project_overview
+
+      - category: orbit_discovery_card
+        action: open_orbit_page
+        label: group_settings
+
+  control:
+    events:
+      - category: orbit_discovery_card
+        action: assignment
+
+      - category: orbit_discovery_card
+        action: render
+        label: project_overview
+
+      - category: orbit_discovery_card
+        action: open_orbit_page
+        label: group_settings

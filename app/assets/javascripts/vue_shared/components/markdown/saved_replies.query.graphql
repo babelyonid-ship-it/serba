@@ -1,0 +1,13 @@
+# @feature_category: code_review_workflow
+query getSavedReplies {
+  currentUser {
+    id
+    savedReplies {
+      nodes {
+        id
+        name
+        content
+      }
+    }
+  }
+}

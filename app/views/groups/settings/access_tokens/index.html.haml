@@ -1,0 +1,59 @@
+- breadcrumb_title s_('AccessTokens|Access tokens')
+- page_title _('Group access tokens')
+- type = _('group access token')
+
+= render ::Layouts::SettingsSectionComponent.new(page_title) do |c|
+  - show_premium_offer = show_group_access_tokens_premium_offer?(@group)
+  - unless show_premium_offer
+    - c.with_description do
+      - link = link_to('', help_page_path('user/group/settings/group_access_tokens.md'), target: '_blank', rel: 'noopener noreferrer')
+      = safe_format(s_('AccessTokens|Group access tokens are scoped to this group. Use them for applications that need access to the GitLab API, or to authenticate with Git over HTTP(S). %{link_start}Learn more.%{link_end}'), tag_pair(link, :link_start, :link_end))
+
+  - c.with_body do
+    - if show_premium_offer
+      = render_if_exists 'shared/access_tokens/premium_offer', resource: @group
+    - elsif !can?(current_user, :create_resource_access_token, @group)
+      - root_group = @group.root_ancestor
+      - if can?(current_user, :update_resource_access_token_setting, root_group)
+        - link = link_to('', edit_group_path(root_group), target: '_blank', rel: 'noopener noreferrer')
+        - settings_message = safe_format(_('You can enable group access token creation in %{link_start}group settings%{link_end}.'), tag_pair(link, :link_start, :link_end))
+      = render 'shared/access_tokens/creation_disabled_alert',
+        title: s_('AccessTokens|Group access token creation is disabled in this group'),
+        settings_message: settings_message
+    #js-new-access-token-app{ data: { access_token_type: type } }
+
+    = render ::Layouts::CrudComponent.new(_('Active group access tokens'),
+      icon: 'token',
+      count: @active_access_tokens_size,
+      count_options: { class: 'js-token-count' },
+      form_options: { class: 'gl-hidden js-toggle-content js-add-new-token-form' },
+      options: { class: 'js-toggle-container js-token-card' }) do |c|
+      - c.with_actions do
+        - if can?(current_user, :create_resource_access_token, @group)
+          = render Pajamas::ButtonComponent.new(size: :small, button_options: { class: 'js-toggle-button js-toggle-content', data: { testid: 'add-new-token-button' } }) do
+            = _('Add new token')
+
+      - c.with_form do
+        - if can?(current_user, :create_resource_access_token, @group)
+          = render 'shared/access_tokens/form',
+            ajax: true,
+            type: type,
+            path: group_settings_access_tokens_path(@group),
+            resource: @group,
+            token: @resource_access_token,
+            scopes: @scopes,
+            access_levels: @group.roles_user_can_assign(current_user),
+            default_access_level: Gitlab::Access::GUEST,
+            prefix: :resource_access_token,
+            description_prefix: :group_access_token,
+            help_path: help_page_path('security/tokens/access_token_scopes.md')
+
+      - c.with_body do
+        #js-access-token-table-app{ data: { access_token_type: type, backend_pagination: 'true', initial_active_access_tokens: @active_access_tokens.to_json, no_active_tokens_message: _('This group has no active access tokens.'), show_role: true } }
+
+    .gl-mt-5
+      = render ::Layouts::CrudComponent.new(_('Inactive group access tokens'),
+        icon: 'token',
+        count: @inactive_access_tokens_size) do |c|
+        - c.with_body do
+          #js-inactive-access-token-table-app{ data: { no_inactive_tokens_message: _('This group has no inactive access tokens.'), pagination_url: inactive_group_settings_access_tokens_url(@group, format: :json) } }

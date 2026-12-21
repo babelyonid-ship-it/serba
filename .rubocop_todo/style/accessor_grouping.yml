@@ -1,0 +1,12 @@
+---
+# Cop supports --autocorrect.
+Style/AccessorGrouping:
+  Exclude:
+    - 'lib/gitlab/git/commit.rb'
+    - 'lib/gitlab/graphql/connection_redaction.rb'
+    - 'lib/gitlab/sidekiq_middleware/duplicate_jobs/duplicate_job.rb'
+    - 'lib/gitlab/usage/metrics/instrumentations/base_metric.rb'
+    - 'lib/gitlab/usage/service_ping/instrumented_payload.rb'
+    - 'lib/json_web_token/token.rb'
+    - 'lib/object_storage/direct_upload.rb'
+    - 'qa/qa/ee/resource/geo/node.rb'

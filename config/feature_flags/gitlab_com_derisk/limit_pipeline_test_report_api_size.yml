@@ -1,0 +1,11 @@
+---
+name: limit_pipeline_test_report_api_size
+description: Refuse to build a pipeline test report through the API when its test
+  reports are over the size limit or the test case limit
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/627311
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280440
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643169
+milestone: '19.8'
+group: group::pipeline execution
+type: gitlab_com_derisk
+default_enabled: false

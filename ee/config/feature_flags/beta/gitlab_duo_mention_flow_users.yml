@@ -1,0 +1,11 @@
+---
+name: gitlab_duo_mention_flow_users
+description: Let only these users start GitLab Duo by mentioning @GitLabDuo on issues
+  and tasks
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/25258
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282815
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649796
+milestone: '19.8'
+group: group::duo chat
+type: beta
+default_enabled: false

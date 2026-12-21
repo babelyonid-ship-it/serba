@@ -1,0 +1,20 @@
+#import "./pipeline_mini_graph.fragment.graphql"
+
+# PipelineMiniGraph and the upstream pipeline. Queries spread this fragment.
+
+fragment PipelineMiniGraphWithUpstream on Pipeline {
+  ...PipelineMiniGraph
+  upstream {
+    id
+    project {
+      id
+      name
+    }
+    detailedStatus {
+      id
+      detailsPath
+      icon
+      label
+    }
+  }
+}

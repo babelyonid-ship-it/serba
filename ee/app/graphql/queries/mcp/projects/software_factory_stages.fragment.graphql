@@ -1,0 +1,8 @@
+# @feature_category: mcp_server
+fragment SoftwareFactoryStages on Project {
+  id
+  softwareFactoryStages {
+    key
+    status
+  }
+}

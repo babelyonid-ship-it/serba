@@ -1,0 +1,52 @@
+# @feature_category: consumables_cost_management
+query getRequestsUsage($fullPath: ID!, $topRequestersLimit: Int!, $topEndpointsLimit: Int!) {
+  requestsUsage(fullPath: $fullPath) @client {
+    updatedAt
+    planName
+    requestsPerDay {
+      date
+      requestCount
+      wouldBlockCount
+    }
+    topRequesters(first: $topRequestersLimit) {
+      nodes {
+        id
+        name
+        webPath
+        requesterType
+        userType
+        requestCount
+        wouldBlockCount
+      }
+      groups {
+        group
+        requestCount
+        wouldBlockCount
+      }
+    }
+    topEndpoints(first: $topEndpointsLimit) {
+      nodes {
+        id
+        path
+        trafficClass
+        requestCount
+        wouldBlockCount
+      }
+      groups {
+        group
+        requestCount
+        wouldBlockCount
+      }
+    }
+    busiestMinutes {
+      startedAt
+      used
+      limit
+    }
+    busiestHours {
+      startedAt
+      used
+      limit
+    }
+  }
+}

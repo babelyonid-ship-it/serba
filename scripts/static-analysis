@@ -1,0 +1,440 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# We don't have auto-loading here
+require_relative '../lib/gitlab'
+$LOAD_PATH.unshift(File.expand_path('../gems/gitlab-platform-core/lib', __dir__))
+require 'gitlab/popen'
+require 'fileutils'
+require_relative '../lib/gitlab/popen/runner'
+require_relative '../lib/tasks/gitlab/openapi/pinned_environment'
+require_relative 'static_analysis_rake_batch'
+require_relative '../tooling/ci/changed_files'
+
+class StaticAnalysis
+  # `ALLOWED_WARNINGS` moved to scripts/allowed_warnings.txt
+
+  RAKE_BATCH_RESULTS_PATH = File.expand_path('../tmp/static-analysis-rake-batch.jsonl', __dir__)
+  # Seconds to load the Rakefile and boot :environment once
+  RAKE_BOOT_SECONDS = 25
+
+  FNMATCH_FLAGS = File::FNM_PATHNAME | File::FNM_EXTGLOB | File::FNM_DOTMATCH
+
+  # A change to any of these files runs every task.
+  SELECTION_INPUTS = %w[
+    scripts/static-analysis
+    scripts/static_analysis_rake_batch.rb
+    tooling/ci/changed_files.rb
+    .gitlab/ci/static-analysis.gitlab-ci.yml
+  ].freeze
+
+  # Root files that would turn on a license_finder package manager the project doesn't use yet.
+  LICENSE_FINDER_PACKAGE_MANAGER_FILES = %w[
+    {requirements.txt,go.{mod,sum,work},Cargo.{toml,lock},composer.{json,lock},package-lock.json,pnpm-lock.yaml}
+    {bower.json,build.gradle{,.kts},build.sbt,pom.xml,mix.exs,rebar.config,{e,E}rlang.mk,glide.lock,Gopkg.lock}
+    {Podfile{,.lock},Cartfile{,.resolved},pubspec.{yaml,lock},conanfile.{py,txt},environment.{yml,yaml}}
+    {trash.lock,vendor.conf,packages.config,Package.resolved,*.csproj,*.sln,Godeps/**/*,.nuget/**/*}
+    {vendor/{vendor.json,manifest,*.nupkg},vendor/**/*.go}
+  ].freeze
+
+  # license_finder scans the root of the project path only. Any file in a path gem, such as its `version.rb`,
+  # can change what its gemspec reports.
+  LICENSE_CHECK_INPUTS = (%w[
+    {Gemfile,Gemfile.lock,Gemfile.next,Gemfile.next.lock}
+    {gems,vendor/gems}/**/*
+    {package.json,yarn.lock,.yarnrc.yml}
+    Pipfile{,.lock}
+    config/dependency_decisions.yml
+    config/license_finder.yml
+    scripts/license-check.sh
+    scripts/frontend/yarn_licenses_plugin.sh
+  ] + LICENSE_FINDER_PACKAGE_MANAGER_FILES).freeze
+
+  # Each PO file and the POT file is linted on its own, so a change to them lints only the changed files.
+  # A change to the linter or the gems it loads lints every file.
+  GETTEXT_LINT_INPUTS = %w[
+    lib/tasks/gettext.rake
+    lib/gitlab/i18n.rb
+    lib/gitlab/i18n/**/*
+    config/initializers_before_autoloader/001_fast_gettext.rb
+    gems/gitlab-utils/**/*
+    {Gemfile,Gemfile.lock}
+  ].freeze
+  GETTEXT_POT_FILE = 'locale/gitlab.pot'
+  GETTEXT_LINT_FILES = [GETTEXT_POT_FILE, 'locale/*/gitlab.po'].freeze
+
+  # `inputs` lists the file patterns that can change the result of the task. Without it, the task always runs.
+  module Selectable
+    # @note `nil` changed files run the task. A `nil` result skips it.
+    def for_changed_files(changed_files)
+      self if changed_files.nil? || inputs.nil? || StaticAnalysis.any_match?(changed_files, inputs)
+    end
+  end
+
+  Task = Struct.new(:command, :duration, :inputs) do
+    include Selectable
+
+    def cmd
+      command.join(' ')
+    end
+
+    def enabled?
+      true
+    end
+  end
+
+  class EEOnlyTask < Task
+    def enabled?
+      super && Gitlab.ee?
+    end
+  end
+
+  # A rake task that may share one boot with the others. Its result must not depend on ENV set before
+  # the boot, and it must reach :environment as a prerequisite, not boot in its body. `duration` leaves out the boot.
+  RakeTask = Struct.new(:name, :duration, :inputs) do
+    include Selectable
+
+    def command
+      %W[bin/rake #{name}]
+    end
+
+    def cmd
+      command.join(' ')
+    end
+
+    def enabled?
+      true
+    end
+
+    def standalone
+      Task.new(command, duration + RAKE_BOOT_SECONDS)
+    end
+  end
+
+  class EEOnlyRakeTask < RakeTask
+    def enabled?
+      super && Gitlab.ee?
+    end
+  end
+
+  class GettextLintTask < RakeTask
+    def for_changed_files(changed_files)
+      full_run = super
+      return full_run if full_run
+
+      po_files = changed_files.select { |file| StaticAnalysis.any_match?([file], GETTEXT_LINT_FILES) }
+      # The full lint fails without the POT file. A deleted PO file has nothing left to lint.
+      return self if po_files.include?(GETTEXT_POT_FILE) && !exist?(GETTEXT_POT_FILE)
+
+      po_files.select! { |file| exist?(file) }
+      return if po_files.empty?
+
+      # Each file takes about 2 seconds once Rails has booted.
+      RakeTask.new("gettext:lint[#{po_files.join(',')}]", 2 * po_files.size)
+    end
+
+    private
+
+    def exist?(file)
+      File.exist?(File.expand_path("../#{file}", __dir__))
+    end
+  end
+
+  # `exitstatus` is nil for a task that did not run or was killed.
+  RakeBatchStatus = Struct.new(:exitstatus) do
+    def success?
+      exitstatus == 0
+    end
+  end
+
+  RakeBatch = Struct.new(:rake_tasks) do
+    def command
+      ['scripts/static_analysis_rake_batch.rb', '--results', RAKE_BATCH_RESULTS_PATH, *rake_tasks.map(&:name)]
+    end
+
+    def cmd
+      command.join(' ')
+    end
+
+    def duration
+      rake_tasks.sum(&:duration) + RAKE_BOOT_SECONDS
+    end
+
+    def results
+      recorded = StaticAnalysisRakeBatch.read_results(RAKE_BATCH_RESULTS_PATH)
+
+      rake_tasks.map do |rake_task|
+        result = recorded.find { |recorded_result| recorded_result['task'] == rake_task.name }
+        next missing_result(rake_task) unless result
+
+        Gitlab::Popen::Result.new(
+          rake_task.command, result['stdout'], result['stderr'],
+          RakeBatchStatus.new(result['exitstatus']), result['duration']
+        )
+      end
+    end
+
+    private
+
+    # @note The batch stopped before this task, for example because the boot failed or the batch was killed.
+    def missing_result(rake_task)
+      Gitlab::Popen::Result.new(
+        rake_task.command, '', "#{rake_task.cmd} did not run. See the output of `#{cmd}`.\n",
+        RakeBatchStatus.new(nil), 0
+      )
+    end
+  end
+
+  NodeAssignment = Struct.new(:index, :tasks) do
+    def total_duration
+      return 0 if tasks.empty?
+
+      tasks.sum(&:duration)
+    end
+  end
+
+  # @note Formatting does not depend on other files, so a merged results pipeline checks only the changed files.
+  #   Only there does `HEAD~..HEAD` hold the whole merge request diff.
+  #   The CI rules set RUN_ALL_PRETTIER when the Prettier configuration changes.
+  def self.prettier_task
+    if ENV['CI_MERGE_REQUEST_EVENT_TYPE'] == 'merged_result' && ENV['RUN_ALL_PRETTIER'] != 'true' &&
+        ENV['RUN_ALL_STATIC_ANALYSIS'] != 'true'
+      Task.new(%w[tooling/ci/changed_files.rb prettier], 10)
+    else
+      Task.new(%w[yarn run lint:prettier], 380)
+    end
+  end
+
+  def self.any_match?(files, patterns)
+    files.any? { |file| patterns.any? { |pattern| File.fnmatch?(pattern, file, FNMATCH_FLAGS) } }
+  end
+
+  def self.boot_once?
+    ENV['GLCI_STATIC_ANALYSIS_BOOT_ONCE'] != 'false'
+  end
+
+  def self.group_rake_tasks(tasks, boot_once: boot_once?)
+    rake_tasks, other_tasks = tasks.partition { |task| task.is_a?(RakeTask) }
+
+    return other_tasks + rake_tasks.map(&:standalone) unless boot_once
+    return other_tasks if rake_tasks.empty?
+
+    other_tasks + [RakeBatch.new(rake_tasks)]
+  end
+
+  # @note The task re-runs rake unless these variables are already set, which loads the Rakefile twice.
+  def self.openapi_check_docs_task
+    pinned_env = Tasks::Gitlab::Openapi::PinnedEnvironment.pinned_env.map { |key, value| "#{key}=#{value}" }
+
+    EEOnlyTask.new(['env', *pinned_env, 'bin/rake', 'gitlab:openapi:v3:check_docs'], 30)
+  end
+
+  def self.project_path
+    project_root = File.expand_path('..', __dir__)
+
+    if Gitlab.jh?
+      "#{project_root}/jh"
+    else
+      project_root
+    end
+  end
+
+  # `gettext:updated_check`, `gitlab:js:routes:updated_check`, and `gitlab:sidekiq:sidekiq_queues_yml:check`
+  # will fail on FOSS installations (e.g. gitlab-org/gitlab-foss) since they
+  # test against files that are generated by an EE installation, which can
+  # contain values that a FOSS installation won't find. To work
+  # around this we will only enable these tasks on EE installations.
+  #
+  # `lint:static_verification` boots on its own: it records overrides only when
+  # STATIC_VERIFICATION is set before the boot. `gitlab:openapi:v3:check_docs` also boots on its own,
+  # with the settings that shape the API docs pinned before the boot.
+  ENABLED_TASKS = [
+    prettier_task,
+    EEOnlyTask.new(%w[bundle exec keela --type all,partials], 50),
+    GettextLintTask.new('gettext:lint', 135, GETTEXT_LINT_INPUTS),
+    Task.new(%W[scripts/license-check.sh #{project_path}], 135, LICENSE_CHECK_INPUTS),
+    EEOnlyRakeTask.new('gettext:updated_check', 30),
+    EEOnlyRakeTask.new('gitlab:js:routes:updated_check', 10),
+    Task.new(%w[bin/rake lint:static_verification], 55),
+    RakeTask.new('gitlab:sidekiq:all_queues_yml:check', 5),
+    EEOnlyRakeTask.new('gitlab:sidekiq:sidekiq_queues_yml:check', 5),
+    RakeTask.new('config_lint', 1),
+    Task.new(%w[yarn run internal:stylelint], 5),
+    Task.new(%w[scripts/lint-conflicts.sh], 5),
+    Task.new(%w[scripts/lint-vendored-gems.sh], 5),
+    Task.new(%w[scripts/lint/gitaly_version.rb], 1),
+    Task.new(%w[scripts/gemfile_lock_changed.sh], 15),
+    Task.new(%w[yarn run deps:check:all --no-cache], 50),
+    EEOnlyTask.new(%w[node scripts/frontend/check_vue_shared_allowlist.mjs], 1),
+    Task.new(%w[yarn constraints], 1),
+    EEOnlyTask.new(%w[yarn run lint:unused-spec-code], 75),
+    openapi_check_docs_task,
+    EEOnlyRakeTask.new('gitlab:openapi:v3:validate_tag_docs', 15)
+  ].select(&:enabled?).freeze
+
+  def run_tasks!(options = {})
+    total_nodes = (ENV['CI_NODE_TOTAL'] || 1).to_i
+    current_node_number = (ENV['CI_NODE_INDEX'] || 1).to_i
+    node_assignment = tasks_to_run(total_nodes)[current_node_number - 1]
+
+    if options[:dry_run]
+      puts "Dry-run mode!"
+      return
+    end
+
+    static_analysis = Gitlab::Popen::Runner.new
+    start_time = Time.now
+    static_analysis.run(node_assignment.tasks.map(&:command)) do |command, &run|
+      task = node_assignment.tasks.find { |task| task.command == command }
+      puts
+      puts "$ #{task.cmd}"
+
+      FileUtils.rm_f(RAKE_BATCH_RESULTS_PATH) if task.is_a?(RakeBatch)
+      result = run.call
+
+      puts "==> Finished in #{result.duration.round(2)}s (expected #{task.duration}s)"
+      puts
+
+      report_rake_batch_results(static_analysis, task) if task.is_a?(RakeBatch)
+    end
+
+    puts
+    puts '==================================================='
+    puts "Node finished running all tasks in #{(Time.now - start_time).round(2)}s (expected #{node_assignment.total_duration}s)"
+    puts
+    puts
+
+    if static_analysis.all_success_and_clean?
+      puts 'All static analyses passed successfully.'
+    elsif static_analysis.all_success?
+      puts 'All static analyses passed successfully with warnings.'
+      puts
+
+      emit_warnings(static_analysis)
+
+      # We used to exit 2 on warnings but `fail_on_warnings` takes care of it now.
+    else
+      puts 'Some static analyses failed:'
+
+      emit_warnings(static_analysis)
+      emit_errors(static_analysis)
+
+      exit 1
+    end
+  end
+
+  def report_rake_batch_results(static_analysis, batch)
+    batch.rake_tasks.zip(batch.results).each do |rake_task, result|
+      static_analysis.record(result)
+
+      puts "$ #{rake_task.cmd}"
+      puts "==> Finished in #{result.duration.round(2)}s (expected #{rake_task.duration}s)"
+      puts
+    end
+  end
+
+  def emit_warnings(static_analysis)
+    static_analysis.warned_results.each do |result|
+      warn
+      warn "**** #{result.cmd.join(' ')} had the following warning(s):"
+      warn
+      warn result.stderr
+      warn
+    end
+  end
+
+  def emit_errors(static_analysis)
+    static_analysis.failed_results.each do |result|
+      puts
+      puts "**** #{result.cmd.join(' ')} failed with the following error(s):"
+      puts
+      puts result.stdout
+      puts result.stderr
+      puts
+    end
+  end
+
+  def tasks_to_run(node_total)
+    tasks = self.class.group_rake_tasks(selected_tasks)
+    total_time = tasks.sum(&:duration).to_f
+    ideal_time_per_node = total_time / node_total
+    tasks_by_duration_desc = tasks.sort_by { |a| -a.duration }
+    nodes = Array.new(node_total) { |i| NodeAssignment.new(i + 1, []) }
+
+    puts "Total expected time: #{total_time}; ideal time per job: #{ideal_time_per_node}.\n\n"
+    puts "Tasks to distribute:"
+    tasks_by_duration_desc.each { |task| puts "* #{task.cmd} (#{task.duration}s)" }
+
+    # Distribute tasks optimally first
+    puts "\nAssigning tasks optimally."
+    distribute_tasks(tasks_by_duration_desc, nodes, ideal_time_per_node: ideal_time_per_node)
+
+    # Give each remaining task to whichever node is least loaded at that point
+    leftover_tasks = tasks_by_duration_desc - nodes.flat_map(&:tasks)
+
+    if leftover_tasks.any?
+      puts "\n\nAssigning remaining tasks: #{leftover_tasks.flat_map(&:cmd)}"
+      leftover_tasks.each { |task| assign_task_to_node(leftover_tasks, nodes.min_by(&:total_duration), task) }
+    end
+
+    nodes.each do |node|
+      puts "\nExpected duration for node #{node.index}: #{node.total_duration} seconds"
+      node.tasks.each { |task| puts "* #{task.cmd} (#{task.duration}s)" }
+    end
+
+    nodes
+  end
+
+  def selected_tasks
+    files = changed_files
+    selections = ENABLED_TASKS.map { |task| [task, task.for_changed_files(files)] }
+    skipped = selections.filter_map { |task, selected| task unless selected }
+
+    if skipped.any?
+      puts 'Skipping tasks whose inputs the merge request does not change:'
+      skipped.each { |task| puts "* #{task.cmd}" }
+      puts
+    end
+
+    selections.filter_map(&:last)
+  end
+
+  # @note Only a merged results pipeline has the whole merge request diff in `HEAD~..HEAD`. `nil` runs every task.
+  def changed_files
+    return if ENV['CI_MERGE_REQUEST_EVENT_TYPE'] != 'merged_result'
+    return if ENV['RUN_ALL_STATIC_ANALYSIS'] == 'true' || Gitlab.jh?
+
+    files = CI::ChangedFiles.new.get_all_changed_files_in_merged_results_pipeline
+
+    if files.nil?
+      puts 'Could not list the files the merge request changes, so every task runs.'
+      return
+    end
+
+    files unless self.class.any_match?(files, SELECTION_INPUTS)
+  end
+
+  def distribute_tasks(tasks, nodes, ideal_time_per_node:)
+    tasks.each do |task|
+      nodes.each do |node|
+        if (task.duration + node.total_duration) <= ideal_time_per_node
+          assign_task_to_node(tasks, node, task)
+          break
+        end
+      end
+    end
+  end
+
+  def assign_task_to_node(remaining_tasks, node, task)
+    node.tasks << task
+    puts "Assigning #{task.command} (#{task.duration}s) to node ##{node.index}. Node total duration: #{node.total_duration}s."
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  options = {}
+
+  options[:dry_run] = true if ARGV.include?('--dry-run')
+
+  StaticAnalysis.new.run_tasks!(options)
+end

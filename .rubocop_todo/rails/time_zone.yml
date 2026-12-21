@@ -1,0 +1,10 @@
+---
+# Cop supports --autocorrect.
+Rails/TimeZone:
+  Exclude:
+    - 'ee/lib/gitlab/geo/oauth/login_state.rb'
+    - 'lib/gitlab/auth/current_user_mode.rb'
+    - 'lib/gitlab/auth/ldap/access.rb'
+    - 'lib/gitlab/database.rb'
+    - 'lib/gitlab/import_export.rb'
+    - 'spec/lib/gitlab/database_spec.rb'

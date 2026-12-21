@@ -1,0 +1,19 @@
+#import "~/graphql_shared/fragments/user.fragment.graphql"
+# @feature_category: team_planning
+
+subscription issuableAssigneesUpdated($issuableId: IssuableID!) {
+  issuableAssigneesUpdated(issuableId: $issuableId) {
+    ... on Issue {
+      id
+      assignees {
+        nodes {
+          ...User
+          compositeIdentityEnforced
+          status {
+            availability
+          }
+        }
+      }
+    }
+  }
+}

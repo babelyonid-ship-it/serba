@@ -1,0 +1,11 @@
+---
+name: duo_chat_reconnect_budget_per_turn
+description: Limits Duo Chat's automatic WebSocket reconnects to 3 per turn, instead of
+  resetting the count whenever a message arrives
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643877
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284375
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649797
+milestone: '19.8'
+group: group::duo chat
+type: gitlab_com_derisk
+default_enabled: false

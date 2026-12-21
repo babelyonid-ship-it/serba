@@ -1,0 +1,11 @@
+# @feature_category: quality_management
+mutation moveTestCase($moveTestCaseInput: IssueMoveInput!) {
+  issueMove(input: $moveTestCaseInput) {
+    errors
+    clientMutationId
+    issue {
+      id
+      webPath
+    }
+  }
+}

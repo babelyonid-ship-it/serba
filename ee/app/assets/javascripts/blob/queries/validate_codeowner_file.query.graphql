@@ -1,0 +1,15 @@
+# @feature_category: source_code_management
+query validateCodeownerFile($projectPath: ID!, $filePath: String!, $ref: String!) {
+  project(fullPath: $projectPath) {
+    id
+    repository {
+      validateCodeownerFile(ref: $ref, path: $filePath) {
+        total
+        validationErrors {
+          code
+          lines
+        }
+      }
+    }
+  }
+}

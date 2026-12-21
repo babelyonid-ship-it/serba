@@ -1,0 +1,4 @@
+# @feature_category: source_code_management
+mutation updateItem($id: ID!, $propsToUpdate: Item!) {
+  updateToolbarItem(id: $id, propsToUpdate: $propsToUpdate) @client
+}

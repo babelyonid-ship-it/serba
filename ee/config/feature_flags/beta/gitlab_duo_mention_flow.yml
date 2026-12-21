@@ -1,0 +1,10 @@
+---
+name: gitlab_duo_mention_flow
+description: Answer @GitLabDuo mentions on issues with the gitlab_duo/v1 foundational flow on Workhorse
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/25258
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282815
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649796
+milestone: '19.8'
+group: group::duo chat
+type: beta
+default_enabled: false

@@ -1,0 +1,93 @@
+# @feature_category: mcp_server
+#import "./merge_request_fields.fragment.graphql"
+
+query listCurrentUserMergeRequests(
+  $authored: Boolean!
+  $assigned: Boolean!
+  $reviewRequested: Boolean!
+  $authorUsername: String
+  $assigneeUsername: String
+  $reviewerUsername: String
+  $reviewerWildcardId: ReviewerWildcardId
+  $state: MergeRequestState
+  $milestoneTitle: String
+  $labelName: [String]
+  $search: String
+  $first: Int
+  $after: String
+) {
+  currentUser {
+    id
+    authoredMergeRequests(
+      assigneeUsername: $assigneeUsername
+      reviewerUsername: $reviewerUsername
+      reviewerWildcardId: $reviewerWildcardId
+      state: $state
+      milestoneTitle: $milestoneTitle
+      labelName: $labelName
+      search: $search
+      first: $first
+      after: $after
+    ) @include(if: $authored) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        ...MergeRequestFields
+        project {
+          id
+          fullPath
+        }
+      }
+    }
+    assignedMergeRequests(
+      authorUsername: $authorUsername
+      reviewerUsername: $reviewerUsername
+      reviewerWildcardId: $reviewerWildcardId
+      state: $state
+      milestoneTitle: $milestoneTitle
+      labelName: $labelName
+      search: $search
+      first: $first
+      after: $after
+    ) @include(if: $assigned) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        ...MergeRequestFields
+        project {
+          id
+          fullPath
+        }
+      }
+    }
+    reviewRequestedMergeRequests(
+      authorUsername: $authorUsername
+      assigneeUsername: $assigneeUsername
+      state: $state
+      milestoneTitle: $milestoneTitle
+      labelName: $labelName
+      search: $search
+      first: $first
+      after: $after
+    ) @include(if: $reviewRequested) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        id
+        ...MergeRequestFields
+        project {
+          id
+          fullPath
+        }
+      }
+    }
+  }
+}

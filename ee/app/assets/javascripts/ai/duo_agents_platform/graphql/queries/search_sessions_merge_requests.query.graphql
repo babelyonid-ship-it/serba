@@ -1,0 +1,18 @@
+# @feature_category: duo_agent_platform
+query searchSessionsMergeRequests(
+  $projectPath: ID!
+  $search: String
+  $in: [IssuableSearchableField!]
+  $iids: [String!]
+) {
+  project(fullPath: $projectPath) {
+    id
+    mergeRequests(search: $search, in: $in, iids: $iids, sort: UPDATED_DESC, first: 20) {
+      nodes {
+        id
+        iid
+        title
+      }
+    }
+  }
+}

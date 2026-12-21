@@ -1,0 +1,13 @@
+---
+name: search_autocomplete_exact_namespaces
+description: Lists the groups and projects under a user's groups exactly in global
+  autocomplete, instead of sending one prefix clause per group, when the user can
+  access 3,000 or more groups that aren't below each other and there are 5,000 or
+  fewer groups and 5,000 or fewer projects.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/627960
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277853
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644888
+milestone: '19.8'
+group: group::global search
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,21 @@
+---
+description: User tried to start an Artifact Registry trial, and it failed
+internal_events: true
+status: active
+action: artifact_registry_trial_start_failed
+identifiers:
+- namespace
+- user
+additional_properties:
+  label:
+    description: Failure reason (no_billing_anchor, multiple_billing_anchors, ineligible, trial_ended, or unavailable)
+  property:
+    description: CustomersDot reason when ineligible, a known code (for example, plan_not_eligible or subscription_not_allowed), not_found, ineligible, or other
+product_group: container_registry
+product_categories:
+- artifact_registry
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272745
+tiers:
+- premium
+- ultimate

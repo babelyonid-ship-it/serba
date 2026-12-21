@@ -1,0 +1,32 @@
+diff --git a/node_modules/@vue/apollo-option/dist/vue-apollo-option.esm.mjs b/node_modules/@vue/apollo-option/dist/vue-apollo-option.esm.mjs
+index 925dd9a..3540813 100644
+--- a/node_modules/@vue/apollo-option/dist/vue-apollo-option.esm.mjs
++++ b/node_modules/@vue/apollo-option/dist/vue-apollo-option.esm.mjs
+@@ -754,7 +754,10 @@ var SmartQuery = /*#__PURE__*/function (_SmartApollo) {
+       // Subscribe to more subs
+       for (var _i4 = 0, _this$_linkedSubscrip4 = this._linkedSubscriptions; _i4 < _this$_linkedSubscrip4.length; _i4++) {
+         var _sub = _this$_linkedSubscrip4[_i4];
+-        _sub.start();
++        // GitLab patch: restart only linked subscriptions that are not skipped.
++        // Upstream starts them all after a query restart, ignoring their `skip`.
++        // Remove when @vue/apollo-option is vendored or replaced. See https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281445
++        if (!_sub.skip && !_sub.allSkip) _sub.start();
+       }
+     }
+   }, {
+diff --git a/node_modules/@vue/apollo-option/dist/vue-apollo-option.umd.js b/node_modules/@vue/apollo-option/dist/vue-apollo-option.umd.js
+index 66d0e5b..64115fd 100644
+--- a/node_modules/@vue/apollo-option/dist/vue-apollo-option.umd.js
++++ b/node_modules/@vue/apollo-option/dist/vue-apollo-option.umd.js
+@@ -760,7 +760,10 @@
+         // Subscribe to more subs
+         for (var _i4 = 0, _this$_linkedSubscrip4 = this._linkedSubscriptions; _i4 < _this$_linkedSubscrip4.length; _i4++) {
+           var _sub = _this$_linkedSubscrip4[_i4];
+-          _sub.start();
++          // GitLab patch: restart only linked subscriptions that are not skipped.
++          // Upstream starts them all after a query restart, ignoring their `skip`.
++          // Remove when @vue/apollo-option is vendored or replaced. See https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281445
++          if (!_sub.skip && !_sub.allSkip) _sub.start();
+         }
+       }
+     }, {

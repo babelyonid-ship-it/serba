@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+module SecretsManagement
+  module GroupSecrets
+    class ListService < GroupBaseService
+      def execute(include_rotation_info: true, limit: nil, after: nil)
+        return secrets_manager_inactive_response unless secrets_manager_usable?
+
+        rotation_info_mapping = {}
+        secrets = user_client.list_secrets(
+          group.secrets_manager.ci_secrets_mount_path,
+          group.secrets_manager.ci_data_path,
+          limit: limit && (limit + 1),
+          after: after
+        ) do |data|
+          metadata = data["metadata"] || {}
+          custom_metadata = metadata["custom_metadata"] || {}
+
+          secret = GroupSecret.new(
+            name: data["key"],
+            group: group,
+            description: custom_metadata["description"],
+            environment: custom_metadata["environment"],
+            protected: custom_metadata["protected"].to_s == 'true',
+            metadata_version: metadata["current_metadata_version"],
+            create_started_at: metadata["created_time"],
+            create_completed_at: custom_metadata["create_completed_at"],
+            update_started_at: custom_metadata["update_started_at"],
+            update_completed_at: custom_metadata["update_completed_at"],
+            migrated_from_variable_id: custom_metadata["migrated_from_variable_id"]
+          )
+
+          next secret unless include_rotation_info
+
+          rotation_info_id = custom_metadata["secret_rotation_info_id"]&.to_i
+          rotation_info_mapping[secret.name] = rotation_info_id if rotation_info_id
+
+          secret
+        end
+
+        has_next_page = !limit.nil? && secrets.size > limit
+        secrets = secrets.first(limit) if has_next_page
+
+        load_rotation_info(secrets, rotation_info_mapping) if rotation_info_mapping.any?
+
+        ServiceResponse.success(payload: { secrets: secrets, has_next_page: has_next_page })
+      end
+
+      private
+
+      def load_rotation_info(secrets, rotation_info_mapping)
+        rotation_infos = GroupSecretRotationInfo
+          .where(id: rotation_info_mapping.values) # rubocop:disable CodeReuse/ActiveRecord -- simple query
+          .index_by(&:id)
+
+        secrets.each do |secret|
+          rotation_info_id = rotation_info_mapping[secret.name]
+          secret.rotation_info = rotation_infos[rotation_info_id] if rotation_info_id
+        end
+      end
+    end
+  end
+end

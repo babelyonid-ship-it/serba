@@ -1,0 +1,33 @@
+- title: "Support for PostgreSQL 17"
+  removal_milestone: "20.0"
+  announcement_milestone: "19.8"
+  breaking_change: true
+  reporter: nbelokolodov
+  impact: medium
+  scope: instance
+  resolution_role: Admin
+  manual_task: true
+  stage: data-access
+  impact_offering: self-managed
+  gitlab_com: false
+  issue_url: https://gitlab.com/gitlab-org/omnibus-gitlab/-/work_items/10017
+  body: |
+    GitLab follows an
+    [annual upgrade cadence for PostgreSQL](https://handbook.gitlab.com/handbook/engineering/data-engineering/database-excellence/database-frameworks/postgresql-upgrade-cadence/).
+
+    Support for PostgreSQL 17 is scheduled for removal in GitLab 20.0.
+    In GitLab 20.0, PostgreSQL 18 becomes the minimum required PostgreSQL version for both packaged and external databases.
+
+    PostgreSQL 18 support depends on how you run the database:
+
+    - External databases: GitLab 19.0 and later.
+    - Linux package: As of GitLab 19.6, PostgreSQL 18 is the default for new installations,
+      and existing installations can upgrade to it.
+
+    You can upgrade at any time before GitLab 20.0.
+
+    If you are running a single PostgreSQL instance you installed by using the Linux package,
+    GitLab might attempt an automatic PostgreSQL upgrade when you upgrade to GitLab 19.11.
+    Make sure you have enough disk space to accommodate the upgrade.
+
+    For more information, see [Upgrade packaged PostgreSQL server](https://docs.gitlab.com/omnibus/settings/database/#upgrade-packaged-postgresql-server).

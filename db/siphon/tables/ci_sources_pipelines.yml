@@ -1,0 +1,23 @@
+---
+table: ci_sources_pipelines
+database: ci
+replication_targets:
+- name: clickhouse_main
+  target: siphon_ci_sources_pipelines
+  consistency_checks:
+    - identifier: ci_sources_pipelines
+      columns:
+        - id
+        - pipeline_id
+        - project_id
+        - source_pipeline_id
+        - source_project_id
+  dedup_by:
+  - id
+  reconcile:
+    column: traversal_path
+    expression_key_columns:
+    - project_id
+- name: gcs_parquet_consumer
+  dedup_by:
+  - id

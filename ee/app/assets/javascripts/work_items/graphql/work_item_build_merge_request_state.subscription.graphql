@@ -1,0 +1,10 @@
+# @feature_category: team_planning
+
+subscription workItemBuildMergeRequestStateUpdated($issuableId: IssuableID!) {
+  mergeRequestMergeStatusUpdated(issuableId: $issuableId) {
+    ... on MergeRequest {
+      id
+      state
+    }
+  }
+}

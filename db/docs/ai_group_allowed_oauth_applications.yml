@@ -1,0 +1,14 @@
+---
+table_name: ai_group_allowed_oauth_applications
+classes:
+- Ai::GroupAllowedOauthApplication
+feature_categories:
+- ai_governance
+description: OAuth applications a top-level group allows to act on its resources once it restricts OAuth
+  applications. A row matches an application by its id, or a CIMD client by its metadata URL.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273659
+milestone: '19.8'
+gitlab_schema: gitlab_main_org
+sharding_key:
+  group_id: namespaces
+table_size: small

@@ -1,0 +1,19 @@
+# @feature_category: workspaces
+query getWorkspacesOrganizationClusterAgents($organizationID: OrganizationsOrganizationID!) {
+  organizationAgents: organization(id: $organizationID) {
+    id
+    workspacesClusterAgents(filter: DIRECTLY_MAPPED) {
+      nodes {
+        id
+        name
+        project {
+          id
+          nameWithNamespace
+        }
+        workspacesAgentConfig {
+          id
+        }
+      }
+    }
+  }
+}

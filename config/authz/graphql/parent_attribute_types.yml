@@ -1,0 +1,66 @@
+# GraphQL types that are an attribute of whichever parent returns them.
+#
+# Each type skips granular token authorization with `skip_reason: :parent_authorizes` and declares
+# no permission, so a token that can read the parent can read the type. The list under each type
+# names the types whose fields may return it. `gitlab:permissions:validate` fails on a field that
+# returns a listed type from a type that is not listed under it, and on a listed parent that
+# checks no granular token or no longer returns the type.
+#
+# Add a parent only when the type's data is part of that parent. If the type holds data of its
+# own, declare its permission with `parent_authorizes:` instead.
+# https://docs.gitlab.com/development/permissions/granular_access/graphql_implementation_guide/#types-that-are-an-attribute-of-their-parent
+AccessLevel:
+  - Group
+  - GroupMember
+  - MemberApproval
+  - MemberRole
+  - PendingGroupMember
+  - PendingProjectMember
+  - Project
+  - ProjectMember
+  - ProtectedEnvironmentApprovalRule
+  - ProtectedEnvironmentApprovalRuleForSummary
+  - ProtectedEnvironmentDeployAccessLevel
+  - UsersQueuedForRolePromotion
+AiAdditionalContext:
+  - AiMessageExtras
+  - DuoMessage
+AiModelSelectionOfferedModel:
+  - AiFeatureSetting
+  - AiModelSelectionNamespaceFeatureSetting
+  - AvailableModels
+Diff:
+  - Commit
+  - MergeRequest
+DiffStats:
+  - Commit
+  - MergeRequest
+DiffStatsSummary:
+  - Commit
+  - MergeRequest
+Key:
+  - SshSignature
+  - Todo
+LicensedFeatureAvailability:
+  - Group
+  - Namespace
+  - Project
+NamespaceAvailableFeatures:
+  - Group
+  - Namespace
+NamespacePlan:
+  - Group
+  - Namespace
+ProjectPermissions:
+  - Project
+  - ProjectMember
+QuickActionCommand:
+  - EpicIssue
+  - Issue
+  - MergeRequest
+  - WorkItem
+TaskCompletionStatus:
+  - EpicIssue
+  - Issue
+  - MergeRequest
+  - WorkItemWidgetDescription

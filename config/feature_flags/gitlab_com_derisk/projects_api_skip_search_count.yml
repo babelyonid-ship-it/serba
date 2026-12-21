@@ -1,0 +1,12 @@
+---
+name: projects_api_skip_search_count
+description: Skip the X-Total pagination count when a search term is passed to the project list
+  endpoints that use present_projects (GET /projects, GET /users/:user_id/projects,
+  GET /users/:user_id/starred_projects and GET /projects/:id/forks)
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/640027
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280159
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/646818
+milestone: '19.8'
+group: group::global search
+type: gitlab_com_derisk
+default_enabled: false

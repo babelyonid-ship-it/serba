@@ -1,0 +1,29 @@
+# @feature_category: mcp_server
+#import "./software_factory_stages.fragment.graphql"
+
+query mcpGetProject(
+  $fullPath: ID!
+  $includeWorkItemTypes: Boolean = false
+  $includeSoftwareFactoryStages: Boolean = false
+) {
+  project(fullPath: $fullPath) {
+    id
+    fullPath
+    visibility
+    webUrl
+    repository {
+      rootRef
+    }
+    ...SoftwareFactoryStages @include(if: $includeSoftwareFactoryStages)
+    workItemTypes @include(if: $includeWorkItemTypes) {
+      nodes {
+        id
+        name
+        iconName
+        widgetDefinitions {
+          type
+        }
+      }
+    }
+  }
+}

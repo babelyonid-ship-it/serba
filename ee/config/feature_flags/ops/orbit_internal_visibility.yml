@@ -1,0 +1,10 @@
+---
+name: orbit_internal_visibility
+description: Allow Orbit internal visibility on Self-Managed and Dedicated
+feature_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1659
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280144
+rollout_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1659
+milestone: '19.7'
+group: group::context-systems
+type: ops
+default_enabled: true

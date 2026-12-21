@@ -1,0 +1,14 @@
+---
+name: read_runner_job_statistics
+description: Grants the ability to read statistics about the jobs that runners pick up and run
+boundaries:
+  - group
+  - instance
+available_for:
+  - granular_access_token
+permissions:
+  - read_jobs_statistics
+assignable_when:
+  - condition: admin
+    boundaries:
+      - instance

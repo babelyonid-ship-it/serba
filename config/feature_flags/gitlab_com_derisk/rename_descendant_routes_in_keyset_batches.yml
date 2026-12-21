@@ -1,0 +1,11 @@
+---
+name: rename_descendant_routes_in_keyset_batches
+description: Load descendant routes in keyset batches over the path pattern index
+  when renaming a group, instead of each_batch
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648516
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282825
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648932
+milestone: '19.8'
+group: group::organizations
+type: gitlab_com_derisk
+default_enabled: false

@@ -1,0 +1,27 @@
+#import "~/graphql_shared/fragments/ci_icon.fragment.graphql"
+#import "~/ci/pipeline_mini_graph/graphql/fragments/pipeline_mini_graph_with_upstream.fragment.graphql"
+
+# Status updates from mrWidgetPipelineStatusUpdated merge into this data through the Apollo cache.
+# Keep every detailedStatus selection within the fields that subscription returns.
+fragment MrWidgetPipeline on Pipeline {
+  ...PipelineMiniGraphWithUpstream
+  type
+  source
+  ref
+  coverage
+  finishedAt
+  project {
+    id
+    fullPath
+  }
+  commit {
+    id
+    shortId
+    webPath
+  }
+  detailedStatus {
+    label
+    group
+    ...CiIcon
+  }
+}

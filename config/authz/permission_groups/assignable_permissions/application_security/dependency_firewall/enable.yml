@@ -1,0 +1,14 @@
+---
+name: enable_dependency_firewall
+description: Grants the ability to turn on the dependency firewall for a top-level group
+boundaries:
+  - group
+available_for:
+  - granular_access_token
+  - role
+assignable_when:
+  - condition: saas
+    boundaries:
+      - group
+permissions:
+  - enable_dependency_firewall

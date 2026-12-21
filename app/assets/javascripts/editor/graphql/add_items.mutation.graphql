@@ -1,0 +1,4 @@
+# @feature_category: source_code_management
+mutation addItems($items: [Item]) {
+  addToolbarItems(items: $items) @client
+}

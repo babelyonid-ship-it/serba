@@ -1,0 +1,10 @@
+---
+name: orbit_discovery_card_project_overview
+description: Offer GitLab Orbit on the project overview while the orbit_discovery_card experiment runs
+feature_issue_url: https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1605
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278219
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/645124
+milestone: '19.8'
+group: group::context-systems
+type: gitlab_com_derisk
+default_enabled: false

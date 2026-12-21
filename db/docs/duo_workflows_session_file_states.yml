@@ -1,0 +1,13 @@
+---
+table_name: duo_workflows_session_file_states
+description: Separate table for Duo Workflows Session File verification states
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277575
+milestone: '19.7'
+feature_categories:
+  - geo_replication
+classes:
+  - Geo::DuoWorkflowsSessionFileState
+gitlab_schema: gitlab_main_org
+sharding_key:
+  project_id: projects
+  namespace_id: namespaces

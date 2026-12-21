@@ -1,0 +1,26 @@
+---
+table: security_findings
+database: sec
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_security_findings
+    consistency_checks:
+      - identifier: security_findings
+        columns:
+          - id
+          - partition_number
+          - project_id
+          - scan_id
+          - scanner_id
+          - severity
+    dedup_by:
+      - id
+      - partition_number
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id
+      - partition_number

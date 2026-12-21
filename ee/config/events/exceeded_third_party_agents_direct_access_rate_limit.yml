@@ -1,0 +1,16 @@
+---
+description: A request to the `POST /ai/third_party_agents/direct_access` API endpoint is rejected because the user is over the rate limit
+internal_events: true
+status: active
+action: exceeded_third_party_agents_direct_access_rate_limit
+identifiers:
+- user
+product_group: ai_catalog
+product_categories:
+- external_agents
+milestone: '19.7'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278071
+tiers:
+- premium
+- ultimate
+classification: duo

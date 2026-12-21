@@ -1,0 +1,31 @@
+- milestone = local_assigns[:milestone]
+
+- has_no_issues = has_no_milestone_issues?(milestone)
+- has_dates = has_defined_dates?(milestone)
+- show_burndown_alert = show_burndown_alert?(milestone)
+- burndown_endpoint = milestone.group_milestone? ? api_v4_groups_milestones_burndown_events_path(id: milestone.group.id, milestone_id: milestone.id) : api_v4_projects_milestones_burndown_events_path(id: milestone.project.id, milestone_id: milestone.timebox_id)
+
+- if show_burndown_alert
+  - if !has_dates
+    = render Pajamas::EmptyStateComponent.new(svg_path: 'illustrations/chart-bar-sm.svg',
+      title: _('No dates set for this milestone'),
+      header_level: 2,
+      empty_state_options: { data: { testid: 'no-dates-empty-state' } }) do |c|
+      - c.with_description do
+        - url = edit_milestone_path(milestone)
+        = safe_format(_('Add a %{link_start}start date and due date%{link_end} to view a burndown chart.'), tag_pair(link_to('', url), :link_start, :link_end))
+  - elsif has_no_issues
+    = render Pajamas::EmptyStateComponent.new(svg_path: 'illustrations/milestone-sm.svg',
+      title: _('No work items in this milestone'),
+      header_level: 2,
+      empty_state_options: { data: { testid: 'no-issues-empty-state' } }) do |c|
+      - c.with_description do
+        = _('Assign work items to see burndown charts.')
+
+- elsif can_generate_chart?(milestone)
+  - add_page_startup_graphql_call('burndown_chart/burnup', { id: milestone.to_global_id.to_s, isIteration: false, weight: false })
+  .burndown-chart{ data: { start_date: milestone.start_date.iso8601,
+    due_date: milestone.due_date.iso8601,
+    milestone_id: milestone.to_global_id,
+    is_legacy: legacy_milestone?(milestone),
+    burndown_events_path: expose_url(burndown_endpoint) } }

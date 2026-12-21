@@ -1,0 +1,11 @@
+---
+name: disable_pagination_counts_on_pipelines_api
+description: Skip the total count in the pagination headers of the project pipelines
+  REST API
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646586
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282232
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/648085
+milestone: '19.8'
+group: group::ci platform
+type: gitlab_com_derisk
+default_enabled: false

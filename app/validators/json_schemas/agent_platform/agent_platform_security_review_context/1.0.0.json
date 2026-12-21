@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Per-project settings of the Security Review Flow, from CI/CD variables. Sent only when a setting is on.",
+  "type": "object",
+  "properties": {
+    "hold_back_tier_3": {
+      "type": "string",
+      "enum": ["true"],
+      "description": "Hold back Tier 3 (Design Issue) findings from the review. It is the string \"true\", sent only when the variable is true, from the SECURITY_REVIEW_HOLD_BACK_TIER_3 project or group CI/CD variable."
+    }
+  },
+  "additionalProperties": false
+}

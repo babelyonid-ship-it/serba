@@ -1,0 +1,18 @@
+# @feature_category: wiki
+#import "./wiki_pages_connection.fragment.graphql"
+
+query projectWikiPages(
+  $fullPath: ID!
+  $sort: WikiPageSort!
+  $filter: WikiPageFilter!
+  $first: Int!
+  $after: String
+  $withPageDetails: Boolean!
+) {
+  container: project(fullPath: $fullPath) {
+    id
+    wikiPages(sort: $sort, filter: $filter, first: $first, after: $after) {
+      ...WikiPagesConnection
+    }
+  }
+}

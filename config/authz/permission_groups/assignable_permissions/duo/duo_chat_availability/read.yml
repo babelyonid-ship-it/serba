@@ -1,0 +1,11 @@
+---
+name: read_duo_chat_availability
+description: Grants the ability to read why GitLab Duo Chat is unavailable to the user in a project or group
+boundaries:
+  - user
+  - group
+  - project
+available_for:
+  - granular_access_token
+permissions:
+  - read_duo_chat_availability

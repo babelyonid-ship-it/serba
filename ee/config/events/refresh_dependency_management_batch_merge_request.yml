@@ -1,0 +1,20 @@
+---
+description: Tracks a batch merge request refresh that started an update workload. Fires once per started workload. The workload can still end with no change to the merge request.
+internal_events: true
+status: active
+action: refresh_dependency_management_batch_merge_request
+identifiers:
+  - project
+  - namespace
+additional_properties:
+  label:
+    description: 'Why the refresh ran: new_finding when it ran at once for a finding the merge request does not cover and that no refresh in this cooldown window has tried, or cooldown for a refresh that the cooldown or a merge conflict allowed.'
+  value:
+    description: Id of the batch merge request.
+product_group: composition_analysis
+product_categories:
+  - dependency_management
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281239
+tiers:
+  - ultimate

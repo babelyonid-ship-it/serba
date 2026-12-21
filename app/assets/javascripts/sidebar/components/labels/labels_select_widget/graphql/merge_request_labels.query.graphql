@@ -1,0 +1,18 @@
+#import "~/graphql_shared/fragments/label.fragment.graphql"
+
+# @feature_category: team_planning
+query mergeRequestLabels($fullPath: ID!, $iid: String!) {
+  namespace: project(fullPath: $fullPath) {
+    id
+    issuable: mergeRequest(iid: $iid) {
+      id
+      supportsLockOnMerge
+      labels {
+        nodes {
+          ...Label
+          lockOnMerge
+        }
+      }
+    }
+  }
+}

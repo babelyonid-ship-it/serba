@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One stored summary of one part of an agent session: the work behind one commit. A session without a commit gets no record. Evidence offsets are UTF-8 byte offsets, start inclusive and end exclusive, into the redacted text that the model read. Each evidence span also stores the text it selects, so evidence stays readable after the transcript expires. The redaction report never holds a redacted value or a hash of it. Each anchored pattern also forbids line breaks, so it accepts the same values with an ECMA-262 or a Ruby regexp resolver: Ruby's ^ and $ match at line breaks.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session",
+    "commit",
+    "status",
+    "generated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "session": {
+      "$ref": "#/$defs/session_key"
+    },
+    "commit": {
+      "description": "The original SHA of the commit whose work this record covers, from the commit's session link.",
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "status": {
+      "enum": [
+        "summarized",
+        "withheld"
+      ]
+    },
+    "withheld_reason": {
+      "enum": [
+        "metadata_only",
+        "private_messaging",
+        "transcript_expired",
+        "no_content",
+        "redaction_failed",
+        "generation_failed",
+        "validation_failed",
+        "commit_not_in_transcript"
+      ]
+    },
+    "generated_at": {
+      "description": "When the record was made: the summary, or the attempt that withheld it.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "turn_range": {
+      "$ref": "#/$defs/turn_range"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "redaction_report": {
+      "$ref": "#/$defs/redaction_report"
+    },
+    "generation": {
+      "$ref": "#/$defs/generation"
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "summarized"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "turn_range",
+      "summary",
+      "redaction_report",
+      "generation"
+    ],
+    "not": {
+      "required": [
+        "withheld_reason"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "withheld_reason"
+    ],
+    "not": {
+      "required": [
+        "summary"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "withheld_reason"
+        ],
+        "properties": {
+          "withheld_reason": {
+            "enum": [
+              "generation_failed",
+              "validation_failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "generation"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "session_key": {
+      "type": "object",
+      "required": [
+        "source",
+        "reference"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "The agent that ran the session, not the path the session came by.",
+          "enum": [
+            "duo"
+          ]
+        },
+        "reference": {
+          "description": "The session id that the agent itself gives the session.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,254}$",
+          "not": {
+            "pattern": "[\\r\\n]"
+          }
+        }
+      }
+    },
+    "turn_range": {
+      "description": "The turns of the normalized session that the model read, first and last included. A part ends at the turn that made its commit. A commit that was not pushed, such as one that was later amended, does not end a part.",
+      "type": "object",
+      "required": [
+        "first_index",
+        "last_index"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "first_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence_span": {
+      "description": "Text the statement rests on: a range of a turn, or of the session goal or plan when field is set.",
+      "type": "object",
+      "required": [
+        "byte_start",
+        "byte_end",
+        "excerpt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "goal",
+            "plan"
+          ]
+        },
+        "turn_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The index of the turn in the full normalized session. It is inside turn_range."
+        },
+        "byte_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byte_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excerpt": {
+          "description": "The redacted text that byte_start and byte_end select.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "if": {
+        "required": [
+          "field"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "turn_index"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "turn_index"
+        ]
+      }
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "text",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/evidence_span"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "intent",
+        "key_decisions",
+        "outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "description": "Evidence can point at the session goal or plan, or be empty when the intent has no text to rest on.",
+          "$ref": "#/$defs/statement",
+          "properties": {
+            "text": {
+              "maxLength": 500
+            }
+          }
+        },
+        "key_decisions": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/statement",
+            "properties": {
+              "text": {
+                "maxLength": 500
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "outcome": {
+          "$ref": "#/$defs/statement",
+          "properties": {
+            "evidence": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "redaction_report": {
+      "type": "object",
+      "required": [
+        "counts",
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "description": "The number of redactions per category, for all redactions, including items left out of items.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/redaction_category"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "items_truncated": {
+          "description": "True when the part has more redactions than items can hold.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "At most 100 redactions, in the order they happened.",
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "category"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "enum": [
+                  "goal",
+                  "plan",
+                  "text",
+                  "tool_arguments",
+                  "tool_output"
+                ]
+              },
+              "turn_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "category": {
+                "$ref": "#/$defs/redaction_category"
+              }
+            },
+            "description": "Where one redaction happened. turn_index is absent for the session goal and plan.",
+            "if": {
+              "properties": {
+                "field": {
+                  "enum": [
+                    "goal",
+                    "plan"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "turn_index"
+                ]
+              }
+            },
+            "else": {
+              "required": [
+                "turn_index"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "redaction_category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "prompt_version",
+        "normalizer_version",
+        "redaction_version",
+        "model"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prompt_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "not": {
+            "pattern": "[\\r\\n]"
+          }
+        },
+        "normalizer_version": {
+          "description": "Version of the normalizer that made the turns. Evidence spans are valid only against turns from this version.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "not": {
+            "pattern": "[\\r\\n]"
+          }
+        },
+        "redaction_version": {
+          "description": "Version of the redaction rules that made the redacted text. Evidence spans are valid only against text redacted with this version.",
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "not": {
+            "pattern": "[\\r\\n]"
+          }
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "description": "How the summary was made. Required when the model ran, also for a record that failed generation or validation."
+    }
+  }
+}

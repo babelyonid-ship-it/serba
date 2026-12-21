@@ -1,0 +1,11 @@
+---
+name: pipeline_duration_builds_partition_pruning
+description: Look up the builds for the pipeline duration in the partitions of the
+  pipeline hierarchy
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647028
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/283429
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/649777
+milestone: '19.8'
+group: group::pipeline execution
+type: gitlab_com_derisk
+default_enabled: false

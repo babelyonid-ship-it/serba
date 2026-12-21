@@ -1,0 +1,3 @@
+---
+name: update_model_boundary
+description: Grants the ability to update the Model governance settings of a group, project or instance

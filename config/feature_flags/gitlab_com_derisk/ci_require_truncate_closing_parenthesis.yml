@@ -1,0 +1,10 @@
+---
+name: ci_require_truncate_closing_parenthesis
+description: Require a closing parenthesis for truncate input interpolation.
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647157
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281517
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647467
+milestone: '19.8'
+group: group::pipeline authoring
+type: gitlab_com_derisk
+default_enabled: false

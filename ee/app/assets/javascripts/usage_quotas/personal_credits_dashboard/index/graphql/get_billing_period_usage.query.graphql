@@ -1,0 +1,32 @@
+# @feature_category: usage_visibility
+
+# Dashboard-level query. It is intentionally NOT parameterized by the
+# date-range/product filters: the billing-period total always reflects the
+# current billing period, and `enabled`/`isOutdatedClient`/`blockedStatus`
+# describe the dashboard itself rather than a filter selection. The dashboard
+# is hidden while this query loads, so a group change never shows the previous
+# group's blocked status.
+query getUserBillingPeriodUsage($namespacePath: ID!) {
+  currentUser {
+    id
+    creditsUsage(namespacePath: $namespacePath) {
+      enabled
+      isOutdatedClient
+
+      startDate
+      endDate
+      creditsUsed
+
+      # The product catalog the billing-period card filters non-billable usage by,
+      # so the card never depends on the filter-scoped query having resolved.
+      products {
+        id
+      }
+
+      blockedStatus {
+        blocked
+        capType
+      }
+    }
+  }
+}

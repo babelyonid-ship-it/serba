@@ -1,0 +1,9 @@
+# @feature_category: virtual_registry
+query getGroupVirtualRegistriesSetting($fullPath: ID!) {
+  group(fullPath: $fullPath) {
+    id
+    virtualRegistriesSetting {
+      enabled
+    }
+  }
+}

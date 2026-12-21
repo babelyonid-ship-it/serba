@@ -1,0 +1,4 @@
+# @feature_category: wiki
+query WikiDiscussionSortOrder {
+  wikiDiscussionSortOrder @client
+}

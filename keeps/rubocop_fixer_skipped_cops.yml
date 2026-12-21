@@ -1,0 +1,4 @@
+# Cops Keeps::RubocopFixer skips, because RuboCop can't fully fix any file in their todo list.
+# Remove a cop to let the keep pick it again.
+---
+- API/EntityFieldType

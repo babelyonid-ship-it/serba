@@ -1,0 +1,44 @@
+# @feature_category: pipeline_composition
+#import "~/graphql_shared/fragments/page_info.fragment.graphql"
+
+query getCiCatalogBundledResources(
+  $searchTerm: String
+  $sortValue: CiCatalogBundledResourceSort
+  $after: String
+  $before: String
+  $first: Int = 20
+  $last: Int
+) {
+  ciCatalogBundledResources(
+    search: $searchTerm
+    sort: $sortValue
+    after: $after
+    before: $before
+    first: $first
+    last: $last
+  ) {
+    pageInfo {
+      ...PageInfo
+    }
+    nodes {
+      id
+      name
+      description
+      fullPath
+      serverFqdn
+      latestReleasedAt
+      latestVersionName
+      versions(first: 1) {
+        nodes {
+          id
+          components(first: 100) {
+            nodes {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}

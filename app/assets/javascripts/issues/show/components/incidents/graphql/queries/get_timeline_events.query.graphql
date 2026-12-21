@@ -1,0 +1,22 @@
+# @feature_category: incident_management
+query GetTimelineEvents($fullPath: ID!, $incidentId: IssueID!) {
+  project(fullPath: $fullPath) {
+    id
+    incidentManagementTimelineEvents(incidentId: $incidentId) {
+      nodes {
+        id
+        note
+        noteHtml
+        action
+        occurredAt
+        createdAt
+        timelineEventTags {
+          nodes {
+            id
+            name
+          }
+        }
+      }
+    }
+  }
+}

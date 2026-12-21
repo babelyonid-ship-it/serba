@@ -1,0 +1,29 @@
+# @feature_category: mcp_server
+fragment MergeRequestFields on MergeRequest {
+  id
+  iid
+  title
+  state
+  webUrl
+  sourceBranch
+  targetBranch
+  createdAt
+  updatedAt
+  draft
+  author {
+    id
+    username
+  }
+  reviewers {
+    nodes {
+      id
+      username
+    }
+  }
+  labels {
+    nodes {
+      id
+      title
+    }
+  }
+}

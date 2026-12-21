@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Results of a merge request risk assessment, one entry per assessed area: [area_index, assessed_level, level, reason]. Positional arrays keep the stored size small.",
+  "type": "array",
+  "maxItems": 300,
+  "items": {
+    "type": "array",
+    "minItems": 4,
+    "items": false,
+    "prefixItems": [
+      {
+        "description": "Position of the area in the criteria",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 299
+      },
+      {
+        "description": "Level from the model, null when the answer is missing",
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 4
+      },
+      {
+        "description": "Level after the minimum level of the area",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      },
+      {
+        "type": "string",
+        "maxLength": 500
+      }
+    ]
+  }
+}

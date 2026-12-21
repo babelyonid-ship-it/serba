@@ -1,0 +1,10 @@
+---
+name: pull_mirror_destroyed
+description: A pull mirror is deleted from a project
+introduced_by_issue: https://gitlab.com/gitlab-org/gitlab/-/issues/638485
+introduced_by_mr: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278033
+feature_category: repository_services
+milestone: '19.8'
+saved_to_database: true
+streamed: true
+scope: [Project]

@@ -1,0 +1,15 @@
+# @feature_category: consumables_cost_management
+mutation createSpendProfile($input: SpendProfileCreateInput!) {
+  spendProfileCreate(input: $input) {
+    spendProfile {
+      id
+      name
+      sharedCap
+      sharedCapEnabled
+      sharedCreditsUsed
+      isDefault
+      membersCount
+    }
+    errors
+  }
+}

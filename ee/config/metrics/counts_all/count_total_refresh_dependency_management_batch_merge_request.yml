@@ -1,0 +1,21 @@
+---
+key_path: counts.count_total_refresh_dependency_management_batch_merge_request
+description: Count of batch merge request refreshes that started an update workload, counted per started workload. A workload can end with no change to the merge request.
+product_group: composition_analysis
+product_categories:
+  - dependency_management
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281239
+time_frame:
+  - 28d
+  - 7d
+  - all
+data_source: internal_events
+data_category: optional
+tiers:
+  - ultimate
+events:
+  - name: refresh_dependency_management_batch_merge_request

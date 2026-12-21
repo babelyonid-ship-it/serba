@@ -1,0 +1,4 @@
+# @feature_category: source_code_management
+query getProjectShortPath {
+  projectShortPath @client
+}

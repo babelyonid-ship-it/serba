@@ -1,0 +1,13 @@
+# @feature_category: notifications
+subscription issuableTodoUpdated($issuableId: IssuableID!) {
+  issuableTodoUpdated(issuableId: $issuableId) {
+    ... on MergeRequest {
+      id
+      currentUserTodos(state: pending) {
+        nodes {
+          id
+        }
+      }
+    }
+  }
+}

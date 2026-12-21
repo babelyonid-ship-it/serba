@@ -1,0 +1,15 @@
+# @feature_category: security_policy_management
+
+# The field's evaluatedAfter and the count's limit are optional. Requiring them
+# here turns a caller that forgets the reporting window or the cap into a query
+# error rather than a silent all-time, exact count.
+query getNamespacePolicyEvaluationsCount($fullPath: ID!, $evaluatedAfter: Time!, $limit: Int!) {
+  namespace(fullPath: $fullPath) {
+    id
+    policyStore @gl_introduced(version: "19.7.0") {
+      policyEvaluations(evaluatedAfter: $evaluatedAfter, first: 0) {
+        count(limit: $limit)
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# @feature_category: portfolio_management
+subscription workItemParentUpdated($workItemId: WorkItemID!) {
+  workItem: workItemUpdated(workItemId: $workItemId) {
+    id
+    features {
+      hierarchy {
+        type
+        parent {
+          id
+          title
+          webUrl
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900103"
+  },
+  "commit": "700a64d4403f9fe026f2535dfee8eb32e78043ff",
+  "status": "summarized",
+  "generated_at": "2026-11-30T09:30:00Z",
+  "turn_range": {
+    "first_index": 0,
+    "last_index": 4
+  },
+  "summary": {
+    "intent": {
+      "text": "Fix the deploy job, which fails with 401.",
+      "evidence": [
+        {
+          "turn_index": 0,
+          "byte_start": 0,
+          "byte_end": 30,
+          "excerpt": "The deploy job fails with 401."
+        }
+      ]
+    },
+    "key_decisions": [
+      {
+        "text": "Found that the token variable is protected but the branch is not.",
+        "evidence": [
+          {
+            "turn_index": 3,
+            "byte_start": 57,
+            "byte_end": 104,
+            "excerpt": "the variable is protected and the branch is not"
+          }
+        ]
+      }
+    ],
+    "outcome": {
+      "text": "Advised rotating the pasted token and removing a committed private key.",
+      "evidence": [
+        {
+          "turn_index": 3,
+          "byte_start": 186,
+          "byte_end": 255,
+          "excerpt": "Rotate the token you pasted, [redacted: gitlab_personal_access_token]"
+        },
+        {
+          "turn_index": 3,
+          "byte_start": 261,
+          "byte_end": 295,
+          "excerpt": "remove the key from the repository"
+        }
+      ]
+    }
+  },
+  "redaction_report": {
+    "counts": {
+      "gitlab_deploy_token": 1,
+      "gitlab_personal_access_token": 3,
+      "private_key": 1
+    },
+    "items": [
+      {
+        "field": "goal",
+        "category": "gitlab_deploy_token"
+      },
+      {
+        "field": "text",
+        "turn_index": 0,
+        "category": "gitlab_personal_access_token"
+      },
+      {
+        "field": "tool_output",
+        "turn_index": 1,
+        "category": "private_key"
+      },
+      {
+        "field": "tool_arguments",
+        "turn_index": 2,
+        "category": "gitlab_personal_access_token"
+      },
+      {
+        "field": "text",
+        "turn_index": 3,
+        "category": "gitlab_personal_access_token"
+      }
+    ]
+  },
+  "generation": {
+    "prompt_version": "1.0.0",
+    "normalizer_version": "1.0.0",
+    "redaction_version": "1.0.0",
+    "model": "claude-sonnet-4-6"
+  }
+}

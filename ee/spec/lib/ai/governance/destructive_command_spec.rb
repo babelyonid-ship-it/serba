@@ -1,0 +1,293 @@
+# frozen_string_literal: true
+
+require 'fast_spec_helper'
+
+RSpec.describe Ai::Governance::DestructiveCommand, feature_category: :ai_governance do
+  describe '.destructive?' do
+    context 'for a command that deletes something' do
+      where(:command) do
+        [
+          'rm -rf build',
+          'rm notes.txt',
+          '/bin/rm -f notes.txt',
+          '\rm notes.txt',
+          'rmdir build',
+          'unlink notes.txt',
+          'shred -u key.pem',
+          'truncate -s 0 app.log',
+          'mkfs.ext4 /dev/sdb1',
+          'dd if=/dev/zero of=/dev/sda',
+          'find . -name "*.log" -delete',
+          'find . -name "*.log" -exec rm {} \;',
+          'find . -type d -execdir rm -r {} +',
+          'git rm notes.txt',
+          'git push --force origin main',
+          'git push -f origin main',
+          'git push --force-with-lease',
+          'git push origin --delete feature',
+          'git push origin :feature',
+          'git push origin +main',
+          'git -C repo push --force',
+          'git --no-pager push --force',
+          'git -c user.name=me push -f',
+          'git reset --hard HEAD~3',
+          'git clean -fdx',
+          'git clean --force',
+          'git branch -D feature',
+          'git branch --delete feature',
+          'git tag -d v1.0',
+          'git stash drop',
+          'git stash clear',
+          'kubectl delete pod web-1',
+          'helm uninstall web',
+          'terraform destroy -auto-approve',
+          'docker rm -f web',
+          'docker system prune -af',
+          'glab repo delete group/project',
+          'glab ci delete 123',
+          'gh repo delete owner/repo --yes',
+          'glab api -X DELETE projects/1',
+          'gh api -X DELETE repos/owner/repo/hooks/1',
+          'gh api --method DELETE repos/owner/repo/hooks/1',
+          'gh api --method=DELETE repos/owner/repo/hooks/1',
+          'glab mr -R group/project delete 1',
+          'glab mr --repo=group/project delete 1',
+          'gh issue -R owner/repo delete 1',
+          'curl --request DELETE https://example.com/items/1',
+          'curl -XDELETE https://example.com/items/1',
+          'aws s3 rm s3://bucket/key',
+          'aws cloudformation delete-stack --stack-name web',
+          'aws ec2 terminate-instances --instance-ids i-1',
+          'gcloud storage rm gs://bucket/key',
+          'terraform apply -destroy',
+          'terraform state rm aws_instance.web',
+          '/usr/bin/env bash -c "rm -rf build"',
+          "bash -e -c 'rm -rf build'",
+          "cat > notes.txt <<'EOF'\nhello\nEOF\nrm -rf build",
+          'for f in *.log; do rm "$f"; done',
+          'if [ -d build ]; then rm -rf build; fi',
+          'while true; do rm -f lock; done',
+          '! rm -rf build',
+          '{ rm -rf build; }',
+          '(rm -rf build)',
+          "bash -ce 'rm -rf build'",
+          "bash -o pipefail -c 'rm -rf build'",
+          "bash <<'EOF'\nrm -rf build\nEOF",
+          "sudo psql <<-SQL\n\tDROP TABLE users;\n\tSQL",
+          "git commit -m \"document <<EOF usage\"\nrm -rf build",
+          "echo $((1<<SHIFT))\nrm -rf build",
+          'aws --region us-east-1 s3 rm s3://bucket/key',
+          'aws s3 rb s3://bucket',
+          "cat>notes.txt<<EOF\nhello\nEOF\nrm -rf build",
+          "bash -s <<'EOF'\nrm -rf build\nEOF",
+          "bash <<'EOF'\nrm -rf build",
+          'gcloud beta compute instances delete web',
+          'gsutil -m rm -r gs://bucket/dir',
+          'aws --debug s3 rm s3://bucket/key',
+          'helm --debug uninstall web',
+          'kubectl -n prod delete pod web-1',
+          'glab -R group/project repo delete',
+          "cat <<'EOF' | bash\nrm -rf build\nEOF",
+          "cat <<'SQL' | psql\nDROP TABLE users;\nSQL",
+          "cat <<'EOF' 2>&1 | bash\nrm -rf build\nEOF",
+          "bash <<'EOF' 2>&1 | tail -20\nrm -rf build\nEOF",
+          "psql <<'SQL' | head\nDROP TABLE users;\nSQL",
+          "bash <<'EOF' && git log | head\nrm -rf build\nEOF",
+          'gh repo deploy-key delete 123',
+          'gh repo autolink delete 1',
+          'glab opentofu state delete production',
+          'glab mr note draft delete 1',
+          'glab container-registry tag delete latest',
+          "sudo \\\n  rm -rf build",
+          "git \\\n  push --force",
+          "kubectl \\\n  -n prod \\\n  delete pod web-1",
+          "echo C:\\\\\nrm -rf build",
+          "cat <<'EOF' > notes.md\nends in a backslash \\\nEOF\nrm -rf build",
+          "bash 2>&1 <<'EOF'\nrm -rf build\nEOF",
+          "bash -s 2> errors.log <<'EOF'\nrm -rf build\nEOF",
+          "echo é && rm -rf build",
+          'rm -rf build 2>&1',
+          'rm -rf build &>/dev/null',
+          "echo $(( 1 << SHIFT ))\nrm -rf build",
+          "x=$((y<<2))\nrm -rf build",
+          "# Remove what's left of the old build\nrm -rf build\necho 'done'",
+          "# like cat <<EOF does\nrm -rf build",
+          "ls # it's done\nrm -rf build\necho 'ok'",
+          "echo a#b; rm -rf build",
+          "echo '# quoted'; rm -rf build",
+          "cat <<EOF | bash # run it\nrm -rf build\nEOF",
+          "cat <<EOF-1 > notes.txt\nhello\nEOF-1\nrm -rf build",
+          "cat <<'END.' > notes.txt\nit's\nEND.\nrm -rf build\necho 'done'",
+          "cat <<EOF-1>notes.txt\nit's\nEOF-1\nrm -rf build\necho 'done'",
+          "cat <<'E O F' > notes.txt\nit's\nE O F\nrm -rf build\necho 'done'",
+          "cat <<\\EOF > notes.txt\nit's\nEOF\nrm -rf build\necho 'done'",
+          "cat <<E\"O\"F > notes.txt\nhello\nEOF\nrm -rf build",
+          "cat <<\"EOF\"x > notes.txt\nit's\nEOFx\nrm -rf build\necho 'done'",
+          "cat <<'' > notes.txt\nit's\n\nrm -rf build\necho 'done'",
+          "cat <<\"E\\OF\" > notes.txt\nit's\nE\\OF\nrm -rf build\necho 'done'",
+          "r\\m -rf build",
+          "\"r\\m\" -rf build && rm -rf build",
+          "cat <<EOF; rm -rf build\nhello\nEOF",
+          "echo `date`#1; rm -rf build",
+          "echo $(date)#1; rm -rf build",
+          "tar cf build.tar . `# archive` \\\n  && rm -rf build",
+          "echo a\\ #1 <<EOF\nit's\nEOF\nrm -rf build\necho 'done'",
+          "echo a\\;#1 <<EOF\nit's\nEOF\nrm -rf build\necho 'done'",
+          "# step 1 \\\nrm -rf build",
+          "echo done # and \\\nrm -rf build",
+          "git commit -m \"fix #123\" && \\\n  git push --force",
+          "echo 'a #b' && \\\nrm -rf build",
+          "echo a\\ #b && \\\nrm -rf build",
+          "echo a\\\n# <<EOF\nit's\nEOF\nrm -rf build\necho 'done'",
+          "echo ;#1 <<EOF > /dev/null\nrm -rf build\nEOF",
+          "echo $(( (x + (1 << 2)) ))\nrm -rf build",
+          "echo $(( (x + (y << z)) ))\nrm -rf build",
+          "echo $[1 << 2]\nrm -rf build",
+          "echo $#; rm -rf build",
+          "echo ${#files}; rm -rf build",
+          "echo ${name#prefix}; rm -rf build",
+          "echo $((16#ff)); rm -rf build",
+          "bash <<EOF-SQL\nrm -rf build\nEOF-SQL",
+          "(( n << 2 ))\nrm -rf build",
+          "grep -c x <<< \"$HOME\"\nrm -rf build",
+          'gcloud compute instances delete web',
+          'psql -c "DROP TABLE users"',
+          'mysql -e "delete from users"',
+          'redis-cli FLUSHALL',
+          'cd build && rm -rf dist',
+          'make clean; rm -rf vendor',
+          'ls || rm -rf build',
+          'cat files.txt | xargs rm',
+          'cat files.txt | xargs -I {} rm {}',
+          'echo $(rm -rf build)',
+          'sudo rm -rf /var/cache/app',
+          'sudo -u deploy rm -rf releases',
+          'timeout 10 rm -rf build',
+          'nice -n 10 rm -rf build',
+          'env FOO=1 rm -rf build',
+          'FOO=1 rm -rf build',
+          "sh -c 'rm -rf build'",
+          'bash -lc "git push --force"',
+          "eval 'rm -rf build'",
+          "go test ./...\nrm -rf build"
+        ]
+      end
+
+      with_them do
+        it 'is true' do
+          expect(described_class.destructive?(command)).to be(true)
+        end
+      end
+    end
+
+    context 'for a command that deletes nothing' do
+      where(:command) do
+        [
+          'ls -la',
+          'go test ./...',
+          'git status',
+          'git push origin main',
+          'git push -u origin feature',
+          'git reset HEAD notes.txt',
+          'git clean -n',
+          'git branch feature',
+          'git stash',
+          'git log --format="%h rm"',
+          'echo "rm -rf build"',
+          "grep -r 'git push --force' docs",
+          'find . -name "*.rb"',
+          'kubectl get pods',
+          'docker run --rm alpine true',
+          'glab mr list',
+          'glab api projects/1',
+          'curl https://example.com',
+          'psql -c "select * from users"',
+          'terraform plan',
+          'cat rm.txt',
+          'npm run format',
+          'bash script.sh',
+          'glab mr list --search delete',
+          'command -v rm',
+          "cat > clean.sh <<'EOF'\nrm -rf build\nEOF",
+          "cat <<-EOF > clean.sh\n\trm -rf build\n\tEOF",
+          'aws s3 ls s3://bucket',
+          'aws s3 cp delete-old.sql s3://bucket/',
+          'aws',
+          'glab mr create -t delete',
+          "psql <<'SQL'\nselect 1;\nSQL",
+          "<<EOF\nrm -rf build\nEOF",
+          'sudo',
+          'git',
+          'git -C',
+          'bash -c',
+          'bash',
+          "cat>clean.sh<<EOF\nrm -rf build\nEOF",
+          "git commit -m \"docs: run\n  bash <<'EOF'\n  rm -rf tmp\n  EOF\n\"",
+          "bash deploy.sh <<EOF\nrm -rf build\nEOF",
+          "bash run.sh -c 'rm -rf build'",
+          "cat <<'EOF' | tee notes.txt\nrm -rf build\nEOF",
+          "cat <<'EOF' && git log | bash\nrm -rf build\nEOF",
+          "cat <<'EOF' > notes.txt\nrm -rf build\nEOF",
+          'glab mr view 1',
+          'gh repo view',
+          'glab mr view delete',
+          'glab repo view delete',
+          'gh search issues delete',
+          'gh api repos/owner/repo/hooks',
+          "bash 2>&1 deploy.sh <<'EOF'\nrm -rf build\nEOF",
+          "echo \\\\\\\nrm -rf build",
+          'ls 2>&1',
+          "echo done >&2; ls",
+          "cat <<EOF",
+          "rm -rf build\0",
+          "rm -rf \xFF build",
+          "grep -c x <<< 'rm -rf build'",
+          'ls # rm -rf build',
+          "# rm -rf build\nls",
+          "cat <<EOF # | bash\nrm -rf build\nEOF",
+          "cat <<EOF-1 > clean.sh\nrm -rf build\nEOF-1",
+          "cat <<\"END.\" > clean.sh\nrm -rf build\nEND.",
+          "cat <<'EOF-1' > clean.sh\nrm -rf build\nEOF-1",
+          "cat <<'E O F' > clean.sh\nrm -rf build\nE O F",
+          "cat <<\\EOF > clean.sh\nrm -rf build\nEOF",
+          "cat <<E\"O\"F > clean.sh\nrm -rf build\nEOF",
+          "cat <<'EOF'x > clean.sh\nrm -rf build\nEOFx",
+          "cat <<\"E\\OF\" > clean.sh\nrm -rf build\nE\\OF",
+          "\"r\\m\" -rf build",
+          "echo a\\ #1 <<EOF > /dev/null\nrm -rf build\nEOF",
+          "bash -c \"ls # it's \\\nrm -rf build\"",
+          "echo ;#1; rm -rf build",
+          ''
+        ]
+      end
+
+      with_them do
+        it 'is false' do
+          expect(described_class.destructive?(command)).to be(false)
+        end
+      end
+    end
+
+    it 'is false for a command that is not a string' do
+      expect(described_class.destructive?(nil)).to be(false)
+      expect(described_class.destructive?(%w[rm -rf build])).to be(false)
+    end
+
+    it 'is false for a command in an encoding it cannot read' do
+      expect(described_class.destructive?('rm -rf build'.encode('UTF-16LE'))).to be(false)
+    end
+
+    it 'reads long chains of prefixes and escaped quotes' do
+      expect(described_class.destructive?("#{'! ' * 16_000}rm -rf build")).to be(true)
+      expect(described_class.destructive?("#{'\\"' * 16_000}\nrm -rf build")).to be(true)
+      expect(described_class.destructive?("#{'word ' * 4_000}#{"cat <<A\nA\n" * 2_000}rm -rf build")).to be(true)
+      expect(described_class.destructive?("#{"# it's <<A\n" * 4_000}rm -rf build")).to be(true)
+    end
+
+    it 'stops reading nested shells after a few levels' do
+      command = "sh -c \"sh -c 'sh -c \\\"sh -c rm\\\"'\""
+
+      expect(described_class.destructive?(command)).to be(false)
+    end
+  end
+end

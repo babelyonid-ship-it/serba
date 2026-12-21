@@ -1,0 +1,10 @@
+---
+name: duo_developer_4_ci
+description: Run all new Duo Developer (developer/v1) sessions on developer/4.x
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646883
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280841
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/646883
+milestone: '19.8'
+group: group::agent developer
+type: beta
+default_enabled: false

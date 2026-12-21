@@ -1,0 +1,11 @@
+---
+name: dap_send_entry_status_on_admission
+description: The Duo Workflow Service sends a session entry's status event once the flow
+  admits the run, so an entry it refuses leaves the session's status unchanged
+feature_issue_url: https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/4189
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277366
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644547
+milestone: '19.7'
+group: group::agent developer
+type: gitlab_com_derisk
+default_enabled: false

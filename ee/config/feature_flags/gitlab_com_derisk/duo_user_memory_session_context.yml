@@ -1,0 +1,11 @@
+---
+name: duo_user_memory_session_context
+description: Send the session owner's user memory to Duo Workflow Service as a user_rule
+  item
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/639315
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280789
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647512
+milestone: '19.8'
+group: group::agent developer
+type: gitlab_com_derisk
+default_enabled: false

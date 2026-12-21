@@ -1,0 +1,10 @@
+# @feature_category: team_planning
+query issueWeight($fullPath: ID!, $iid: String) {
+  namespace: project(fullPath: $fullPath) {
+    id
+    issuable: issue(iid: $iid) {
+      id
+      weight
+    }
+  }
+}

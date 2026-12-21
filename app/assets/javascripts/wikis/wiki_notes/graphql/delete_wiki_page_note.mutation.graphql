@@ -1,0 +1,9 @@
+# @feature_category: wiki
+mutation deleteWikiPageNote($input: DestroyNoteInput!) {
+  destroyNote(input: $input) {
+    errors
+    note {
+      id
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# @feature_category: package_registry
+mutation updatePackagesProtectionRule($input: UpdatePackagesProtectionRuleInput!) {
+  updatePackagesProtectionRule(input: $input) {
+    packageProtectionRule {
+      id
+      packageType
+      packageNamePattern
+    }
+    errors
+  }
+}

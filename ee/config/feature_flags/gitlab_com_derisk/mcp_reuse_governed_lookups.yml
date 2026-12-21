@@ -1,0 +1,11 @@
+---
+name: mcp_reuse_governed_lookups
+description: Reuse the projects, groups, and records that MCP tool governance looked
+  up when the tool runs
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/633016
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261051
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647474
+milestone: '19.7'
+group: group::compliance
+type: gitlab_com_derisk
+default_enabled: false

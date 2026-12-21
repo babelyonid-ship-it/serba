@@ -1,0 +1,22 @@
+---
+key_path: counts.count_total_apply_filter_on_agent_sessions
+description: Count of filters applied on the GitLab Duo Agent Platform sessions list
+product_group: agent_execution
+product_categories:
+- duo_agent_platform
+performance_indicator_type: []
+value_type: number
+status: active
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280581
+time_frame:
+- 28d
+- 7d
+- all
+data_source: internal_events
+data_category: optional
+tiers:
+- premium
+- ultimate
+events:
+- name: apply_filter_on_agent_sessions

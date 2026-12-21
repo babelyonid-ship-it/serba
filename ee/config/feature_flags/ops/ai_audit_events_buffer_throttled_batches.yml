@@ -1,0 +1,11 @@
+---
+name: ai_audit_events_buffer_throttled_batches
+description: Write AI audit event batches whose ClickHouse insert slots stay taken
+  to the Redis write buffer instead of dropping them
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/604202
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281827
+rollout_issue_url:
+milestone: '19.8'
+group: group::compliance
+type: ops
+default_enabled: true

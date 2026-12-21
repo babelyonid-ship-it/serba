@@ -1,0 +1,25 @@
+---
+description: User opens the GitLab mobile app, on a cold start or on a return from the background after 30 seconds or more
+internal_events: true
+status: active
+action: open_mobile_app
+identifiers:
+- user
+additional_properties:
+  label:
+    description: 'How the app became active: cold_start or foreground'
+  property:
+    description: 'What opened the app: icon, push_notification, notification_action, or widget'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+product_group: mobile
+product_categories:
+- mobile
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

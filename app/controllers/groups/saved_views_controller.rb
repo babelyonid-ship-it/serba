@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+module Groups
+  class SavedViewsController < Groups::ApplicationController
+    before_action :authenticate_user!
+
+    feature_category :planning_views
+
+    before_action do
+      push_force_frontend_feature_flag(:glql_load_on_click, Banzai::FeatureFlags.glql_load_on_click_enabled?(group))
+      push_frontend_feature_flag(:planning_view_board_ai_sessions, current_user)
+      push_frontend_feature_flag(:work_item_board_total_weight, group.root_ancestor)
+      push_frontend_feature_flag(:planning_view_table, current_user)
+      push_frontend_feature_flag(:work_item_inline_comments, group.root_ancestor)
+    end
+
+    def show
+      render 'groups/work_items/index'
+    end
+  end
+end

@@ -1,0 +1,8 @@
+# @feature_category: ai_abstraction_layer
+#import "./model_boundary.fragment.graphql"
+
+query getModelBoundary($fullPath: ID, $instance: Boolean) {
+  aiModelBoundary(fullPath: $fullPath, instance: $instance) {
+    ...ModelBoundaryFields
+  }
+}

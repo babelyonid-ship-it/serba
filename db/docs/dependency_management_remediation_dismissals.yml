@@ -1,0 +1,14 @@
+---
+table_name: dependency_management_remediation_dismissals
+classes:
+- DependencyManagement::RemediationDismissal
+feature_categories:
+- dependency_management
+description: Each version of a dependency that a maintainer closed an auto-remediation merge
+  request for, so a later proposal at another version keeps every earlier close.
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278794
+milestone: '19.8'
+gitlab_schema: gitlab_sec
+sharding_key:
+  project_id: projects
+table_size: small

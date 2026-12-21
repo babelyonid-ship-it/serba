@@ -1,0 +1,10 @@
+# @feature_category: team_planning
+mutation updateIssueLocked($input: IssueSetLockedInput!) {
+  issueSetLocked(input: $input) {
+    issue {
+      id
+      discussionLocked
+    }
+    errors
+  }
+}

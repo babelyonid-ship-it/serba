@@ -1,0 +1,24 @@
+---
+description: User picks an agent for the next GitLab Duo chat in the GitLab mobile app
+internal_events: true
+status: active
+action: choose_duo_agent_in_mobile_app
+identifiers:
+- user
+additional_properties:
+  label:
+    description: Agent picked, as the fixed id of an agent or flow that GitLab ships, for example developer; chat for the default chat; custom for any agent or flow created by a user or group, never its name
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+product_group: mobile
+product_categories:
+- mobile
+- chat_engine
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- premium
+- ultimate
+classification: duo

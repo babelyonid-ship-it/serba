@@ -1,0 +1,27 @@
+---
+description: User opens an item from a Your work widget in the GitLab mobile app
+internal_events: true
+status: active
+action: follow_link_on_your_work_in_mobile_app
+identifiers:
+- project
+- namespace
+- user
+additional_properties:
+  label:
+    description: Widget that held the item, as a fixed widget id
+  property:
+    description: 'Type of item opened: merge_request, work_item, project, todo, commit, pipeline, or show_all'
+  screen:
+    description: Screen the action happened on, as a fixed screen id, for example merge_request, todos, or chat; notification or widget when the action started outside the app
+  source:
+    description: 'Entry point that led to the action, as a fixed id: the previous screen id, or push, notification_action, widget, your_work, todo, search, or link'
+product_group: mobile
+product_categories:
+- mobile
+milestone: '19.8'
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/282598
+tiers:
+- free
+- premium
+- ultimate

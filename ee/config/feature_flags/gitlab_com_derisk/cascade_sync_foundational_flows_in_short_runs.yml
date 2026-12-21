@@ -1,0 +1,11 @@
+---
+name: cascade_sync_foundational_flows_in_short_runs
+description: Run the foundational flows cascade sync in short runs that resume where
+  the last one stopped
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/642939
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275750
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/643473
+milestone: '19.8'
+group: group::ai catalog
+type: gitlab_com_derisk
+default_enabled: false

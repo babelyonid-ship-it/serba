@@ -1,0 +1,12 @@
+---
+name: approval_rules_sync_ignores_wal_archive_queue
+description: Defers Ci::SyncReportsToReportApprovalRulesWorker on every default database
+  health indicator except the WAL archive queue, so approval policy evaluations are
+  not held past their timeout
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/640558
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278588
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/645255
+milestone: '19.7'
+group: group::policy management
+type: gitlab_com_derisk
+default_enabled: false

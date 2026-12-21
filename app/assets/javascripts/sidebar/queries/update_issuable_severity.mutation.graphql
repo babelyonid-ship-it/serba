@@ -1,0 +1,11 @@
+# @feature_category: incident_management
+mutation updateIssuableSeverity($projectPath: ID!, $severity: IssuableSeverity!, $iid: String!) {
+  issueSetSeverity(input: { iid: $iid, severity: $severity, projectPath: $projectPath }) {
+    errors
+    issue {
+      iid
+      id
+      severity
+    }
+  }
+}

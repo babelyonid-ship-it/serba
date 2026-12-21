@@ -1,0 +1,11 @@
+---
+name: auto_sast_vr_non_default_branches
+description: Run automatic Agentic SAST Vulnerability Resolution on tracked branches
+  and tags, not only the default branch
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/632913
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281565
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/647499
+milestone: '19.8'
+group: group::agentic security flows
+type: beta
+default_enabled: true

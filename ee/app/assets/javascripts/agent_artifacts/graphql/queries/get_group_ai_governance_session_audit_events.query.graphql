@@ -1,0 +1,62 @@
+# @feature_category: ai_agents
+query getGroupAiGovernanceSessionAuditEvents(
+  $groupFullPath: ID!
+  $id: AiGovernanceSessionID!
+  $after: String
+  $before: String
+  $first: Int
+  $last: Int
+  $includeComplianceViolations: Boolean = false
+) {
+  group(fullPath: $groupFullPath) {
+    id
+    aiGovernanceSessions(id: $id) {
+      nodes {
+        id
+        violationsCount @gl_introduced(version: "19.7.0")
+        auditEvents(after: $after, before: $before, first: $first, last: $last) {
+          nodes {
+            id
+            eventName
+            createdAt
+            details
+            ipAddress
+            author {
+              id
+              name
+              username
+              avatarUrl
+              webPath
+            }
+            humanAuthor {
+              id
+              name
+              avatarUrl
+              webPath
+            }
+            complianceViolations
+              @include(if: $includeComplianceViolations)
+              @gl_introduced(version: "19.7.0") {
+              id
+              status
+              project {
+                id
+                fullPath
+              }
+              complianceControl {
+                id
+                name
+              }
+            }
+          }
+          pageInfo {
+            hasNextPage
+            hasPreviousPage
+            startCursor
+            endCursor
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# @feature_category: workspaces
+mutation deleteOrganizationClusterAgentMapping(
+  $input: OrganizationDeleteClusterAgentMappingInput!
+) {
+  organizationDeleteClusterAgentMapping(input: $input) {
+    errors
+  }
+}

@@ -1,0 +1,25 @@
+---
+table: deployments
+database: main
+replication_targets:
+  - name: clickhouse_main
+    target: siphon_deployments
+    consistency_checks:
+      - identifier: deployments
+        columns:
+          - environment_id
+          - id
+          - iid
+          - project_id
+          - ref
+          - status
+          - user_id
+    dedup_by:
+      - id
+    reconcile:
+      column: traversal_path
+      expression_key_columns:
+        - project_id
+  - name: gcs_parquet_consumer
+    dedup_by:
+      - id

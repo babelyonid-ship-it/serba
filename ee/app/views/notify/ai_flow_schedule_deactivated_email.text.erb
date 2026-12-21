@@ -1,0 +1,13 @@
+<% if @deactivated_by_skips %>
+<%= s_('AiFlowSchedules|The flow schedule "%{description}" in project %{project} has been deactivated after %{count} consecutive skipped runs.') % { description: @schedule.description, project: "#{@project.full_name} (#{project_url(@project)})",
+count: Ai::FlowSchedule::MAX_CONSECUTIVE_SKIPS } %>
+
+<%= s_('AiFlowSchedules|Reason for the last skipped run: %{reason}') % { reason: @schedule.last_run_error } %>
+<% else %>
+<%= s_('AiFlowSchedules|The flow schedule "%{description}" in project %{project} has been deactivated after %{count} consecutive failures.') % { description: @schedule.description, project: "#{@project.full_name} (#{project_url(@project)})",
+count: Ai::FlowSchedule::MAX_CONSECUTIVE_FAILURES } %>
+
+<%= s_('AiFlowSchedules|Last error: %{error}') % { error: @schedule.last_run_error } %>
+<% end %>
+
+<%= s_('AiFlowSchedules|To resume scheduled flows, address the issue above, then turn the schedule back on in %{menu_path}: %{url}') % { menu_path: @triggers_menu_path, url: project_automate_flow_triggers_url(@project) } %>

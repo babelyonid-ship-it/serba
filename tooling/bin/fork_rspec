@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs each spec file in a forked child of one booted RSpec process and records the non-Ruby files it reads.
+# Run from the repository root: bundle exec ruby tooling/bin/fork_rspec [rspec options] -- spec_files
+# Selected by Tooling::ParallelRSpecRunner when GLCI_FILE_READS_CAPTURE=true.
+
+require_relative '../lib/tooling/file_reads/fork_runner'
+
+argv = ARGV.dup
+ARGV.clear
+
+status = Tooling::FileReads::ForkRunner.new(argv).run
+$stdout.flush
+$stderr.flush
+# Skip the at_exit handlers of the booted parent: the children already ran theirs.
+exit!(status)

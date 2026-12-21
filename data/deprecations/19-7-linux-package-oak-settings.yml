@@ -1,0 +1,42 @@
+- title: "Linux package `oak` settings and colocated Kubernetes clusters"
+  removal_milestone: "19.11"
+  announcement_milestone: "19.7"
+  breaking_change: true
+  window:
+  gitlab_com: false
+  reporter: Alexand
+  stage: gitlab-delivery
+  issue_url: https://gitlab.com/gitlab-org/omnibus-gitlab/-/work_items/10150
+  check_impact: https://docs.gitlab.com/administration/secrets_manager/linux_package_integration/#migrate-from-a-colocated-cluster
+  impact: low
+  impact_offering: self-managed
+  scope: instance
+  resolution_role: Admin
+  manual_task: true
+  body: |
+    OAK (Omnibus Adjacent Kubernetes) is a beta feature that runs advanced components, such as OpenBao
+    for the GitLab Secrets Manager, in a Kubernetes cluster next to a Linux package installation.
+
+    OAK now supports only Kubernetes clusters that run outside your GitLab hosts. In GitLab 19.11,
+    the `oak` settings in `/etc/gitlab/gitlab.rb` will be removed, and the Linux package no longer:
+
+    - Generates Helm values files, such as `/etc/gitlab/openbao-helm-values.yaml`.
+    - Configures NGINX to listen on `oak['network_address']`.
+    - Configures NGINX as a reverse proxy for OpenBao through the `oak` settings.
+
+    If you use `oak` settings, before you upgrade to GitLab 19.11:
+
+    1. Run your Kubernetes cluster outside your GitLab hosts.
+    1. If the OpenBao database is on the Linux package PostgreSQL, move it to an external PostgreSQL instance.
+       GitLab recommends external data stores for components that run in the cluster.
+    1. Copy the `openbao-static-unseal` secret from the old cluster to the new cluster.
+       Without the same unseal key, OpenBao cannot decrypt the data in the database.
+    1. Install OpenBao with your own Helm values.
+    1. Replace the `oak['components']['openbao']` settings with `gitlab_rails['openbao']` (`url` and, optionally,
+       `internal_url`).
+    1. Expose OpenBao directly from the cluster, or route it through the GitLab host with the
+       `nginx['component_proxy']['openbao']` setting, available in GitLab 19.7 and later.
+    1. Remove all `oak` settings from `/etc/gitlab/gitlab.rb`.
+
+    From GitLab 19.11, `gitlab-ctl reconfigure` fails if `oak` settings remain in `/etc/gitlab/gitlab.rb`.
+    For detailed steps, see [migrate from a colocated cluster](https://docs.gitlab.com/administration/secrets_manager/linux_package_integration/#migrate-from-a-colocated-cluster).

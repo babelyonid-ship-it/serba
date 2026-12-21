@@ -1,0 +1,10 @@
+# @feature_category: system_access
+query oauthApplicationInstanceGroupSearch($search: String) {
+  groups(search: $search, first: 20) {
+    nodes {
+      id
+      name
+      fullPath
+    }
+  }
+}

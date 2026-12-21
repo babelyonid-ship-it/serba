@@ -1,0 +1,15 @@
+# @feature_category: code_review_workflow
+query mergeRequestEventTypeQuery($projectPath: ID!, $iid: String!) {
+  project(fullPath: $projectPath) {
+    id
+    mergeRequest(iid: $iid) {
+      id
+      pipelines(first: 1) {
+        nodes {
+          id
+          mergeRequestEventType
+        }
+      }
+    }
+  }
+}

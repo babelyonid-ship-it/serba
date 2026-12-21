@@ -1,0 +1,12 @@
+- visible_scopes = granular_scopes_visible_to(current_user, granular_scopes)
+- hidden_scopes = granular_scopes - visible_scopes
+.gl-mt-4
+  = render 'shared/doorkeeper/applications/granular_scopes', scopes: visible_scopes
+-# The grant covers these too, so list their permissions without the paths
+- if hidden_scopes.any?
+  .gl-mt-3{ data: { testid: 'hidden-granular-scopes' } }
+    %p.gl-text-subtle.gl-text-sm.gl-mb-2
+      = format(ns_("OAuthApplication|Also declared on %{count} group or project you can't view.",
+        "OAuthApplication|Also declared on %{count} groups or projects you can't view.", hidden_scopes.size),
+        count: hidden_scopes.size)
+    = render 'shared/doorkeeper/applications/granular_permissions', permissions: hidden_scopes.flat_map(&:permissions).uniq

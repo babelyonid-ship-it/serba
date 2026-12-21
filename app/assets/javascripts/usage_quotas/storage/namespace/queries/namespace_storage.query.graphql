@@ -1,0 +1,18 @@
+# @feature_category: usage_visibility
+query getNamespaceStorageStatistics($fullPath: ID!) {
+  namespace(fullPath: $fullPath) {
+    id
+    rootStorageStatistics {
+      storageSize
+      repositorySize
+      lfsObjectsSize
+      containerRegistrySize
+      containerRegistrySizeIsEstimated
+      dependencyProxySize
+      buildArtifactsSize
+      packagesSize
+      wikiSize
+      snippetsSize
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+name: dependency_firewall_cache_verdict_reuse
+description: Lets the CI cache evaluation reuse a stored verdict until policies or package metadata change. When off, every call evaluates in full.
+feature_issue_url: https://gitlab.com/groups/gitlab-org/-/work_items/23743
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277398
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/644892
+milestone: '19.7'
+group: group::dependency firewall
+type: gitlab_com_derisk
+default_enabled: false

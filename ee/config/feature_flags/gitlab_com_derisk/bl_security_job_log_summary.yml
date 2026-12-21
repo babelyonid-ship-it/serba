@@ -1,0 +1,10 @@
+---
+name: bl_security_job_log_summary
+description: End the business logic scan job log with a summary block
+feature_issue_url: https://gitlab.com/gitlab-org/gitlab/-/work_items/650255
+introduced_by_url: https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284963
+rollout_issue_url: https://gitlab.com/gitlab-org/gitlab/-/issues/650256
+milestone: '19.8'
+group: group::code security
+type: gitlab_com_derisk
+default_enabled: false

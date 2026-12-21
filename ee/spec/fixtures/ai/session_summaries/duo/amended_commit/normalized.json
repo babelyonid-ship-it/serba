@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "session": {
+    "source": "duo",
+    "reference": "900106"
+  },
+  "goal": "Fix the typo in the README of group/example-app",
+  "plan": null,
+  "status": "completed",
+  "source_status": "Completed",
+  "content_retention": "full",
+  "started_at": "2026-11-30T11:00:00Z",
+  "ended_at": "2026-11-30T11:00:25Z",
+  "turns": [
+    {
+      "index": 0,
+      "role": "agent",
+      "kind": "message",
+      "text": "I will fix the typo in README.md and commit it.",
+      "timestamp": "2026-11-30T11:00:02.118204+00:00",
+      "source_spans": [
+        {
+          "byte_start": 77,
+          "byte_end": 422
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "role": "tool",
+      "kind": "tool_call",
+      "text": "Edit file README.md",
+      "tool": {
+        "name": "edit_file",
+        "arguments": {
+          "file_path": "README.md",
+          "old_str": "you will recieve",
+          "new_str": "you will receive"
+        },
+        "status": "success",
+        "source_status": "success",
+        "output": "File edited: README.md"
+      },
+      "timestamp": "2026-11-30T11:00:06.240517+00:00",
+      "source_spans": [
+        {
+          "byte_start": 423,
+          "byte_end": 893
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "role": "tool",
+      "kind": "tool_call",
+      "text": "Run git command: commit",
+      "tool": {
+        "name": "run_git_command",
+        "arguments": {
+          "repository_url": "https://gitlab.example.com/group/example-app.git",
+          "command": "commit",
+          "args": "-am \"Fix typo in README\""
+        },
+        "status": "success",
+        "source_status": "success",
+        "output": "[fix-readme-typo 5b7e0a2] Fix typo in README\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+      },
+      "timestamp": "2026-11-30T11:00:09.362841+00:00",
+      "source_spans": [
+        {
+          "byte_start": 894,
+          "byte_end": 1491
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "role": "agent",
+      "kind": "message",
+      "text": "The README has the same typo in the install section. I will fix it too and amend the commit.",
+      "timestamp": "2026-11-30T11:00:13.485106+00:00",
+      "source_spans": [
+        {
+          "byte_start": 1492,
+          "byte_end": 1882
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "role": "tool",
+      "kind": "tool_call",
+      "text": "Edit file README.md",
+      "tool": {
+        "name": "edit_file",
+        "arguments": {
+          "file_path": "README.md",
+          "old_str": "Then recieve the token",
+          "new_str": "Then receive the token"
+        },
+        "status": "success",
+        "source_status": "success",
+        "output": "File edited: README.md"
+      },
+      "timestamp": "2026-11-30T11:00:17.507392+00:00",
+      "source_spans": [
+        {
+          "byte_start": 1883,
+          "byte_end": 2365
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "role": "tool",
+      "kind": "tool_call",
+      "text": "Run git command: commit",
+      "tool": {
+        "name": "run_git_command",
+        "arguments": {
+          "repository_url": "https://gitlab.example.com/group/example-app.git",
+          "command": "commit",
+          "args": "--amend -a --no-edit"
+        },
+        "status": "success",
+        "source_status": "success",
+        "output": "[fix-readme-typo d29c4f8] Fix typo in README\n Date: Mon Nov 30 11:00:09 2026 +0000\n 1 file changed, 2 insertions(+), 2 deletions(-)"
+      },
+      "timestamp": "2026-11-30T11:00:20.629658+00:00",
+      "source_spans": [
+        {
+          "byte_start": 2366,
+          "byte_end": 2998
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "role": "agent",
+      "kind": "message",
+      "text": "Done. One commit fixes both typos in README.md.",
+      "timestamp": "2026-11-30T11:00:24.751923+00:00",
+      "source_spans": [
+        {
+          "byte_start": 2999,
+          "byte_end": 3344
+        }
+      ]
+    }
+  ]
+}

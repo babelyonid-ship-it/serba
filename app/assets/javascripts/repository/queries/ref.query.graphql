@@ -1,0 +1,5 @@
+# @feature_category: source_code_management
+query getRef {
+  ref @client
+  escapedRef @client
+}
